@@ -135,13 +135,14 @@ function renderSafetyHtml(isFirstLaunch = false) {
 }
 
 function renderResetConfirmHtml() {
+  const totalSamples = slopes.filter((s) => s.is_sample).length || 10;
   return `
     <div class="modal-header">
       <h2 class="modal-title">🔄 <ruby>初期化<rt>しょきか</rt></ruby>の かくにん</h2>
       <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
     </div>
     <div class="speech-box">
-      クリアした 坂と あつめた カード・さかもんの きろくを すべて 消して、はじめから（0/5）に もどしますか？
+      クリアした 坂と あつめた カード・さかもんの きろくを すべて 消して、はじめから（0/${totalSamples}）に もどしますか？
     </div>
     <div class="stack-actions">
       <button type="button" class="btn btn--primary btn--xl" data-act="confirm-reset">
@@ -376,7 +377,18 @@ async function bootstrap() {
 
   const preview = document.getElementById("title-monsters-preview");
   if (preview) {
-    preview.innerHTML = ["hoshimin", "idoido", "marumaru", "ryuryu", "gontabunta"]
+    preview.innerHTML = [
+      "hoshimin",
+      "idoido",
+      "marumaru",
+      "ryuryu",
+      "gontabunta",
+      "shinobin",
+      "makimon",
+      "chachamaru",
+      "churippun",
+      "pintoko",
+    ]
       .map((id) => renderMonsterSvg(id, "happy"))
       .join("");
   }

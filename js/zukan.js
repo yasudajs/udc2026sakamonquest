@@ -26,7 +26,7 @@ export function renderZukanHtml(slopes, state) {
   if (activeTab === "cards") {
     bodyHtml = `
       <p style="font-size:0.9rem;color:#4b5563;margin:4px 0 12px;">
-        クリアした 坂の <ruby>物語<rt>ものがたり</rt></ruby>カードが よめるよ（${samples.filter((s) => clearedSet.has(s.id)).length}/5）。
+        クリアした 坂の <ruby>物語<rt>ものがたり</rt></ruby>カードが よめるよ（${samples.filter((s) => clearedSet.has(s.id)).length}/${samples.length}）。
       </p>
       <div class="zukan-grid">
         ${samples

@@ -240,8 +240,9 @@ export function refreshMapStates() {
 
   const countEl = document.getElementById("clear-count");
   if (countEl) {
-    const sampleCleared = allSlopes.filter((s) => s.is_sample && clearedSet.has(s.id)).length;
-    countEl.textContent = `${sampleCleared}/5`;
+    const sampleSlopes = allSlopes.filter((s) => s.is_sample);
+    const sampleCleared = sampleSlopes.filter((s) => clearedSet.has(s.id)).length;
+    countEl.textContent = `${sampleCleared}/${sampleSlopes.length}`;
   }
 
   renderCourseList();

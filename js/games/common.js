@@ -5,6 +5,11 @@ import { startHoshiminGame } from "./hoshimin.js";
 import { startGontabuntaGame } from "./gontabunta.js";
 import { startRyuryuGame } from "./ryuryu.js";
 import { startIdoidoGame } from "./idoido.js";
+import { startShinobinGame } from "./shinobin.js";
+import { startMakimonGame } from "./makimon.js";
+import { startChachamaruGame } from "./chachamaru.js";
+import { startChurippunGame } from "./churippun.js";
+import { startPintokoGame } from "./pintoko.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -31,6 +36,31 @@ const GAME_RUNNERS = {
     title: "井戸の なぞなぞ",
     rule: "代官坂の ひみつに ついて、いどいどが 出す 3つの なぞなぞに こたえよう！まちがえても だいじょうぶ。",
     start: startIdoidoGame,
+  },
+  shinobin: {
+    title: "こっそり しのび足！",
+    rule: "ちょうちんが よそ見している あいだに「こっそり すすむ！」をタップ！10ぽ すすめば クリアだよ。",
+    start: startShinobinGame,
+  },
+  makimon: {
+    title: "坂道を きれいに しよう！",
+    rule: "おつかいが 通れるように、坂道に おちている 落ち葉や 小石を ぜんぶ タップして きれいに しよう！",
+    start: startMakimonGame,
+  },
+  chachamaru: {
+    title: "お茶屋の おもてなし！",
+    rule: "おきゃくさんの ちゅうもんを よく 見て、お茶と おかしを 2つ えらんで おもてなし しよう！",
+    start: startChachamaruGame,
+  },
+  churippun: {
+    title: "オランダ 絵あわせ！",
+    rule: "8まいの カードを めくって、おなじ 絵の ペアを 4くみ ぜんぶ 見つけよう！",
+    start: startChurippunGame,
+  },
+  pintoko: {
+    title: "ぴんとこ どっこいしょ！坂のぼり",
+    rule: "652mの 長い 坂を「ぴんとこ！どっこいしょ！」ボタンの タップで 元気に のぼりきろう！",
+    start: startPintokoGame,
   },
 };
 

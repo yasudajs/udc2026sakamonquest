@@ -291,6 +291,36 @@ const SAMPLE_META = {
     story_kids:
       "1700年に おきた「深堀喧嘩騒動」の きっかけに なった 石だんの 坂だよ。近くに 大音寺や 天満宮が あったことから、大音寺坂・天満宮坂とも よばれて いたんだ。",
   },
+  NS101: {
+    monster_id: "shinobin",
+    course_order: 6,
+    story_kids:
+      "大徳寺へ つづく ほそい うら階段の 坂だよ。むかし 大きな 門を 通るのが きが ひける 人が、人目を しのんで こっそり 通ったことから「忍び坂」と よばれたんだ。",
+  },
+  NS102: {
+    monster_id: "makimon",
+    course_order: 7,
+    story_kids:
+      "むかし 明治天皇の つかい（勅使）が 通る ために きれいに せいび されたことから「勅使坂」と 名づけられたよ。大徳寺公園へ つづく 歴史の ある 坂道なんだ。",
+  },
+  NS103: {
+    monster_id: "chachamaru",
+    course_order: 8,
+    story_kids:
+      "むかし「山崎屋」という お茶屋さんが あった 場所の まえの 石だんだよ。石だんの 石は、江戸時代から つかわれて いた 風頭石（かざがしらいし）なんだって。",
+  },
+  NS104: {
+    monster_id: "churippun",
+    course_order: 9,
+    story_kids:
+      "むかし 出島の オランダ屋敷や 西洋料理店へ 通う 道だったことから「オランダ坂」と よばれたよ。東山手の オランダ坂より 古いので「本家オランダ坂」とも いわれるんだ。",
+  },
+  NS105: {
+    monster_id: "pintoko",
+    course_order: 10,
+    story_kids:
+      "なんと 652メートルも ある 長くて 急な 坂だよ。「ぴんとこどっこいしょ」の かけ声や、唐の 商人・何旻徳（カピントク）の 名前に ちなんで つけられたと いわれているんだ。",
+  },
 };
 
 async function main() {
@@ -454,8 +484,8 @@ async function main() {
     }
   }
 
-  // Assign map_number: 1..5 for sample slopes, 6..77 for remaining slopes in id order
-  let nextNum = 6;
+  // Assign map_number: 1..10 for sample slopes, 11..77 for remaining slopes in id order
+  let nextNum = 11;
   const nonSamplesSorted = slopes
     .filter((s) => !s.is_sample)
     .sort((a, b) => a.id.localeCompare(b.id));
