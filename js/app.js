@@ -52,7 +52,8 @@ function syncControls() {
   setTrialWalkerActive(appState.trialMode);
 }
 
-function showScreen(name) {
+function showScreen(name, options = {}) {
+  const { deferGps = false } = options;
   screenTitle.classList.toggle("screen--active", name === "title");
   screenMap.classList.toggle("screen--active", name === "map");
   if (name === "map") {
@@ -74,7 +75,9 @@ function showScreen(name) {
       },
     });
     invalidateMapSize();
-    startGpsWatch();
+    if (!deferGps) {
+      startGpsWatch();
+    }
   }
 }
 
@@ -158,6 +161,54 @@ function renderResetConfirmHtml() {
   `;
 }
 
+function renderStartIntroHtml() {
+  const sampleSlopes = slopes.filter((s) => s.is_sample);
+  const total = sampleSlopes.length || 10;
+  const cleared = sampleSlopes.filter((s) => appState.clearedIds.includes(s.id)).length;
+  const remaining = Math.max(0, total - cleared);
+
+  const nextSlope = sampleSlopes.find((s) => !appState.clearedIds.includes(s.id));
+  const monsterId = nextSlope?.monster_id || "hoshimin";
+  const monsterSvg = renderMonsterSvg(monsterId, "happy");
+
+  let titleHtml = "";
+  let statusHtml = "";
+  let messageHtml = "";
+
+  if (cleared === 0) {
+    titleHtml = `さあ、<ruby>冒険<rt>ぼうけん</rt></ruby>に しゅっぱつ！`;
+    statusHtml = `<div class="intro-badge">ぜんぶで ${total}<ruby>か所<rt>かしょ</rt></ruby>の <ruby>坂<rt>さか</rt></ruby>をめぐろう！</div>`;
+    messageHtml = `<ruby>長崎<rt>ながさき</rt></ruby>の <ruby>坂<rt>さか</rt></ruby>を めぐって、${total}ぴきの「さかもん」を あつめよう！`;
+  } else if (remaining > 0) {
+    titleHtml = `<ruby>冒険<rt>ぼうけん</rt></ruby>の つづきへ しゅっぱつ！`;
+    statusHtml = `<div class="intro-countdown">あと <strong>${remaining}</strong><ruby>か所<rt>かしょ</rt></ruby>！<span class="intro-progress">（クリア ${cleared}/${total}）</span></div>`;
+    messageHtml = `<ruby>長崎<rt>ながさき</rt></ruby>の <ruby>坂<rt>さか</rt></ruby>を めぐって、のこりの「さかもん」を さがしに いこう！`;
+  } else {
+    titleHtml = `🏆 ぜんぶの さかもんを あつめたよ！`;
+    statusHtml = `<div class="intro-badge intro-badge--complete">${total}/${total} コンプリート！</div>`;
+    messageHtml = `すごい！ また <ruby>好<rt>す</rt></ruby>きな <ruby>坂<rt>さか</rt></ruby>を めぐって <ruby>何度<rt>なんど</rt></ruby>でも あそべるよ！`;
+  }
+
+  const hintHtml = appState.trialMode
+    ? `🚶 <ruby>十字<rt>じゅうじ</rt></ruby>キーや オレンジの ピンを タップして、<ruby>坂<rt>さか</rt></ruby>を めぐろう！`
+    : `📍 <ruby>坂<rt>さか</rt></ruby>の <ruby>近<rt>ちか</rt></ruby>くに <ruby>行<rt>い</rt></ruby>って、オレンジの ピンを タップしよう！`;
+
+  return `
+    <div class="intro-modal">
+      <div class="intro-hero">${monsterSvg}</div>
+      <h2 class="intro-title">${titleHtml}</h2>
+      ${statusHtml}
+      <p class="intro-message">${messageHtml}</p>
+      <div class="intro-hint ${appState.trialMode ? "intro-hint--trial" : "intro-hint--gps"}">
+        ${hintHtml}
+      </div>
+      <button type="button" class="btn btn--primary btn--xl" data-act="close-start-intro">
+        🗺️ しゅっぱつする！
+      </button>
+    </div>
+  `;
+}
+
 function handleStartEncounter(slopeId) {
   try {
     const slope = slopeById.get(slopeId);
@@ -210,14 +261,21 @@ function handleAction(act, arg) {
       appState.trialMode = false;
       saveState(appState);
       syncControls();
-      showScreen("map");
+      showScreen("map", { deferGps: true });
+      openModal(renderStartIntroHtml());
       break;
 
     case "start-trial":
       appState.trialMode = true;
       saveState(appState);
       syncControls();
-      showScreen("map");
+      showScreen("map", { deferGps: true });
+      openModal(renderStartIntroHtml());
+      break;
+
+    case "close-start-intro":
+      closeModal();
+      startGpsWatch();
       break;
 
     case "go-title":
