@@ -10,6 +10,7 @@ import {
   locateUserOnce,
   renderSlopeDetailHtml,
   setTrialWalkerActive,
+  setSelectedSlope,
   walkToSlope,
 } from "./map.js";
 import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
@@ -91,12 +92,14 @@ function closeModal() {
 function openSlopeSheet(slopeId) {
   const slope = slopeById.get(slopeId);
   if (!slope) return;
+  setSelectedSlope(slopeId);
   slopeSheetBody.dataset.slopeId = slopeId;
   slopeSheetBody.innerHTML = renderSlopeDetailHtml(slope, appState);
   slopeSheet.classList.remove("hidden");
 }
 
 function closeSlopeSheet() {
+  setSelectedSlope(null);
   slopeSheet.classList.add("hidden");
   slopeSheetBody.innerHTML = "";
 }

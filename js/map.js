@@ -5,6 +5,7 @@ let watchId = null;
 let playerMarker = null;
 let lastGpsPos = null;
 let gpsFacingLeft = false;
+let selectedSlopeId = null;
 let allSlopes = [];
 let getAppState = null;
 let onSelectSlope = null;
@@ -230,6 +231,11 @@ function addSlopeToMap(slope) {
   slopeLayers.set(slope.id, { polylines, marker });
 }
 
+export function setSelectedSlope(slopeId) {
+  selectedSlopeId = slopeId || null;
+  refreshMapStates();
+}
+
 export function refreshMapStates() {
   if (!getAppState) return;
   const state = getAppState();
@@ -238,16 +244,28 @@ export function refreshMapStates() {
   for (const slope of allSlopes) {
     const entry = slopeLayers.get(slope.id);
     if (!entry) continue;
-    if (!slope.is_sample) continue;
 
     const isCleared = clearedSet.has(slope.id);
-    const color = isCleared ? "#16a34a" : "#f97316";
+    const isSelected = slope.id === selectedSlopeId;
+    const baseColor = slope.is_sample
+      ? isCleared
+        ? "#16a34a"
+        : "#f97316"
+      : "#3b82f6";
+    const color = isSelected ? "#ec4899" : baseColor;
+    const weight = isSelected ? 10 : slope.is_sample ? 7 : 3.5;
+    const opacity = isSelected ? 1 : slope.is_sample ? 0.92 : 0.65;
 
     for (const line of entry.polylines) {
-      line.setStyle({ color });
-      line.setTooltipContent(tooltipHtml(slope, isCleared));
+      line.setStyle({ color, weight, opacity });
+      if (isSelected) {
+        line.bringToFront();
+      }
+      if (slope.is_sample) {
+        line.setTooltipContent(tooltipHtml(slope, isCleared));
+      }
     }
-    if (entry.marker) {
+    if (slope.is_sample && entry.marker) {
       entry.marker.setIcon(makeMarkerIcon(slope, isCleared));
       entry.marker.setTooltipContent(tooltipHtml(slope, isCleared));
     }

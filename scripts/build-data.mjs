@@ -428,10 +428,11 @@ async function main() {
     const lineNorm = normalizeName(line.name);
     const lineBase = baseName(line.name);
 
-    // Candidate slopes with exact normalized name or base name match
-    let candidates = slopes.filter(
-      (s) => normalizeName(s.name) === lineNorm || baseName(s.name) === lineBase
-    );
+    // Prioritize exact normalized name match before falling back to base name
+    let candidates = slopes.filter((s) => normalizeName(s.name) === lineNorm);
+    if (candidates.length === 0) {
+      candidates = slopes.filter((s) => baseName(s.name) === lineBase);
+    }
     if (candidates.length === 0) {
       // Fallback: check substring match
       candidates = slopes.filter(
