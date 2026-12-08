@@ -71,7 +71,15 @@ export function renderZukanHtml(slopes, state) {
           .join("")}
       </div>`;
   } else {
-    const sorted = [...slopes].sort((a, b) => {
+    const baseList =
+      sortMode === "cleared"
+        ? slopes.filter((s) => clearedSet.has(s.id))
+        : [...slopes];
+
+    const sorted = baseList.sort((a, b) => {
+      if (sortMode === "number" || sortMode === "cleared") {
+        return (a.map_number || 999) - (b.map_number || 999);
+      }
       if (sortMode === "place") {
         const pa = a.place || "ん";
         const pb = b.place || "ん";
@@ -80,34 +88,43 @@ export function renderZukanHtml(slopes, state) {
       return (a.furigana || a.name).localeCompare(b.furigana || b.name, "ja");
     });
 
+    const listContentHtml =
+      sorted.length === 0
+        ? `<div class="speech-box" style="margin:8px 0;">まだ クリアした 坂が ないよ！ちずで さかもんに 会いに行こう！</div>`
+        : sorted
+            .map((s) => {
+              const cleared = clearedSet.has(s.id);
+              const badge = s.is_sample
+                ? cleared
+                  ? '<span class="pill pill--green">✓</span>'
+                  : '<span class="pill pill--orange">★</span>'
+                : "";
+              return `
+                <button type="button" class="slope-row" data-act="zukan-pick-slope" data-arg="${s.id}">
+                  <div>
+                    <div style="font-weight:800;">#${s.map_number} <ruby>${s.name}<rt>${s.furigana}</rt></ruby></div>
+                    <div style="font-size:0.78rem;color:#6b7280;">
+                      ${s.place || "長崎市"} / 約${s.length_m}m / ${s.difficulty}
+                    </div>
+                  </div>
+                  <div>${badge}</div>
+                </button>`;
+            })
+            .join("");
+
     bodyHtml = `
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <button type="button" class="chip-btn ${sortMode === "number" ? "chip-btn--active" : ""}"
+          data-act="zukan-sort" data-arg="number"><ruby>番号順<rt>ばんごうじゅん</rt></ruby></button>
         <button type="button" class="chip-btn ${sortMode === "name" ? "chip-btn--active" : ""}"
           data-act="zukan-sort" data-arg="name">なまえ<ruby>順<rt>じゅん</rt></ruby></button>
         <button type="button" class="chip-btn ${sortMode === "place" ? "chip-btn--active" : ""}"
           data-act="zukan-sort" data-arg="place"><ruby>場所別<rt>ばしょべつ</rt></ruby></button>
+        <button type="button" class="chip-btn ${sortMode === "cleared" ? "chip-btn--active" : ""}"
+          data-act="zukan-sort" data-arg="cleared">クリアした<ruby>坂<rt>さか</rt></ruby></button>
       </div>
       <div class="slope-list">
-        ${sorted
-          .map((s) => {
-            const cleared = clearedSet.has(s.id);
-            const badge = s.is_sample
-              ? cleared
-                ? '<span class="pill pill--green">✓</span>'
-                : '<span class="pill pill--orange">★</span>'
-              : "";
-            return `
-              <button type="button" class="slope-row" data-act="zukan-pick-slope" data-arg="${s.id}">
-                <div>
-                  <div style="font-weight:800;">#${s.map_number} <ruby>${s.name}<rt>${s.furigana}</rt></ruby></div>
-                  <div style="font-size:0.78rem;color:#6b7280;">
-                    ${s.place || "長崎市"} / 約${s.length_m}m / ${s.difficulty}
-                  </div>
-                </div>
-                <div>${badge}</div>
-              </button>`;
-          })
-          .join("")}
+        ${listContentHtml}
       </div>`;
   }
 
