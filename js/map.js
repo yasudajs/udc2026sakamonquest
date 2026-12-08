@@ -95,7 +95,7 @@ export function haversineMeters(lat1, lng1, lat2, lng2) {
 
 function getSlopeAnchor(slope) {
   if (Array.isArray(slope.route) && slope.route.length > 0) {
-    if (slope.id === "NS201") {
+    if (slope.id === "NS201" || slope.id === "NS215") {
       return slope.route[slope.route.length - 1];
     }
     const first = slope.route[0];
