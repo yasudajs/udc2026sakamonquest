@@ -21,7 +21,7 @@ let rafId = null;
 let lastFrameTime = 0;
 let walkerControlsBound = false;
 const heldDirs = new Set(); // "up" | "down" | "left" | "right"
-const WALK_SPEED_MPS = 140; // おためしRPG用の快適移動速度（約140m/秒）
+const WALK_SPEED_MPS = 90; // おためしRPG用の街歩き速度（約90m/秒）
 
 function renderWalkerSvg() {
   return `
@@ -102,9 +102,10 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
     return;
   }
 
+  const isTrialInit = Boolean(getAppState && getAppState().trialMode);
   leafletMap = L.map("map", {
-    center: [32.7505, 129.8755],
-    zoom: 15,
+    center: isTrialInit ? walkerPos : [32.7505, 129.8755],
+    zoom: isTrialInit ? 17 : 15,
     zoomControl: true,
   });
 
@@ -354,6 +355,7 @@ export function setTrialWalkerActive(isTrial) {
   }
   if (!leafletMap) return;
 
+  const wasTrial = Boolean(walkerMarker);
   if (isTrial) {
     if (!walkerMarker) {
       walkerMarker = L.marker(walkerPos, {
@@ -361,6 +363,9 @@ export function setTrialWalkerActive(isTrial) {
         zIndexOffset: 300,
         interactive: false,
       }).addTo(leafletMap);
+    }
+    if (!wasTrial || leafletMap.getZoom() < 17) {
+      leafletMap.setView(walkerPos, 17, { animate: true });
     }
     checkProximity(walkerPos[0], walkerPos[1]);
   } else {
@@ -372,6 +377,9 @@ export function setTrialWalkerActive(isTrial) {
     if (targetMarker) {
       targetMarker.remove();
       targetMarker = null;
+    }
+    if (wasTrial) {
+      leafletMap.setZoom(15, { animate: true });
     }
     const banner = document.getElementById("gps-banner");
     if (banner) banner.classList.add("hidden");
