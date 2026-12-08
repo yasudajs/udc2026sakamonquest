@@ -216,10 +216,10 @@ export function renderStoryCardHtml(slope, mode = "kids") {
         もういちど ミニゲームで <ruby>遊<rt>あそ</rt></ruby>ぶ
       </button>
       <button type="button" class="btn btn--ghost btn--lg" data-act="open-zukan">
-        📖 <ruby>図鑑<rt>ずかん</rt></ruby>に もどる
+        📖 <ruby>図鑑<rt>ずかん</rt></ruby>を みる
       </button>
       <button type="button" class="btn btn--ghost btn--lg" data-act="close-modal">
-        ちずに もどる
+        🗺️ ちずを みる
       </button>
     </div>
   `;
