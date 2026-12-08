@@ -15,7 +15,7 @@ export function renderZukanHtml(slopes, state) {
   const clearedSet = new Set(state.clearedIds);
   const samples = slopes
     .filter((s) => s.is_sample)
-    .sort((a, b) => a.course_order - b.course_order);
+    .sort((a, b) => (a.map_number || 999) - (b.map_number || 999));
 
   const tabBtn = (id, labelHtml) => `
     <button type="button" class="tab-btn ${activeTab === id ? "tab-btn--active" : ""}"
@@ -40,9 +40,7 @@ export function renderZukanHtml(slopes, state) {
                 <div style="font-weight:800;margin-top:4px;">
                   ${unlocked ? `<ruby>${s.name}<rt>${s.furigana}</rt></ruby>` : `？？？の坂`}
                 </div>
-                <div style="font-size:0.78rem;color:#6b7280;">
-                  ${unlocked ? "タップして よむ" : `コース${s.course_order}で ゲット`}
-                </div>
+                ${unlocked ? `<div style="font-size:0.78rem;color:#6b7280;">タップして よむ</div>` : ""}
               </button>`;
           })
           .join("")}

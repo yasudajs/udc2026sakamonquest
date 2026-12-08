@@ -37,7 +37,7 @@
     "is_sample": true,
     "monster_id": "shinobin",
     "course_order": 6,
-    "map_number": 6
+    "map_number": 1
   },
   {
     "id": "NS102",
@@ -101,7 +101,7 @@
     "is_sample": true,
     "monster_id": "makimon",
     "course_order": 7,
-    "map_number": 7
+    "map_number": 2
   },
   {
     "id": "NS103",
@@ -135,7 +135,7 @@
     "is_sample": true,
     "monster_id": "chachamaru",
     "course_order": 8,
-    "map_number": 8
+    "map_number": 3
   },
   {
     "id": "NS104",
@@ -199,7 +199,7 @@
     "is_sample": true,
     "monster_id": "churippun",
     "course_order": 9,
-    "map_number": 9
+    "map_number": 4
   },
   {
     "id": "NS105",
@@ -330,7 +330,7 @@
     "is_sample": true,
     "monster_id": "pintoko",
     "course_order": 10,
-    "map_number": 10
+    "map_number": 5
   },
   {
     "id": "NS106",
@@ -382,7 +382,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 11
+    "map_number": 6
   },
   {
     "id": "NS107",
@@ -414,7 +414,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 12
+    "map_number": 7
   },
   {
     "id": "NS108",
@@ -453,7 +453,7 @@
     "is_sample": true,
     "monster_id": "gontabunta",
     "course_order": 5,
-    "map_number": 5
+    "map_number": 8
   },
   {
     "id": "NS109",
@@ -485,7 +485,7 @@
     "is_sample": true,
     "monster_id": "ryuryu",
     "course_order": 4,
-    "map_number": 4
+    "map_number": 9
   },
   {
     "id": "NS110",
@@ -531,7 +531,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 13
+    "map_number": 10
   },
   {
     "id": "NS111",
@@ -572,7 +572,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 14
+    "map_number": 11
   },
   {
     "id": "NS112",
@@ -608,7 +608,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 15
+    "map_number": 12
   },
   {
     "id": "NS113",
@@ -640,7 +640,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 16
+    "map_number": 13
   },
   {
     "id": "NS114",
@@ -704,7 +704,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 17
+    "map_number": 14
   },
   {
     "id": "NS115",
@@ -1052,7 +1052,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 18
+    "map_number": 15
   },
   {
     "id": "NS116",
@@ -1084,7 +1084,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 19
+    "map_number": 16
   },
   {
     "id": "NS117",
@@ -1116,7 +1116,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 20
+    "map_number": 17
   },
   {
     "id": "NS118",
@@ -1192,7 +1192,7 @@
     "is_sample": true,
     "monster_id": "hoshimin",
     "course_order": 1,
-    "map_number": 1
+    "map_number": 18
   },
   {
     "id": "NS119",
@@ -1224,7 +1224,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 21
+    "map_number": 19
   },
   {
     "id": "NS120",
@@ -1328,7 +1328,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 22
+    "map_number": 20
   },
   {
     "id": "NS121",
@@ -1428,7 +1428,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 23
+    "map_number": 21
   },
   {
     "id": "NS122",
@@ -1528,7 +1528,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 24
+    "map_number": 22
   },
   {
     "id": "NS123",
@@ -1588,7 +1588,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 25
+    "map_number": 23
   },
   {
     "id": "NS124",
@@ -1662,7 +1662,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 26
+    "map_number": 24
   },
   {
     "id": "NS125",
@@ -1750,7 +1750,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 27
+    "map_number": 25
   },
   {
     "id": "NS126",
@@ -1782,7 +1782,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 28
+    "map_number": 26
   },
   {
     "id": "NS127",
@@ -1830,7 +1830,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 29
+    "map_number": 27
   },
   {
     "id": "NS128",
@@ -1934,7 +1934,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 30
+    "map_number": 28
   },
   {
     "id": "NS129",
@@ -1978,7 +1978,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 31
+    "map_number": 29
   },
   {
     "id": "NS130",
@@ -2016,7 +2016,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 32
+    "map_number": 30
   },
   {
     "id": "NS131",
@@ -2072,7 +2072,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 33
+    "map_number": 31
   },
   {
     "id": "NS132",
@@ -2136,7 +2136,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 34
+    "map_number": 32
   },
   {
     "id": "NS133",
@@ -2216,7 +2216,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 35
+    "map_number": 33
   },
   {
     "id": "NS134",
@@ -2262,7 +2262,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 36
+    "map_number": 34
   },
   {
     "id": "NS135",
@@ -2294,7 +2294,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 37
+    "map_number": 35
   },
   {
     "id": "NS136",
@@ -2326,7 +2326,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 38
+    "map_number": 36
   },
   {
     "id": "NS137",
@@ -2538,7 +2538,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 39
+    "map_number": 37
   },
   {
     "id": "NS138",
@@ -2610,7 +2610,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 40
+    "map_number": 38
   },
   {
     "id": "NS139",
@@ -2662,7 +2662,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 41
+    "map_number": 39
   },
   {
     "id": "NS140",
@@ -2706,7 +2706,7 @@
     "is_sample": false,
     "monster_id": null,
     "course_order": null,
-    "map_number": 42
+    "map_number": 40
   },
   {
     "id": "NS201",
@@ -2740,7 +2740,7 @@
     "is_sample": true,
     "monster_id": "marumaru",
     "course_order": 3,
-    "map_number": 3
+    "map_number": 41
   },
   {
     "id": "NS202",
@@ -2792,7 +2792,7 @@
     "is_sample": true,
     "monster_id": "idoido",
     "course_order": 2,
-    "map_number": 2
+    "map_number": 42
   },
   {
     "id": "NS203",

@@ -386,6 +386,7 @@ async function main() {
 
     const lat = parseFloat(r.J);
     const lng = parseFloat(r.K);
+    const gameNum = parseInt(String(r.N || "").trim(), 10);
 
     const sampleMeta = SAMPLE_META[id] || null;
 
@@ -411,6 +412,7 @@ async function main() {
       is_sample: Boolean(sampleMeta),
       monster_id: sampleMeta ? sampleMeta.monster_id : null,
       course_order: sampleMeta ? sampleMeta.course_order : null,
+      map_number: Number.isFinite(gameNum) ? gameNum : null,
     });
   }
 
@@ -485,18 +487,15 @@ async function main() {
     }
   }
 
-  // Assign map_number: 1..10 for sample slopes, 11..77 for remaining slopes in id order
-  let nextNum = 11;
-  const nonSamplesSorted = slopes
-    .filter((s) => !s.is_sample)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  for (const s of slopes) {
-    if (s.is_sample) {
-      s.map_number = s.course_order;
+  // Fill fallback map_number only if Excel column N was missing
+  const usedNums = new Set(slopes.map((s) => s.map_number).filter((n) => Number.isFinite(n)));
+  let nextNum = 1;
+  for (const s of [...slopes].sort((a, b) => a.id.localeCompare(b.id))) {
+    if (!Number.isFinite(s.map_number)) {
+      while (usedNums.has(nextNum)) nextNum++;
+      s.map_number = nextNum;
+      usedNums.add(nextNum);
     }
-  }
-  for (const s of nonSamplesSorted) {
-    s.map_number = nextNum++;
   }
 
   // Trim overlapping segments around Oranda-zaka (#31/#35 vs #32/#34) while keeping all 77 slopes

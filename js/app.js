@@ -341,16 +341,6 @@ function handleAction(act, arg) {
       closeModal();
       break;
 
-    case "toggle-course": {
-      const list = document.getElementById("course-list");
-      const arrow = document.getElementById("course-toggle-arrow");
-      if (list && arrow) {
-        const hidden = list.classList.toggle("hidden");
-        arrow.textContent = hidden ? "▲" : "▼";
-      }
-      break;
-    }
-
     case "focus-slope":
       focusSlopeOnMap(arg);
       openSlopeSheet(arg);

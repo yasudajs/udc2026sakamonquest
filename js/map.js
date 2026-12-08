@@ -162,14 +162,13 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
   });
 
   bindWalkerControls();
-  renderCourseList();
   refreshMapStates();
   setTrialWalkerActive(Boolean(getAppState && getAppState().trialMode));
 }
 
 function makeMarkerIcon(slope, isCleared) {
   const cls = isCleared ? "sakamon-marker sakamon-marker--green" : "sakamon-marker sakamon-marker--orange";
-  const label = isCleared ? `✓${slope.course_order}` : `${slope.course_order}`;
+  const label = isCleared ? `✓${slope.map_number}` : `${slope.map_number}`;
   return L.divIcon({
     className: "",
     html: `<div class="${cls}">${label}</div>`,
@@ -192,7 +191,7 @@ function tooltipHtml(slope, isCleared) {
     return `<strong>${slope.map_number}. ${slope.name}</strong>（${slope.furigana}）<br>じゅんび中`;
   }
   const status = isCleared ? "✓ クリア済み" : "まだクリアしてない";
-  return `<strong>${slope.course_order}. ${slope.name}</strong><br>${status}`;
+  return `<strong>${slope.map_number}. ${slope.name}</strong><br>${status}`;
 }
 
 function addSlopeToMap(slope) {
@@ -277,29 +276,6 @@ export function refreshMapStates() {
     const sampleCleared = sampleSlopes.filter((s) => clearedSet.has(s.id)).length;
     countEl.textContent = `${sampleCleared}/${sampleSlopes.length}`;
   }
-
-  renderCourseList();
-}
-
-export function renderCourseList() {
-  const container = document.getElementById("course-list");
-  if (!container || !getAppState) return;
-  const clearedSet = new Set(getAppState().clearedIds);
-  const samples = allSlopes
-    .filter((s) => s.is_sample)
-    .sort((a, b) => a.course_order - b.course_order);
-
-  container.innerHTML = samples
-    .map((s) => {
-      const isCleared = clearedSet.has(s.id);
-      return `
-        <button type="button" class="course-chip ${isCleared ? "course-chip--cleared" : ""}"
-          data-act="focus-slope" data-arg="${s.id}">
-          <span class="course-num ${isCleared ? "course-num--cleared" : ""}">${s.course_order}</span>
-          <span>${s.name}${isCleared ? " ✓" : ""}</span>
-        </button>`;
-    })
-    .join("");
 }
 
 export function focusSlopeOnMap(slopeId) {
