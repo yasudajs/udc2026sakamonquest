@@ -3,6 +3,8 @@ import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 let leafletMap = null;
 let watchId = null;
 let playerMarker = null;
+let lastGpsPos = null;
+let gpsFacingLeft = false;
 let allSlopes = [];
 let getAppState = null;
 let onSelectSlope = null;
@@ -49,6 +51,17 @@ function makeWalkerIcon() {
   const cls = ["walker-icon"];
   if (facingLeft) cls.push("walker-icon--left");
   if (isMoving) cls.push("walker-icon--moving");
+  return L.divIcon({
+    className: "",
+    html: `<div class="${cls.join(" ")}">${renderWalkerSvg()}</div>`,
+    iconSize: [44, 44],
+    iconAnchor: [22, 38],
+  });
+}
+
+function makeGpsWalkerIcon() {
+  const cls = ["walker-icon", "walker-icon--gps"];
+  if (gpsFacingLeft) cls.push("walker-icon--left");
   return L.divIcon({
     className: "",
     html: `<div class="${cls.join(" ")}">${renderWalkerSvg()}</div>`,
@@ -332,18 +345,33 @@ function checkProximity(lat, lng) {
 
 function handlePosition(lat, lng) {
   if (!leafletMap) return;
+  if (lastGpsPos) {
+    const dLng = lng - lastGpsPos[1];
+    if (dLng < -1e-6) gpsFacingLeft = true;
+    else if (dLng > 1e-6) gpsFacingLeft = false;
+  }
+  lastGpsPos = [lat, lng];
+
   if (!playerMarker) {
-    playerMarker = L.circleMarker([lat, lng], {
-      radius: 9,
-      color: "#ffffff",
-      weight: 3,
-      fillColor: "#0284c7",
-      fillOpacity: 1,
-    }).addTo(leafletMap);
+    playerMarker = L.marker([lat, lng], {
+      icon: makeGpsWalkerIcon(),
+      zIndexOffset: 300,
+      interactive: false,
+    });
   } else {
     playerMarker.setLatLng([lat, lng]);
+    const el = playerMarker.getElement();
+    const inner = el ? el.querySelector(".walker-icon") : null;
+    if (inner) {
+      inner.classList.toggle("walker-icon--left", gpsFacingLeft);
+    }
   }
-  if (!getAppState || !getAppState().trialMode) {
+
+  const isTrial = Boolean(getAppState && getAppState().trialMode);
+  if (!isTrial) {
+    if (!leafletMap.hasLayer(playerMarker)) {
+      playerMarker.addTo(leafletMap);
+    }
     checkProximity(lat, lng);
   }
 }
@@ -357,6 +385,9 @@ export function setTrialWalkerActive(isTrial) {
 
   const wasTrial = Boolean(walkerMarker);
   if (isTrial) {
+    if (playerMarker && leafletMap.hasLayer(playerMarker)) {
+      playerMarker.remove();
+    }
     if (!walkerMarker) {
       walkerMarker = L.marker(walkerPos, {
         icon: makeWalkerIcon(),
@@ -381,8 +412,17 @@ export function setTrialWalkerActive(isTrial) {
     if (wasTrial) {
       leafletMap.setZoom(15, { animate: true });
     }
-    const banner = document.getElementById("gps-banner");
-    if (banner) banner.classList.add("hidden");
+    if (playerMarker) {
+      if (!leafletMap.hasLayer(playerMarker)) {
+        playerMarker.addTo(leafletMap);
+      }
+      if (lastGpsPos) {
+        checkProximity(lastGpsPos[0], lastGpsPos[1]);
+      }
+    } else {
+      const banner = document.getElementById("gps-banner");
+      if (banner) banner.classList.add("hidden");
+    }
   }
 }
 

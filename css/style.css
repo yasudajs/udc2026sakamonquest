@@ -482,11 +482,31 @@ rt {
   border-width: 2px;
 }
 
-/* おためしモード RPG歩行キャラ & 十字キー */
+/* おためしモード & GPS 歩行キャラ & 十字キー */
 .walker-icon {
+  position: relative;
   width: 44px;
   height: 44px;
   pointer-events: none;
+}
+
+.walker-icon--gps::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2.5px solid #0284c7;
+  background: rgba(14, 165, 233, 0.25);
+  transform: translateX(-50%);
+  animation: gps-ring-pulse 1.6s infinite ease-out;
+}
+
+@keyframes gps-ring-pulse {
+  0% { transform: translateX(-50%) scale(0.85); opacity: 0.95; }
+  100% { transform: translateX(-50%) scale(1.45); opacity: 0.2; }
 }
 
 .walker-icon svg {
