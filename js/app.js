@@ -1,0 +1,388 @@
+import { loadState, saveState, resetCleared } from "./storage.js";
+import { setMuted, playTap } from "./sound.js";
+import { renderMonsterSvg } from "./monsters.js";
+import {
+  initMap,
+  refreshMapStates,
+  focusSlopeOnMap,
+  invalidateMapSize,
+  startGpsWatch,
+  locateUserOnce,
+  renderSlopeDetailHtml,
+} from "./map.js";
+import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
+import {
+  cleanupActiveGame,
+  renderEncounterHtml,
+  renderRuleHtml,
+  mountMinigame,
+  renderResultHtml,
+  renderStoryCardHtml,
+  renderErrorHtml,
+} from "./games/common.js";
+
+let appState = loadState();
+let slopes = [];
+let slopeById = new Map();
+
+const screenTitle = document.getElementById("screen-title");
+const screenMap = document.getElementById("screen-map");
+const slopeSheet = document.getElementById("slope-sheet");
+const slopeSheetBody = document.getElementById("slope-sheet-body");
+const modalOverlay = document.getElementById("modal-overlay");
+const modalContent = document.getElementById("modal-content");
+const btnTrialToggle = document.getElementById("btn-trial-toggle");
+const btnMuteToggle = document.getElementById("btn-mute-toggle");
+const gpsBanner = document.getElementById("gps-banner");
+
+function syncControls() {
+  setMuted(appState.muted);
+  if (btnMuteToggle) {
+    btnMuteToggle.textContent = appState.muted ? "🔇" : "🔊";
+    btnMuteToggle.classList.toggle("icon-btn--sound-on", !appState.muted);
+  }
+  if (btnTrialToggle) {
+    btnTrialToggle.textContent = appState.trialMode ? "GPS: OFF" : "GPS: ON";
+    btnTrialToggle.classList.toggle("chip-btn--active", !appState.trialMode);
+  }
+}
+
+function showScreen(name) {
+  screenTitle.classList.toggle("screen--active", name === "title");
+  screenMap.classList.toggle("screen--active", name === "map");
+  if (name === "map") {
+    initMap({
+      slopes,
+      getState: () => appState,
+      onSlopeClick: (id) => openSlopeSheet(id),
+      onGpsMatch: (slope, distM) => {
+        if (appState.trialMode) return;
+        gpsBanner.innerHTML = `
+          <div>
+            <strong><ruby>${slope.name}<rt>${slope.furigana}</rt></ruby></strong> の 近く（約${distM}m）だよ！
+          </div>
+          <button type="button" class="btn btn--primary" style="min-height:40px;padding:6px 14px;font-size:0.9rem;"
+            data-act="start-encounter" data-arg="${slope.id}">
+            さかもんに あう！
+          </button>`;
+        gpsBanner.classList.remove("hidden");
+      },
+    });
+    invalidateMapSize();
+    startGpsWatch();
+  }
+}
+
+function openModal(html) {
+  modalContent.innerHTML = html;
+  modalOverlay.classList.remove("hidden");
+}
+
+function closeModal() {
+  cleanupActiveGame();
+  modalOverlay.classList.add("hidden");
+  modalContent.innerHTML = "";
+}
+
+function openSlopeSheet(slopeId) {
+  const slope = slopeById.get(slopeId);
+  if (!slope) return;
+  slopeSheetBody.dataset.slopeId = slopeId;
+  slopeSheetBody.innerHTML = renderSlopeDetailHtml(slope, appState);
+  slopeSheet.classList.remove("hidden");
+}
+
+function closeSlopeSheet() {
+  slopeSheet.classList.add("hidden");
+  slopeSheetBody.innerHTML = "";
+}
+
+function renderSafetyHtml(isFirstLaunch = false) {
+  return `
+    <div class="modal-header">
+      <h2 class="modal-title">🛡️ あそびかたと <ruby>安全<rt>あんぜん</rt></ruby>のおやくそく</h2>
+      ${isFirstLaunch ? "" : '<button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>'}
+    </div>
+    <p style="margin:0 0 8px;font-size:0.95rem;">
+      長崎の 坂を めぐって「さかもん」と なかよしに なろう！<br>
+      出かける まえに、4つの おやくそくを まもってね。
+    </p>
+    <ol class="safety-list">
+      <li><ruby>歩<rt>ある</rt></ruby>きながら 画面を みない。さかもんに 出会ったら、<ruby>安全<rt>あんぜん</rt></ruby>な 場所で 止まって 遊ぼう。</li>
+      <li>車や 自転車に 気をつける。坂道では 走らない。</li>
+      <li>ひとりで 遠くへ 行かない。大人の 人と いっしょに、または 行く 場所を つたえてから 出かけよう。</li>
+      <li><ruby>暗<rt>くら</rt></ruby>く なったら <ruby>冒険<rt>ぼうけん</rt></ruby>は おしまいに する。</li>
+    </ol>
+    <p style="font-size:0.85rem;color:#4b5563;margin:0 0 14px;">
+      ※ おうちや 教室で 試したい ときは「おためしモード」で GPSなしでも 遊べるよ。<br>
+      ※ データ: Code for Nagasaki（長崎の坂）
+    </p>
+    <button type="button" class="btn btn--primary btn--xl" data-act="ack-safety">
+      わかった！
+    </button>
+    ${
+      isFirstLaunch
+        ? ""
+        : `<button type="button" class="btn btn--ghost btn--lg" style="margin-top:10px;" data-act="ask-reset">
+             🔄 クリアきろくを <ruby>初期化<rt>しょきか</rt></ruby>（リセット）
+           </button>`
+    }
+  `;
+}
+
+function renderResetConfirmHtml() {
+  return `
+    <div class="modal-header">
+      <h2 class="modal-title">🔄 <ruby>初期化<rt>しょきか</rt></ruby>の かくにん</h2>
+      <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
+    </div>
+    <div class="speech-box">
+      クリアした 坂と あつめた カード・さかもんの きろくを すべて 消して、はじめから（0/5）に もどしますか？
+    </div>
+    <div class="stack-actions">
+      <button type="button" class="btn btn--primary btn--xl" data-act="confirm-reset">
+        はい、はじめからにする
+      </button>
+      <button type="button" class="btn btn--ghost btn--lg" data-act="close-modal">
+        やめる
+      </button>
+    </div>
+  `;
+}
+
+function handleStartEncounter(slopeId) {
+  try {
+    const slope = slopeById.get(slopeId);
+    if (!slope || !slope.monster_id) {
+      throw new Error("さかもんが 見つかりませんでした。");
+    }
+    closeSlopeSheet();
+    openModal(renderEncounterHtml(slope));
+  } catch (err) {
+    openModal(renderErrorHtml(err?.message || "画面を ひらけませんでした。"));
+  }
+}
+
+function handleOpenRule(slopeId) {
+  try {
+    const slope = slopeById.get(slopeId);
+    if (!slope) throw new Error("坂が 見つかりませんでした。");
+    openModal(renderRuleHtml(slope));
+  } catch (err) {
+    openModal(renderErrorHtml(err?.message || "ルール画面を ひらけませんでした。"));
+  }
+}
+
+function handleStartGame(slopeId) {
+  try {
+    const slope = slopeById.get(slopeId);
+    if (!slope) throw new Error("坂が 見つかりませんでした。");
+    modalOverlay.classList.remove("hidden");
+    mountMinigame({
+      container: modalContent,
+      slope,
+      onComplete: (completedSlope, extra) => {
+        if (!appState.clearedIds.includes(completedSlope.id)) {
+          appState.clearedIds.push(completedSlope.id);
+          saveState(appState);
+          refreshMapStates();
+        }
+        openModal(renderResultHtml(completedSlope, extra));
+      },
+    });
+  } catch (err) {
+    openModal(renderErrorHtml(err?.message || "ゲームを 始められませんでした。"));
+  }
+}
+
+function handleAction(act, arg) {
+  playTap();
+  switch (act) {
+    case "start-adventure":
+      appState.trialMode = false;
+      saveState(appState);
+      syncControls();
+      showScreen("map");
+      break;
+
+    case "start-trial":
+      appState.trialMode = true;
+      saveState(appState);
+      syncControls();
+      showScreen("map");
+      break;
+
+    case "go-title":
+      closeSlopeSheet();
+      closeModal();
+      showScreen("title");
+      break;
+
+    case "toggle-trial":
+      appState.trialMode = !appState.trialMode;
+      saveState(appState);
+      syncControls();
+      if (!slopeSheet.classList.contains("hidden") && slopeSheetBody.dataset.slopeId) {
+        openSlopeSheet(slopeSheetBody.dataset.slopeId);
+      }
+      break;
+
+    case "toggle-mute":
+      appState.muted = !appState.muted;
+      saveState(appState);
+      syncControls();
+      break;
+
+    case "open-safety":
+      openModal(renderSafetyHtml(false));
+      break;
+
+    case "ack-safety":
+      appState.safetySeen = true;
+      saveState(appState);
+      closeModal();
+      break;
+
+    case "ask-reset":
+      openModal(renderResetConfirmHtml());
+      break;
+
+    case "confirm-reset":
+      resetCleared(appState);
+      refreshMapStates();
+      closeSlopeSheet();
+      closeModal();
+      break;
+
+    case "close-sheet":
+      closeSlopeSheet();
+      break;
+
+    case "close-modal":
+      closeModal();
+      break;
+
+    case "toggle-course": {
+      const list = document.getElementById("course-list");
+      const arrow = document.getElementById("course-toggle-arrow");
+      if (list && arrow) {
+        const hidden = list.classList.toggle("hidden");
+        arrow.textContent = hidden ? "▲" : "▼";
+      }
+      break;
+    }
+
+    case "focus-slope":
+      focusSlopeOnMap(arg);
+      openSlopeSheet(arg);
+      break;
+
+    case "locate-me":
+      locateUserOnce((errMsg) => {
+        if (errMsg) {
+          openModal(renderErrorHtml(errMsg));
+        }
+      });
+      break;
+
+    case "enable-trial-and-play":
+      appState.trialMode = true;
+      saveState(appState);
+      syncControls();
+      handleStartEncounter(arg);
+      break;
+
+    case "start-encounter":
+      handleStartEncounter(arg);
+      break;
+
+    case "open-rule":
+      handleOpenRule(arg);
+      break;
+
+    case "start-game":
+      handleStartGame(arg);
+      break;
+
+    case "open-card": {
+      const s = slopeById.get(arg);
+      if (s) openModal(renderStoryCardHtml(s, "kids"));
+      break;
+    }
+
+    case "card-mode": {
+      const [id, mode] = String(arg || "").split(":");
+      const s = slopeById.get(id);
+      if (s) openModal(renderStoryCardHtml(s, mode));
+      break;
+    }
+
+    case "open-zukan":
+      openModal(renderZukanHtml(slopes, appState));
+      break;
+
+    case "zukan-tab":
+      setZukanTab(arg);
+      openModal(renderZukanHtml(slopes, appState));
+      break;
+
+    case "zukan-sort":
+      setZukanSort(arg);
+      openModal(renderZukanHtml(slopes, appState));
+      break;
+
+    case "zukan-locked":
+      // 未開放カードはなにもしない（ヒント表示済み）
+      break;
+
+    case "zukan-pick-slope":
+      closeModal();
+      showScreen("map");
+      focusSlopeOnMap(arg);
+      openSlopeSheet(arg);
+      break;
+
+    default:
+      break;
+  }
+}
+
+async function bootstrap() {
+  syncControls();
+
+  const preview = document.getElementById("title-monsters-preview");
+  if (preview) {
+    preview.innerHTML = ["hoshimin", "idoido", "marumaru", "ryuryu", "gontabunta"]
+      .map((id) => renderMonsterSvg(id, "happy"))
+      .join("");
+  }
+
+  // イベント委譲：全画面の data-act ボタンを単一ハンドラで処理（inline onclick 不使用）
+  document.getElementById("app").addEventListener("click", (e) => {
+    const target = e.target.closest("[data-act]");
+    if (!target) return;
+    const act = target.dataset.act;
+    const arg = target.dataset.arg || "";
+    handleAction(act, arg);
+  });
+
+  try {
+    const res = await fetch("./data/slopes.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    slopes = await res.json();
+    slopeById = new Map(slopes.map((s) => [s.id, s]));
+  } catch (err) {
+    openModal(
+      renderErrorHtml(
+        `坂データの 読み込みに 失敗したよ。（${err?.message || "ネットワークエラー"}）`
+      )
+    );
+    return;
+  }
+
+  if (!appState.safetySeen) {
+    openModal(renderSafetyHtml(true));
+  }
+}
+
+bootstrap();

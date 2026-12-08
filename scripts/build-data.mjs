@@ -1,0 +1,486 @@
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
+import https from "node:https";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+const XLSX_PATH = path.join(ROOT, "docs", "nagasaki_saka_data.xlsx");
+const OUT_DIR = path.join(ROOT, "data");
+const OUT_PATH = path.join(OUT_DIR, "slopes.json");
+const KML_URL =
+  "https://www.google.com/maps/d/kml?mid=1fFS8-ZjT0SFcVBHZSYRtCLUQ3jAeuXk&forcekml=1";
+
+// --- Minimal ZIP reader using Node built-in zlib ---
+function readZipEntries(buffer) {
+  // Find End of Central Directory (EOCD) signature 0x06054b50
+  let eocdOffset = -1;
+  for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 65557); i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) throw new Error("EOCD not found in xlsx");
+  const cdOffset = buffer.readUInt32LE(eocdOffset + 16);
+  const totalEntries = buffer.readUInt16LE(eocdOffset + 10);
+
+  const entries = new Map();
+  let ptr = cdOffset;
+  for (let i = 0; i < totalEntries; i++) {
+    if (buffer.readUInt32LE(ptr) !== 0x02014b50) {
+      throw new Error("Invalid central directory header");
+    }
+    const compMethod = buffer.readUInt16LE(ptr + 10);
+    const compSize = buffer.readUInt32LE(ptr + 20);
+    const nameLen = buffer.readUInt16LE(ptr + 28);
+    const extraLen = buffer.readUInt16LE(ptr + 30);
+    const commentLen = buffer.readUInt16LE(ptr + 32);
+    const localHeaderOffset = buffer.readUInt32LE(ptr + 42);
+    const name = buffer.toString("utf8", ptr + 46, ptr + 46 + nameLen);
+
+    // Read local file header to find exact data offset
+    if (buffer.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
+      throw new Error("Invalid local file header");
+    }
+    const lhNameLen = buffer.readUInt16LE(localHeaderOffset + 26);
+    const lhExtraLen = buffer.readUInt16LE(localHeaderOffset + 28);
+    const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+    const compData = buffer.subarray(dataStart, dataStart + compSize);
+
+    let data;
+    if (compMethod === 0) {
+      data = compData;
+    } else if (compMethod === 8) {
+      data = zlib.inflateRawSync(compData);
+    } else {
+      throw new Error(`Unsupported compression method ${compMethod} for ${name}`);
+    }
+    entries.set(name, data);
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+
+function decodeXmlEntities(str) {
+  return str
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&amp;/g, "&");
+}
+
+function parseSharedStrings(xml) {
+  const strings = [];
+  const siRegex = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
+  let m;
+  while ((m = siRegex.exec(xml)) !== null) {
+    const inner = m[1];
+    const tParts = [];
+    const tRegex = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+    let tm;
+    while ((tm = tRegex.exec(inner)) !== null) {
+      tParts.push(decodeXmlEntities(tm[1]));
+    }
+    strings.push(tParts.join(""));
+  }
+  return strings;
+}
+
+function parseSheetRows(xml, sharedStrings) {
+  const rows = [];
+  const rowRegex = /<row\b[^>]*>([\s\S]*?)<\/row>/g;
+  let rm;
+  while ((rm = rowRegex.exec(xml)) !== null) {
+    const rowObj = {};
+    const cellRegex = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    let cm;
+    while ((cm = cellRegex.exec(rm[1])) !== null) {
+      const attrs = cm[1];
+      const cellBody = cm[2] || "";
+      if (!cellBody) continue;
+      const refMatch = attrs.match(/\br="([A-Z]+)\d+"/);
+      if (!refMatch) continue;
+      const col = refMatch[1];
+      const typeMatch = attrs.match(/\bt="([^"]+)"/);
+      const type = typeMatch ? typeMatch[1] : "";
+      let val = "";
+      if (type === "inlineStr") {
+        const tm = cellBody.match(/<t\b[^>]*>([\s\S]*?)<\/t>/);
+        val = tm ? decodeXmlEntities(tm[1]) : "";
+      } else {
+        const vm = cellBody.match(/<v\b[^>]*>([\s\S]*?)<\/v>/);
+        if (vm) {
+          val = type === "s" ? sharedStrings[parseInt(vm[1], 10)] ?? "" : decodeXmlEntities(vm[1]);
+        }
+      }
+      rowObj[col] = val;
+    }
+    rows.push(rowObj);
+  }
+  return rows;
+}
+
+function fetchText(url) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        return fetchText(res.headers.location).then(resolve, reject);
+      }
+      if (res.statusCode !== 200) {
+        return reject(new Error(`HTTP ${res.statusCode} fetching ${url}`));
+      }
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    });
+    req.on("error", reject);
+  });
+}
+
+function normalizeName(name) {
+  return String(name || "")
+    .trim()
+    .replace(/\u3000/g, " ")
+    .replace(/\s+/g, "")
+    .replace(/[（(].*?[）)]/g, (m) => m) // keep parens but normalize full/half
+    .replace(/（/g, "(")
+    .replace(/）/g, ")");
+}
+
+function baseName(name) {
+  return normalizeName(name).replace(/\(.*?\)/g, "");
+}
+
+function haversineMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function computeRouteLength(route) {
+  let total = 0;
+  for (let i = 1; i < route.length; i++) {
+    total += haversineMeters(route[i - 1][0], route[i - 1][1], route[i][0], route[i][1]);
+  }
+  return total;
+}
+
+function routeMinDistanceToPoint(route, lat, lng) {
+  let min = Infinity;
+  for (const [rlat, rlng] of route) {
+    const d = haversineMeters(lat, lng, rlat, rlng);
+    if (d < min) min = d;
+  }
+  return min;
+}
+
+function parseKmlPlacemarks(kmlText) {
+  const lines = [];
+  const pmRegex = /<Placemark\b[^>]*>([\s\S]*?)<\/Placemark>/g;
+  let pm;
+  while ((pm = pmRegex.exec(kmlText)) !== null) {
+    const body = pm[1];
+    let name = "";
+    const nameMatch = body.match(/<name>([\s\S]*?)<\/name>/);
+    if (nameMatch) {
+      name = decodeXmlEntities(nameMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")).trim();
+    }
+    if (!name) {
+      const extMatch = body.match(
+        /<Data\s+name="坂の名前">\s*<value>([\s\S]*?)<\/value>\s*<\/Data>/
+      );
+      if (extMatch) {
+        name = decodeXmlEntities(extMatch[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")).trim();
+      }
+    }
+    const coordRegex = /<coordinates>([\s\S]*?)<\/coordinates>/g;
+    let cm;
+    while ((cm = coordRegex.exec(body)) !== null) {
+      const coords = cm[1]
+        .trim()
+        .split(/\s+/)
+        .map((pair) => {
+          const [lngStr, latStr] = pair.split(",");
+          const lat = parseFloat(latStr);
+          const lng = parseFloat(lngStr);
+          if (Number.isFinite(lat) && Number.isFinite(lng)) {
+            return [Number(lat.toFixed(6)), Number(lng.toFixed(6))];
+          }
+          return null;
+        })
+        .filter(Boolean);
+      if (coords.length >= 2) {
+        lines.push({ name, coords });
+      }
+    }
+  }
+  return lines;
+}
+
+function parseGradientValue(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return null;
+  if (/^\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  return s;
+}
+
+function parseAngleAndDifficulty(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return { angle_deg: null, difficulty: "？" };
+  const cleaned = s.replace(/°/g, "").trim();
+  if (/^\d+(\.\d+)?$/.test(cleaned)) {
+    const deg = parseFloat(cleaned);
+    let difficulty = "？";
+    if (deg < 6) difficulty = "やさしい";
+    else if (deg < 12) difficulty = "ふつう";
+    else difficulty = "つよい坂";
+    return { angle_deg: deg, difficulty };
+  }
+  // Range or non-numeric string
+  return { angle_deg: s, difficulty: "？" };
+}
+
+function parseAliases(raw) {
+  const s = String(raw || "").trim();
+  if (!s || s === "なし" || s === "-") return [];
+  return s
+    .split(/[、,・/]/)
+    .map((x) => x.trim())
+    .filter((x) => x && x !== "なし" && x !== "-");
+}
+
+const SAMPLE_META = {
+  NS118: {
+    monster_id: "hoshimin",
+    course_order: 1,
+    story_kids:
+      "長崎の まちから 見て 西の ほうに ある 急な 坂だよ。むかし 浦上へ つづく「浦上街道」の 一部で、二十六聖人殉教地へ のぼる 大切な 道なんだ。",
+  },
+  NS202: {
+    monster_id: "idoido",
+    course_order: 2,
+    story_kids:
+      "桜町小学校の あたりに むかし「サント・ドミンゴ教会」が あり、そのあと 末次平蔵が 長崎代官の お屋敷を 建てたよ。いまも 深さ 約9.6メートルの 大きな 井戸が 残っているんだ。",
+  },
+  NS201: {
+    monster_id: "marumaru",
+    course_order: 3,
+    story_kids:
+      "長崎で はじめて 石だたみが しかれた 歴史の ある 坂だよ。いまは まんまるな マンホールが たくさん ならんでいるから「マンホールの坂」と よばれているんだ。",
+  },
+  NS109: {
+    monster_id: "ryuryu",
+    course_order: 4,
+    story_kids:
+      "むかし この坂の 両がわに 長州屋敷と 小倉屋敷が あったことから、宮本武蔵と 佐々木小次郎が たたかった「巌流島」に ちなんで 名づけられたよ。いまは この名前で よぶ人は ほとんど いないんだ。",
+  },
+  NS108: {
+    monster_id: "gontabunta",
+    course_order: 5,
+    story_kids:
+      "1700年に おきた「深堀喧嘩騒動」の きっかけに なった 石だんの 坂だよ。近くに 大音寺や 天満宮が あったことから、大音寺坂・天満宮坂とも よばれて いたんだ。",
+  },
+};
+
+async function main() {
+  console.log("Reading Excel:", XLSX_PATH);
+  const xlsxBuf = fs.readFileSync(XLSX_PATH);
+  const entries = readZipEntries(xlsxBuf);
+  const sharedStrings = parseSharedStrings(entries.get("xl/sharedStrings.xml").toString("utf8"));
+  const sheet1Rows = parseSheetRows(entries.get("xl/worksheets/sheet1.xml").toString("utf8"), sharedStrings);
+  const sheet2Rows = parseSheetRows(entries.get("xl/worksheets/sheet2.xml").toString("utf8"), sharedStrings);
+
+  // Build map of sheet2 by normalized name
+  const sheet2ByName = new Map();
+  for (let i = 1; i < sheet2Rows.length; i++) {
+    const r = sheet2Rows[i];
+    const name = String(r.B || "").trim();
+    if (!name) continue;
+    sheet2ByName.set(normalizeName(name), {
+      name,
+      furigana: String(r.C || "").trim(),
+      place: String(r.D || "").trim(),
+      story: String(r.E || "").trim(),
+      origin: String(r.F || "").trim(),
+      aliases: String(r.G || "").trim(),
+      gradient: String(r.H || "").trim(),
+      angle: String(r.I || "").trim(),
+    });
+  }
+
+  // Parse sheet1 valid rows (NSxxx)
+  const slopes = [];
+  for (let i = 1; i < sheet1Rows.length; i++) {
+    const r = sheet1Rows[i];
+    const id = String(r.A || "").trim();
+    const name = String(r.B || "").trim();
+    if (!id || !name) continue;
+
+    const norm = normalizeName(name);
+    const s2 = sheet2ByName.get(norm);
+
+    const furigana = String(r.C || "").trim() || (s2 ? s2.furigana : "");
+    // Prefer sheet2 for place and origin when sheet1 is empty or sheet2 has fuller detail
+    let place = String(r.D || "").trim();
+    if (s2 && s2.place && (!place || place === "-" || place === "なし")) {
+      place = s2.place;
+    }
+    const story = String(r.E || "").trim() || (s2 ? s2.story : "");
+    let originRaw = String(r.F || "").trim();
+    if (s2 && s2.origin && (!originRaw || originRaw === "-" || originRaw === "なし")) {
+      originRaw = s2.origin;
+    }
+    const origin = originRaw && originRaw !== "-" && originRaw !== "なし" ? originRaw : null;
+
+    let aliasRaw = String(r.G || "").trim();
+    if ((!aliasRaw || aliasRaw === "-" || aliasRaw === "なし") && s2 && s2.aliases) {
+      aliasRaw = s2.aliases;
+    }
+    const aliases = parseAliases(aliasRaw);
+
+    const gradRaw = String(r.H || "").trim() || (s2 ? s2.gradient : "");
+    const angleRaw = String(r.I || "").trim() || (s2 ? s2.angle : "");
+    const gradient = parseGradientValue(gradRaw);
+    const { angle_deg, difficulty } = parseAngleAndDifficulty(angleRaw);
+
+    const lat = parseFloat(r.J);
+    const lng = parseFloat(r.K);
+
+    const sampleMeta = SAMPLE_META[id] || null;
+
+    slopes.push({
+      id,
+      name,
+      furigana,
+      aliases,
+      place,
+      gradient,
+      angle_deg,
+      difficulty,
+      point: {
+        lat: Number(lat.toFixed(6)),
+        lng: Number(lng.toFixed(6)),
+      },
+      route: [],
+      extra_routes: [],
+      length_m: 0,
+      story,
+      origin,
+      story_kids: sampleMeta ? sampleMeta.story_kids : null,
+      is_sample: Boolean(sampleMeta),
+      monster_id: sampleMeta ? sampleMeta.monster_id : null,
+      course_order: sampleMeta ? sampleMeta.course_order : null,
+    });
+  }
+
+  console.log(`Parsed ${slopes.length} Excel slopes.`);
+
+  console.log("Fetching KML...");
+  const kmlText = await fetchText(KML_URL);
+  const kmlLines = parseKmlPlacemarks(kmlText);
+  console.log(`Parsed ${kmlLines.length} KML lines.`);
+
+  // Match each KML line to the best Excel slope by name + nearest distance
+  const matchedLines = new Set();
+  for (let li = 0; li < kmlLines.length; li++) {
+    const line = kmlLines[li];
+    const lineNorm = normalizeName(line.name);
+    const lineBase = baseName(line.name);
+
+    // Candidate slopes with exact normalized name or base name match
+    let candidates = slopes.filter(
+      (s) => normalizeName(s.name) === lineNorm || baseName(s.name) === lineBase
+    );
+    if (candidates.length === 0) {
+      // Fallback: check substring match
+      candidates = slopes.filter(
+        (s) =>
+          normalizeName(s.name).includes(lineBase) ||
+          lineBase.includes(baseName(s.name))
+      );
+    }
+
+    let bestSlope = null;
+    let bestDist = Infinity;
+    const pool = candidates.length > 0 ? candidates : slopes;
+    for (const s of pool) {
+      const d = routeMinDistanceToPoint(line.coords, s.point.lat, s.point.lng);
+      if (d < bestDist) {
+        bestDist = d;
+        bestSlope = s;
+      }
+    }
+
+    if (bestSlope && (candidates.length > 0 || bestDist < 150)) {
+      if (bestSlope.route.length === 0) {
+        bestSlope.route = line.coords;
+      } else {
+        bestSlope.extra_routes.push(line.coords);
+      }
+      matchedLines.add(li);
+    } else {
+      console.warn(
+        `Unmatched KML line: "${line.name}" (best=${bestSlope?.name}, dist=${Math.round(bestDist)}m)`
+      );
+    }
+  }
+
+  // Compute length_m for all slopes
+  let missingRouteCount = 0;
+  for (const s of slopes) {
+    if (s.route.length > 0) {
+      let len = computeRouteLength(s.route);
+      for (const er of s.extra_routes) {
+        len += computeRouteLength(er);
+      }
+      s.length_m = Math.round(len);
+    } else {
+      missingRouteCount++;
+      s.route = [[s.point.lat, s.point.lng]];
+    }
+    if (s.extra_routes.length === 0) {
+      delete s.extra_routes;
+    }
+  }
+
+  // Assign map_number: 1..5 for sample slopes, 6..77 for remaining slopes in id order
+  let nextNum = 6;
+  const nonSamplesSorted = slopes
+    .filter((s) => !s.is_sample)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  for (const s of slopes) {
+    if (s.is_sample) {
+      s.map_number = s.course_order;
+    }
+  }
+  for (const s of nonSamplesSorted) {
+    s.map_number = nextNum++;
+  }
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(OUT_PATH, JSON.stringify(slopes, null, 2), "utf8");
+
+  console.log(`Wrote ${slopes.length} slopes to ${OUT_PATH}`);
+  console.log(`Matched KML lines: ${matchedLines.size}/${kmlLines.length}, missingRouteCount=${missingRouteCount}`);
+  for (const s of slopes.filter((x) => x.is_sample)) {
+    console.log(
+      `  Sample [${s.course_order}] ${s.id} ${s.name}: routePts=${s.route.length}, length_m=${s.length_m}, angle=${s.angle_deg}, diff=${s.difficulty}`
+    );
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

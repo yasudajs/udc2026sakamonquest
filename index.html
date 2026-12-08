@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>さかもんクエスト 〜長崎の坂の大冒険〜</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル画面 -->
+    <section id="screen-title" class="screen screen--active" aria-label="タイトル画面">
+      <div class="title-hero">
+        <div class="title-badge">UDC2026 長崎の坂RPG</div>
+        <h1 class="title-logo">
+          さかもんクエスト
+          <span class="title-sub">〜<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>の<ruby>大冒険<rt>だいぼうけん</rt></ruby>〜</span>
+        </h1>
+        <p class="title-catch">「<ruby>歩<rt>ある</rt></ruby>いて、<ruby>遊<rt>あそ</rt></ruby>んで、<ruby>知<rt>し</rt></ruby>る。<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>。」</p>
+        <div id="title-monsters-preview" class="title-monsters-preview" aria-hidden="true"></div>
+        <div class="title-actions">
+          <button type="button" class="btn btn--primary btn--xl" data-act="start-adventure">
+            <span class="btn-label"><ruby>冒険<rt>ぼうけん</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<br><small class="btn-sub">GPSを<ruby>使<rt>つか</rt></ruby>う</small></span>
+          </button>
+          <button type="button" class="btn btn--trial btn--xl" data-act="start-trial">
+            <span class="btn-label">おためしモードで<ruby>遊<rt>あそ</rt></ruby>ぶ<br><small class="btn-sub">GPSを<ruby>使<rt>つか</rt></ruby>わない</small></span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--lg" data-act="open-safety">
+            あそびかたと <ruby>安全<rt>あんぜん</rt></ruby>
+          </button>
+        </div>
+        <p class="title-credit">データ: Code for Nagasaki（<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>）</p>
+      </div>
+    </section>
+
+    <!-- 地図画面 -->
+    <section id="screen-map" class="screen" aria-label="ちず画面">
+      <header class="topbar">
+        <button type="button" class="topbar-brand" data-act="go-title" title="タイトルへ">
+          <span class="topbar-title">さかもんクエスト</span>
+        </button>
+        <div class="topbar-actions">
+          <button type="button" id="btn-trial-toggle" class="chip-btn" data-act="toggle-trial">
+            GPS: ON
+          </button>
+          <button type="button" id="btn-mute-toggle" class="icon-btn" data-act="toggle-mute" aria-label="おとのオンオフ">
+            🔊
+          </button>
+          <button type="button" class="chip-btn chip-btn--zukan" data-act="open-zukan">
+            📖 <ruby>図鑑<rt>ずかん</rt></ruby>
+          </button>
+          <button type="button" class="icon-btn" data-act="open-safety" aria-label="あそびかたと安全">
+            ❓
+          </button>
+        </div>
+      </header>
+
+      <div class="map-wrap">
+        <div id="map" class="map-canvas"></div>
+
+        <button type="button" id="btn-gps-locate" class="fab-gps" data-act="locate-me" title="現在地へ">
+          📍 <ruby>現在地<rt>げんざいち</rt></ruby>
+        </button>
+
+        <!-- GPSで坂に近づいたときのバナー -->
+        <div id="gps-banner" class="gps-banner hidden" role="status"></div>
+      </div>
+
+      <!-- おすすめコースバー -->
+      <div id="course-panel" class="course-panel">
+        <button type="button" class="course-toggle" data-act="toggle-course">
+          <span>おすすめコース（5<ruby>坂<rt>さか</rt></ruby>）</span>
+          <span id="course-toggle-arrow">▲</span>
+        </button>
+        <div id="course-list" class="course-list hidden"></div>
+      </div>
+
+      <!-- 地図下の凡例（常時表示） -->
+      <footer class="map-legend">
+        <div class="legend-items">
+          <span class="legend-item"><span class="dot dot--green"></span><ruby>緑<rt>みどり</rt></ruby>＝クリア<ruby>済<rt>ず</rt></ruby>み</span>
+          <span class="legend-item"><span class="dot dot--orange"></span>オレンジ＝まだ</span>
+          <span class="legend-item"><span class="dot dot--blue"></span><ruby>青<rt>あお</rt></ruby>＝じゅんび<ruby>中<rt>ちゅう</rt></ruby></span>
+        </div>
+        <div class="legend-count">クリア <strong id="clear-count">0/5</strong></div>
+      </footer>
+    </section>
+
+    <!-- 坂の詳細ボトムシート -->
+    <div id="slope-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="坂のしょうさい">
+      <div class="sheet-backdrop" data-act="close-sheet"></div>
+      <div id="slope-sheet-body" class="sheet-body"></div>
+    </div>
+
+    <!-- モーダル（出会い / ミニゲーム / 物語カード / 図鑑 / 安全） -->
+    <div id="modal-overlay" class="modal hidden" role="dialog" aria-modal="true">
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
