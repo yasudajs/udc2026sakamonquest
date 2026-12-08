@@ -47,7 +47,7 @@ const GAME_RUNNERS = {
   },
   makimon: {
     title: "坂道を きれいに しよう！",
-    rule: "おつかいが 通れるように、坂道に おちている 落ち葉や 小石を ぜんぶ タップして きれいに しよう！",
+    rule: "坂道に おちている 6しゅるいの なかから、おだいに でた 3しゅるいだけを ぜんぶ タップして かたづけよう！",
     start: startMakimonGame,
   },
   chachamaru: {
