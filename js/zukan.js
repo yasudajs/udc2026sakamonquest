@@ -1,7 +1,7 @@
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 
 let activeTab = "cards"; // "cards" | "monsters" | "all"
-let sortMode = "name"; // "name" | "place"
+let sortMode = "number"; // "number" | "name" | "place" | "cleared"
 
 export function setZukanTab(tab) {
   activeTab = tab;
