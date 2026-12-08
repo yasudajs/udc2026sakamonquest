@@ -1,7 +1,13 @@
 import { playGood, playTap, playTryAgain } from "../sound.js";
 
+const LEVELS = [
+  { min: 32, max: 68, speed: 85 },
+  { min: 38, max: 62, speed: 110 },
+  { min: 42, max: 58, speed: 135 },
+];
+
 export function startJanpunGame({ stage, finish }) {
-  const TARGET = 3;
+  const TARGET = LEVELS.length;
   let hits = 0;
   let done = false;
   let pos = 10;
@@ -10,6 +16,7 @@ export function startJanpunGame({ stage, finish }) {
   let rafId = null;
   let finishTimer = null;
 
+  const first = LEVELS[0];
   stage.innerHTML = `
     <div class="game-box">
       <div class="game-status">
@@ -20,7 +27,7 @@ export function startJanpunGame({ stage, finish }) {
         <div id="jp-bar" class="progress-fill" style="width:0%;background:#dc2626;"></div>
       </div>
       <div style="position:relative;height:38px;border-radius:999px;background:#e5e7eb;border:2px solid #cbd5e1;overflow:hidden;">
-        <div style="position:absolute;left:35%;width:30%;top:0;bottom:0;background:rgba(34,197,94,0.35);border-left:2px dashed #16a34a;border-right:2px dashed #16a34a;"></div>
+        <div id="jp-zone" style="position:absolute;left:${first.min}%;width:${first.max - first.min}%;top:0;bottom:0;background:rgba(34,197,94,0.35);border-left:2px dashed #16a34a;border-right:2px dashed #16a34a;transition:left 0.25s ease,width 0.25s ease;"></div>
         <div id="jp-cursor" style="position:absolute;top:3px;bottom:3px;width:16px;margin-left:-8px;border-radius:999px;background:#ea580c;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,0.3);left:10%;"></div>
       </div>
       <div class="game-feedback" id="jp-fb">みどりの ゾーンに きたら「⛷️ 大ジャンプ！」をタップ！</div>
@@ -31,7 +38,18 @@ export function startJanpunGame({ stage, finish }) {
   `;
 
   const cursor = stage.querySelector("#jp-cursor");
-  const speed = 95; // % per second
+  const zone = stage.querySelector("#jp-zone");
+
+  function currentLevel() {
+    return LEVELS[Math.min(hits, LEVELS.length - 1)];
+  }
+
+  function updateZone() {
+    if (!zone) return;
+    const lv = currentLevel();
+    zone.style.left = `${lv.min}%`;
+    zone.style.width = `${lv.max - lv.min}%`;
+  }
 
   function tick(ts) {
     if (done) return;
@@ -39,7 +57,8 @@ export function startJanpunGame({ stage, finish }) {
     const dt = (ts - lastTime) / 1000;
     lastTime = ts;
 
-    pos += dir * speed * dt;
+    const lv = currentLevel();
+    pos += dir * lv.speed * dt;
     if (pos >= 94) {
       pos = 94;
       dir = -1;
@@ -59,8 +78,9 @@ export function startJanpunGame({ stage, finish }) {
     if (!btn || done) return;
     playTap();
 
+    const lv = currentLevel();
     const fb = stage.querySelector("#jp-fb");
-    if (pos >= 35 && pos <= 65) {
+    if (pos >= lv.min && pos <= lv.max) {
       hits += 1;
       playGood();
       const dist = Math.min(90, hits * 30);
@@ -79,8 +99,11 @@ export function startJanpunGame({ stage, finish }) {
           () => finish({ summary: "90mの 急な 地獄坂を 大ジャンプで のぼりきったよ！" }),
           700
         );
-      } else if (fb) {
-        fb.textContent = `ナイスジャンプ！（${hits}/${TARGET}）つぎも みどりを ねらおう！`;
+      } else {
+        updateZone();
+        if (fb) {
+          fb.textContent = `ナイスジャンプ！（${hits}/${TARGET}）つぎは ゾーンが せまく はやく なるぞ！`;
+        }
       }
     } else {
       playTryAgain();
