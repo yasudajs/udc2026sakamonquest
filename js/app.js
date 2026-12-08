@@ -26,6 +26,7 @@ import {
 let appState = loadState();
 let slopes = [];
 let slopeById = new Map();
+let deferredInstallPrompt = null;
 
 const screenTitle = document.getElementById("screen-title");
 const screenMap = document.getElementById("screen-map");
@@ -240,6 +241,19 @@ function handleAction(act, arg) {
       openModal(renderSafetyHtml(false));
       break;
 
+    case "install-pwa":
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice
+          .catch(() => {})
+          .finally(() => {
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById("btn-pwa-install");
+            if (installBtn) installBtn.classList.add("hidden");
+          });
+      }
+      break;
+
     case "ack-safety":
       appState.safetySeen = true;
       saveState(appState);
@@ -393,6 +407,22 @@ async function bootstrap() {
   if (!appState.safetySeen) {
     openModal(renderSafetyHtml(true));
   }
+
+  // PWA Service Worker 登録 & インストールボタン制御
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  const installBtn = document.getElementById("btn-pwa-install");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.classList.remove("hidden");
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.classList.add("hidden");
+  });
 }
 
 bootstrap();
