@@ -11,7 +11,7 @@ let onNearbySample = null;
 const slopeLayers = new Map(); // id -> { polylines: [], marker: L.Marker|null }
 
 // おためしモード用RPG歩行キャラ状態
-let walkerPos = [32.752, 129.8732]; // 長崎駅周辺からスタート
+let walkerPos = [32.7525, 129.8705]; // JR長崎駅（東口付近）からスタート
 let walkerMarker = null;
 let targetMarker = null;
 let walkTarget = null; // [lat, lng] | null
