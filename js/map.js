@@ -470,6 +470,9 @@ function startWalkTo(lat, lng) {
 
 function ensureWalkLoop() {
   if (rafId !== null) return;
+  if (leafletMap && leafletMap.getZoom() < 17) {
+    leafletMap.setView(walkerPos, 17, { animate: true });
+  }
   lastFrameTime = performance.now();
   rafId = requestAnimationFrame(walkStep);
 }
