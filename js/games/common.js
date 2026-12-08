@@ -10,6 +10,9 @@ import { startMakimonGame } from "./makimon.js";
 import { startChachamaruGame } from "./chachamaru.js";
 import { startChurippunGame } from "./churippun.js";
 import { startPintokoGame } from "./pintoko.js";
+import { startJanpunGame } from "./janpun.js";
+import { startSasayanGame } from "./sasayan.js";
+import { startKenchonGame } from "./kenchon.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -61,6 +64,21 @@ const GAME_RUNNERS = {
     title: "ぴんとこ どっこいしょ！坂のぼり",
     rule: "652mの 長い 坂を「ぴんとこ！どっこいしょ！」ボタンの タップで 元気に のぼりきろう！",
     start: startPintokoGame,
+  },
+  janpun: {
+    title: "ちこく回避！急坂ジャンプダッシュ",
+    rule: "うごく ゲージが みどりの ゾーンに きた タイミングで「⛷️ 大ジャンプ！」をタップしよう！3かい 成功で 90mの 急坂を のぼりきるよ。",
+    start: startJanpunGame,
+  },
+  sasayan: {
+    title: "ひそひそ ささやき聞きとり！",
+    rule: "ささやんが 1もじずつ ささやく ことばを よく 見て、あてはまる ことばを えらぼう（3もん 正解で クリア）！聞きのがしても もういちど 聞けるよ。",
+    start: startSasayanGame,
+  },
+  kenchon: {
+    title: "県庁坂 バス安全うんてん！",
+    rule: "375mの バス通りを 安全に はしろう！信号や 標識を よく 見て、「🚌 すすむ」か「🛑 とまる」を 5かい 正しく えらべば ゴールだよ！",
+    start: startKenchonGame,
   },
 };
 

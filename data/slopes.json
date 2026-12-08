@@ -378,10 +378,10 @@
     "length_m": 90,
     "story": "長崎は傾斜が厳しいところが多いため「地獄坂」と呼ばれる坂が沢山あるが、中でもスキーのジャンプ台並みと言われる坂。急坂でバスもなく、遅刻しそうな生徒にとっては文字通り地獄坂である。長崎南高校は1961年に開校。「気魄と情熱」を校訓、「学習と部活動の両立」を校是としている。",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "長崎には「地獄坂」と よばれる 急な 坂が たくさん あるよ。なかでも 南高校へ のぼる この坂は、スキーの ジャンプ台 みたいに 急なので、ちこく しそうな 生徒には とくに 大変なんだって！",
+    "is_sample": true,
+    "monster_id": "janpun",
+    "course_order": 11,
     "map_number": 6
   },
   {
@@ -410,10 +410,10 @@
     "length_m": 58,
     "story": "桜町電停付近から市役所議会棟横を通って国道34号線にぶつかる坂道。坂の途中にある喫茶店の名前から広く使われるようになりました",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "桜町電停の ちかくから 市役所の 横を 通って 国道へ ぬける 坂道だよ。坂の とちゅうに ある 喫茶店（きっさてん）の 名前から「ささやき坂」と よばれるように なったんだって。",
+    "is_sample": true,
+    "monster_id": "sasayan",
+    "course_order": 12,
     "map_number": 7
   },
   {
@@ -527,10 +527,10 @@
     "length_m": 375,
     "story": "旧県庁前国道202号・324号の坂。かつて旧県庁の所在地が森崎という岬の突端だったことから、両側に下る道は海へと続いていました。現在のようなバス通りになったのは建物疎開が行われた戦時中で、それまでは現在の江戸町商店街の坂を「県庁坂」と呼んでいました",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "むかし 旧県庁（きゅうけんちょう）が あった 場所は「森崎（もりさき）」という 海に つき出た みさき だったんだよ。戦時中に 大きな バス通りに なって、いまも まちの 大切な 坂道なんだ。",
+    "is_sample": true,
+    "monster_id": "kenchon",
+    "course_order": 13,
     "map_number": 10
   },
   {

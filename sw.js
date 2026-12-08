@@ -27,6 +27,9 @@ const PRECACHE_ASSETS = [
   "./js/games/chachamaru.js",
   "./js/games/churippun.js",
   "./js/games/pintoko.js",
+  "./js/games/janpun.js",
+  "./js/games/sasayan.js",
+  "./js/games/kenchon.js",
 ];
 
 self.addEventListener("install", (event) => {
