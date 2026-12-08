@@ -499,6 +499,33 @@ async function main() {
     s.map_number = nextNum++;
   }
 
+  // Merge #35 (NS133) into #31 (NS129) and trim overlapping segments with #32/#34 (#35 remains unassigned)
+  const s129 = slopes.find((s) => s.id === "NS129");
+  const s133 = slopes.find((s) => s.id === "NS133");
+  if (s129 && s133) {
+    s129.name = "オランダ坂";
+    if (s129.route.length > 1) {
+      s129.route = s129.route.slice(0, -1);
+    }
+    s129.extra_routes = [
+      [
+        [32.738411, 129.872726],
+        [32.738363, 129.872802],
+        [32.738341, 129.87286],
+        [32.738289, 129.87316],
+        [32.738071, 129.873429],
+      ],
+    ];
+    s129.story = s129.story.replace(/。?$/, "。") + s133.story;
+    s129.length_m = Math.round(
+      computeRouteLength(s129.route) + computeRouteLength(s129.extra_routes[0])
+    );
+    const idx133 = slopes.findIndex((s) => s.id === "NS133");
+    if (idx133 !== -1) {
+      slopes.splice(idx133, 1);
+    }
+  }
+
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(slopes, null, 2), "utf8");
 
