@@ -92,15 +92,27 @@ export function haversineMeters(lat1, lng1, lat2, lng2) {
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+function getSlopeAnchor(slope) {
+  if (Array.isArray(slope.route) && slope.route.length > 0) {
+    const first = slope.route[0];
+    const last = slope.route[slope.route.length - 1];
+    const dFirst = haversineMeters(slope.point.lat, slope.point.lng, first[0], first[1]);
+    const dLast = haversineMeters(slope.point.lat, slope.point.lng, last[0], last[1]);
+    return dFirst <= dLast ? first : last;
+  }
+  return [slope.point.lat, slope.point.lng];
+}
+
 function minDistanceToSlope(slope, lat, lng) {
-  let min = haversineMeters(lat, lng, slope.point.lat, slope.point.lng);
-  if (Array.isArray(slope.route)) {
+  if (Array.isArray(slope.route) && slope.route.length > 0) {
+    let min = Infinity;
     for (const [rlat, rlng] of slope.route) {
       const d = haversineMeters(lat, lng, rlat, rlng);
       if (d < min) min = d;
     }
+    return min;
   }
-  return min;
+  return haversineMeters(lat, lng, slope.point.lat, slope.point.lng);
 }
 
 export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
@@ -202,7 +214,7 @@ function addSlopeToMap(slope) {
     polylines.push(line);
   }
 
-  const marker = L.marker([slope.point.lat, slope.point.lng], {
+  const marker = L.marker(getSlopeAnchor(slope), {
     icon: slope.is_sample ? makeMarkerIcon(slope, false) : makeBlueMarkerIcon(slope),
     zIndexOffset: slope.is_sample ? 200 : 50,
   }).addTo(leafletMap);
@@ -272,13 +284,14 @@ export function renderCourseList() {
 export function focusSlopeOnMap(slopeId) {
   const slope = allSlopes.find((s) => s.id === slopeId);
   if (!slope || !leafletMap) return;
-  leafletMap.setView([slope.point.lat, slope.point.lng], 17, { animate: true });
+  leafletMap.setView(getSlopeAnchor(slope), 17, { animate: true });
 }
 
 export function walkToSlope(slopeId) {
   const slope = allSlopes.find((s) => s.id === slopeId);
   if (!slope || !leafletMap) return;
-  startWalkTo(slope.point.lat, slope.point.lng);
+  const [lat, lng] = getSlopeAnchor(slope);
+  startWalkTo(lat, lng);
 }
 
 export function invalidateMapSize() {
