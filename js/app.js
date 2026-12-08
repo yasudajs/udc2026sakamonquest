@@ -9,6 +9,7 @@ import {
   startGpsWatch,
   locateUserOnce,
   renderSlopeDetailHtml,
+  setTrialWalkerActive,
 } from "./map.js";
 import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
 import {
@@ -45,6 +46,7 @@ function syncControls() {
     btnTrialToggle.textContent = appState.trialMode ? "GPS: OFF" : "GPS: ON";
     btnTrialToggle.classList.toggle("chip-btn--active", !appState.trialMode);
   }
+  setTrialWalkerActive(appState.trialMode);
 }
 
 function showScreen(name) {
@@ -56,10 +58,10 @@ function showScreen(name) {
       getState: () => appState,
       onSlopeClick: (id) => openSlopeSheet(id),
       onGpsMatch: (slope, distM) => {
-        if (appState.trialMode) return;
+        const prefix = appState.trialMode ? "🚶" : "📍";
         gpsBanner.innerHTML = `
           <div>
-            <strong><ruby>${slope.name}<rt>${slope.furigana}</rt></ruby></strong> の 近く（約${distM}m）だよ！
+            ${prefix} <strong><ruby>${slope.name}<rt>${slope.furigana}</rt></ruby></strong> の 近く（約${distM}m）だよ！
           </div>
           <button type="button" class="btn btn--primary" style="min-height:40px;padding:6px 14px;font-size:0.9rem;"
             data-act="start-encounter" data-arg="${slope.id}">

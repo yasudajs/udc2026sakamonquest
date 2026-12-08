@@ -10,6 +10,64 @@ let onNearbySample = null;
 
 const slopeLayers = new Map(); // id -> { polylines: [], marker: L.Marker|null }
 
+// おためしモード用RPG歩行キャラ状態
+let walkerPos = [32.752, 129.8732]; // 長崎駅周辺からスタート
+let walkerMarker = null;
+let targetMarker = null;
+let walkTarget = null; // [lat, lng] | null
+let facingLeft = false;
+let isMoving = false;
+let rafId = null;
+let lastFrameTime = 0;
+let walkerControlsBound = false;
+const heldDirs = new Set(); // "up" | "down" | "left" | "right"
+const WALK_SPEED_MPS = 140; // おためしRPG用の快適移動速度（約140m/秒）
+
+function renderWalkerSvg() {
+  return `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="57" rx="14" ry="4.5" fill="rgba(0,0,0,0.22)"/>
+      <!-- リュック -->
+      <rect x="13" y="29" width="11" height="17" rx="4" fill="#0284c7" stroke="#1e293b" stroke-width="2.5"/>
+      <!-- あし -->
+      <rect x="23" y="45" width="7" height="10" rx="3" fill="#334155"/>
+      <rect x="34" y="45" width="7" height="10" rx="3" fill="#334155"/>
+      <!-- からだ -->
+      <rect x="21" y="29" width="22" height="19" rx="7" fill="#22c55e" stroke="#1e293b" stroke-width="2.5"/>
+      <!-- かお -->
+      <circle cx="33" cy="21" r="12" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+      <!-- ぼうし -->
+      <path d="M20 18 C21 8, 45 8, 46 18 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+      <rect x="33" y="15" width="17" height="4.5" rx="2" fill="#ea580c" stroke="#1e293b" stroke-width="2"/>
+      <!-- め・くち -->
+      <circle cx="37" cy="22" r="2" fill="#1e293b"/>
+      <path d="M34 26 Q37 28.5 40 26" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
+}
+
+function makeWalkerIcon() {
+  const cls = ["walker-icon"];
+  if (facingLeft) cls.push("walker-icon--left");
+  if (isMoving) cls.push("walker-icon--moving");
+  return L.divIcon({
+    className: "",
+    html: `<div class="${cls.join(" ")}">${renderWalkerSvg()}</div>`,
+    iconSize: [44, 44],
+    iconAnchor: [22, 38],
+  });
+}
+
+function updateWalkerVisual() {
+  if (!walkerMarker) return;
+  walkerMarker.setLatLng(walkerPos);
+  const el = walkerMarker.getElement();
+  const inner = el ? el.querySelector(".walker-icon") : null;
+  if (inner) {
+    inner.classList.toggle("walker-icon--left", facingLeft);
+    inner.classList.toggle("walker-icon--moving", isMoving);
+  }
+}
+
 export function haversineMeters(lat1, lng1, lat2, lng2) {
   const R = 6371000;
   const toRad = (d) => (d * Math.PI) / 180;
@@ -67,8 +125,16 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
     addSlopeToMap(slope);
   }
 
+  // 地図タップで歩行移動（おためしモード時）
+  leafletMap.on("click", (e) => {
+    if (!getAppState || !getAppState().trialMode) return;
+    startWalkTo(e.latlng.lat, e.latlng.lng);
+  });
+
+  bindWalkerControls();
   renderCourseList();
   refreshMapStates();
+  setTrialWalkerActive(Boolean(getAppState && getAppState().trialMode));
 }
 
 function makeMarkerIcon(slope, isCleared) {
@@ -114,7 +180,10 @@ function addSlopeToMap(slope) {
       opacity: slope.is_sample ? 0.92 : 0.65,
     }).addTo(leafletMap);
 
-    line.on("click", () => onSelectSlope(slope.id));
+    line.on("click", (e) => {
+      L.DomEvent.stopPropagation(e);
+      onSelectSlope(slope.id);
+    });
     line.bindTooltip(tooltipHtml(slope, false), { sticky: true });
     polylines.push(line);
   }
@@ -123,7 +192,10 @@ function addSlopeToMap(slope) {
     icon: slope.is_sample ? makeMarkerIcon(slope, false) : makeBlueMarkerIcon(slope),
     zIndexOffset: slope.is_sample ? 200 : 50,
   }).addTo(leafletMap);
-  marker.on("click", () => onSelectSlope(slope.id));
+  marker.on("click", (e) => {
+    L.DomEvent.stopPropagation(e);
+    onSelectSlope(slope.id);
+  });
   marker.bindTooltip(tooltipHtml(slope, false), { direction: "top", offset: [0, -14] });
 
   slopeLayers.set(slope.id, { polylines, marker });
@@ -210,6 +282,13 @@ export function startGpsWatch() {
 }
 
 export function locateUserOnce(onFeedback) {
+  if (getAppState && getAppState().trialMode) {
+    if (leafletMap) {
+      leafletMap.panTo(walkerPos, { animate: true });
+    }
+    onFeedback(null);
+    return;
+  }
   if (!("geolocation" in navigator)) {
     onFeedback("この 端末では GPSが つかえないみたい。おためしモードで 遊べるよ！");
     return;
@@ -230,20 +309,7 @@ export function locateUserOnce(onFeedback) {
   );
 }
 
-function handlePosition(lat, lng) {
-  if (!leafletMap) return;
-  if (!playerMarker) {
-    playerMarker = L.circleMarker([lat, lng], {
-      radius: 9,
-      color: "#ffffff",
-      weight: 3,
-      fillColor: "#0284c7",
-      fillOpacity: 1,
-    }).addTo(leafletMap);
-  } else {
-    playerMarker.setLatLng([lat, lng]);
-  }
-
+function checkProximity(lat, lng) {
   const samples = allSlopes.filter((s) => s.is_sample);
   let nearest = null;
   let nearestDist = Infinity;
@@ -261,6 +327,230 @@ function handlePosition(lat, lng) {
     const banner = document.getElementById("gps-banner");
     if (banner) banner.classList.add("hidden");
   }
+}
+
+function handlePosition(lat, lng) {
+  if (!leafletMap) return;
+  if (!playerMarker) {
+    playerMarker = L.circleMarker([lat, lng], {
+      radius: 9,
+      color: "#ffffff",
+      weight: 3,
+      fillColor: "#0284c7",
+      fillOpacity: 1,
+    }).addTo(leafletMap);
+  } else {
+    playerMarker.setLatLng([lat, lng]);
+  }
+  if (!getAppState || !getAppState().trialMode) {
+    checkProximity(lat, lng);
+  }
+}
+
+export function setTrialWalkerActive(isTrial) {
+  const dpad = document.getElementById("rpg-dpad");
+  if (dpad) {
+    dpad.classList.toggle("hidden", !isTrial);
+  }
+  if (!leafletMap) return;
+
+  if (isTrial) {
+    if (!walkerMarker) {
+      walkerMarker = L.marker(walkerPos, {
+        icon: makeWalkerIcon(),
+        zIndexOffset: 300,
+        interactive: false,
+      }).addTo(leafletMap);
+    }
+    checkProximity(walkerPos[0], walkerPos[1]);
+  } else {
+    stopWalking();
+    if (walkerMarker) {
+      walkerMarker.remove();
+      walkerMarker = null;
+    }
+    if (targetMarker) {
+      targetMarker.remove();
+      targetMarker = null;
+    }
+    const banner = document.getElementById("gps-banner");
+    if (banner) banner.classList.add("hidden");
+  }
+}
+
+function clearTargetMarker() {
+  walkTarget = null;
+  if (targetMarker) {
+    targetMarker.remove();
+    targetMarker = null;
+  }
+}
+
+function stopWalking() {
+  heldDirs.clear();
+  clearTargetMarker();
+  isMoving = false;
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  updateWalkerVisual();
+}
+
+function startWalkTo(lat, lng) {
+  heldDirs.clear();
+  walkTarget = [lat, lng];
+  if (targetMarker) targetMarker.remove();
+  targetMarker = L.marker([lat, lng], {
+    icon: L.divIcon({
+      className: "",
+      html: '<div class="walk-target"></div>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+    }),
+    interactive: false,
+    zIndexOffset: 250,
+  }).addTo(leafletMap);
+  ensureWalkLoop();
+}
+
+function ensureWalkLoop() {
+  if (rafId !== null) return;
+  lastFrameTime = performance.now();
+  rafId = requestAnimationFrame(walkStep);
+}
+
+function walkStep(now) {
+  const dt = Math.min(0.05, Math.max(0.008, (now - lastFrameTime) / 1000));
+  lastFrameTime = now;
+
+  if (!getAppState || !getAppState().trialMode || !leafletMap) {
+    stopWalking();
+    return;
+  }
+
+  let moved = false;
+  const metersPerDegLat = 111320;
+  const metersPerDegLng = 111320 * Math.cos((walkerPos[0] * Math.PI) / 180);
+
+  if (heldDirs.size > 0) {
+    clearTargetMarker();
+    let dy = 0;
+    let dx = 0;
+    if (heldDirs.has("up")) dy += 1;
+    if (heldDirs.has("down")) dy -= 1;
+    if (heldDirs.has("left")) dx -= 1;
+    if (heldDirs.has("right")) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const norm = Math.hypot(dx, dy);
+      const stepM = WALK_SPEED_MPS * dt;
+      walkerPos = [
+        walkerPos[0] + ((dy / norm) * stepM) / metersPerDegLat,
+        walkerPos[1] + ((dx / norm) * stepM) / metersPerDegLng,
+      ];
+      if (dx < 0) facingLeft = true;
+      else if (dx > 0) facingLeft = false;
+      moved = true;
+    }
+  } else if (walkTarget) {
+    const dist = haversineMeters(walkerPos[0], walkerPos[1], walkTarget[0], walkTarget[1]);
+    const stepM = WALK_SPEED_MPS * dt;
+    if (dist <= stepM + 2) {
+      walkerPos = [...walkTarget];
+      clearTargetMarker();
+      moved = true;
+    } else {
+      const ratio = stepM / dist;
+      const dLat = walkTarget[0] - walkerPos[0];
+      const dLng = walkTarget[1] - walkerPos[1];
+      if (dLng < -1e-7) facingLeft = true;
+      else if (dLng > 1e-7) facingLeft = false;
+      walkerPos = [walkerPos[0] + dLat * ratio, walkerPos[1] + dLng * ratio];
+      moved = true;
+    }
+  }
+
+  isMoving = moved && (heldDirs.size > 0 || walkTarget !== null);
+  updateWalkerVisual();
+
+  if (moved) {
+    checkProximity(walkerPos[0], walkerPos[1]);
+    // 画面端に出そうになったら追従
+    const bounds = leafletMap.getBounds().pad(-0.18);
+    if (!bounds.contains(walkerPos)) {
+      leafletMap.panTo(walkerPos, { animate: false });
+    }
+  }
+
+  if (heldDirs.size > 0 || walkTarget !== null) {
+    rafId = requestAnimationFrame(walkStep);
+  } else {
+    isMoving = false;
+    rafId = null;
+    updateWalkerVisual();
+  }
+}
+
+function bindWalkerControls() {
+  if (walkerControlsBound) return;
+  walkerControlsBound = true;
+
+  const dpad = document.getElementById("rpg-dpad");
+  if (dpad) {
+    const releaseAll = () => {
+      heldDirs.clear();
+      dpad.querySelectorAll(".dpad-btn--pressed").forEach((b) => b.classList.remove("dpad-btn--pressed"));
+    };
+
+    dpad.addEventListener("pointerdown", (e) => {
+      const btn = e.target.closest("[data-dir]");
+      if (!btn) return;
+      e.preventDefault();
+      const dir = btn.dataset.dir;
+      heldDirs.add(dir);
+      btn.classList.add("dpad-btn--pressed");
+      // 単発タップでも少し歩くように最小ステップを進める
+      ensureWalkLoop();
+    });
+
+    dpad.addEventListener("pointerup", releaseAll);
+    dpad.addEventListener("pointercancel", releaseAll);
+    dpad.addEventListener("pointerleave", releaseAll);
+  }
+
+  const keyToDir = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right",
+    w: "up",
+    W: "up",
+    s: "down",
+    S: "down",
+    a: "left",
+    A: "left",
+    d: "right",
+    D: "right",
+  };
+
+  window.addEventListener("keydown", (e) => {
+    const dir = keyToDir[e.key];
+    if (!dir) return;
+    if (!getAppState || !getAppState().trialMode) return;
+    const modal = document.getElementById("modal-overlay");
+    const mapScreen = document.getElementById("screen-map");
+    if (!mapScreen || !mapScreen.classList.contains("screen--active")) return;
+    if (modal && !modal.classList.contains("hidden")) return;
+    e.preventDefault();
+    heldDirs.add(dir);
+    ensureWalkLoop();
+  });
+
+  window.addEventListener("keyup", (e) => {
+    const dir = keyToDir[e.key];
+    if (dir) heldDirs.delete(dir);
+  });
 }
 
 export function renderSlopeDetailHtml(slope, state) {
