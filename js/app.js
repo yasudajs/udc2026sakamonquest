@@ -10,6 +10,7 @@ import {
   locateUserOnce,
   renderSlopeDetailHtml,
   setTrialWalkerActive,
+  walkToSlope,
 } from "./map.js";
 import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
 import {
@@ -287,6 +288,11 @@ function handleAction(act, arg) {
       });
       break;
 
+    case "walk-to-slope":
+      closeSlopeSheet();
+      walkToSlope(arg);
+      break;
+
     case "enable-trial-and-play":
       appState.trialMode = true;
       saveState(appState);
@@ -299,6 +305,7 @@ function handleAction(act, arg) {
       break;
 
     case "open-rule":
+      closeSlopeSheet();
       handleOpenRule(arg);
       break;
 
@@ -307,6 +314,7 @@ function handleAction(act, arg) {
       break;
 
     case "open-card": {
+      closeSlopeSheet();
       const s = slopeById.get(arg);
       if (s) openModal(renderStoryCardHtml(s, "kids"));
       break;

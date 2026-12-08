@@ -274,6 +274,12 @@ export function focusSlopeOnMap(slopeId) {
   leafletMap.setView([slope.point.lat, slope.point.lng], 17, { animate: true });
 }
 
+export function walkToSlope(slopeId) {
+  const slope = allSlopes.find((s) => s.id === slopeId);
+  if (!slope || !leafletMap) return;
+  startWalkTo(slope.point.lat, slope.point.lng);
+}
+
 export function invalidateMapSize() {
   if (leafletMap) {
     setTimeout(() => leafletMap.invalidateSize(), 60);
@@ -622,22 +628,49 @@ export function renderSlopeDetailHtml(slope, state) {
       : `<span class="pill pill--orange">まだクリアしてない</span>`
     : `<span class="pill pill--blue">じゅんび<ruby>中<rt>ちゅう</rt></ruby></span>`;
 
-  const actionHtml = slope.is_sample
-    ? state.trialMode
-      ? `<button type="button" class="btn btn--primary btn--xl" data-act="start-encounter" data-arg="${slope.id}">
-           <ruby>行<rt>い</rt></ruby>ったことにする（おためし）
+  const pos = state.trialMode ? walkerPos : lastGpsPos;
+  const distM = pos ? minDistanceToSlope(slope, pos[0], pos[1]) : null;
+  const isNear = distM !== null && distM <= 50;
+
+  let actionHtml = "";
+  if (!slope.is_sample) {
+    actionHtml = `
+      <div class="speech-box">
+        <strong>「さかもん・ゲームは じゅんび<ruby>中<rt>ちゅう</rt></ruby> だよ（これから やってくるよ）」</strong><br>
+        <span style="font-size:0.9rem;color:#4b5563;">${slope.story || ""}</span>
+      </div>`;
+  } else if (cleared) {
+    actionHtml = `
+      <div class="stack-actions">
+        <button type="button" class="btn btn--green btn--xl" data-act="open-card" data-arg="${slope.id}">
+          📜 <ruby>坂<rt>さか</rt></ruby>の <ruby>物語<rt>ものがたり</rt></ruby>カードを よむ
+        </button>
+        <button type="button" class="btn btn--primary btn--lg" data-act="open-rule" data-arg="${slope.id}">
+          🎮 もういちど <ruby>遊<rt>あそ</rt></ruby>ぶ
+        </button>
+      </div>`;
+  } else if (isNear) {
+    actionHtml = `
+      <p class="speech-box">
+        ✨ すぐ そばに さかもんが いるよ！（約${Math.round(distM)}m）
+      </p>
+      <button type="button" class="btn btn--primary btn--xl" data-act="start-encounter" data-arg="${slope.id}">
+        さかもんに あう！
+      </button>`;
+  } else {
+    const distNote = distM !== null ? `（いま 約${Math.round(distM)}m）` : "";
+    actionHtml = state.trialMode
+      ? `<p class="speech-box">
+           50m い内に 近づくと さかもんに 出会えるよ！${distNote}
+         </p>
+         <button type="button" class="btn btn--trial btn--xl" data-act="walk-to-slope" data-arg="${slope.id}">
+           🚶 ここへ <ruby>歩<rt>ある</rt></ruby>く
          </button>`
       : `<p class="speech-box">
-           この坂の 50m い内に 近づくと、さかもんに 出会えるよ！<br>
-           （すぐ 遊びたい ときは 上の「GPS」を OFF に してね）
-         </p>
-         <button type="button" class="btn btn--trial btn--lg" data-act="enable-trial-and-play" data-arg="${slope.id}">
-           おためしで さかもんに あう！
-         </button>`
-    : `<div class="speech-box">
-         <strong>「さかもん・ゲームは じゅんび<ruby>中<rt>ちゅう</rt></ruby> だよ（これから やってくるよ）」</strong><br>
-         <span style="font-size:0.9rem;color:#4b5563;">${slope.story || ""}</span>
-       </div>`;
+           50m い内に 近づくと さかもんに 出会えるよ！${distNote}<br>
+           （おうちで 試したい ときは 右上の「GPS」を OFF に してね）
+         </p>`;
+  }
 
   return `
     <div class="sheet-header">
@@ -663,10 +696,12 @@ export function renderSlopeDetailHtml(slope, state) {
       monster
         ? `<div style="display:flex;align-items:center;gap:12px;background:${monster.themeBg};padding:10px 12px;border-radius:16px;margin-bottom:14px;">
              <div style="width:64px;height:64px;flex-shrink:0;">
-               ${renderMonsterSvg(monster.id, cleared ? "happy" : "default")}
+               ${renderMonsterSvg(monster.id, cleared ? "happy" : "silhouette")}
              </div>
              <div>
-               <div style="font-weight:800;font-size:0.95rem;">さかもんの 気配が する！</div>
+               <div style="font-weight:800;font-size:0.95rem;">
+                 ${cleared ? "なかまに なった さかもん" : "さかもんの 気配が する！"}
+               </div>
                <div style="font-size:0.88rem;color:#374151;">${cleared ? monster.fullNameHtml : "？？？"}</div>
              </div>
            </div>`
