@@ -699,13 +699,13 @@ export function renderSlopeDetailHtml(slope, state) {
     const distNote = distM !== null ? `（いま 約${Math.round(distM)}m）` : "";
     actionHtml = state.trialMode
       ? `<p class="speech-box">
-           50m い内に 近づくと さかもんに 出会えるよ！${distNote}
+           50m <ruby>以内<rt>いない</rt></ruby>に 近づくと さかもんに 出会えるよ！${distNote}
          </p>
          <button type="button" class="btn btn--trial btn--xl" data-act="walk-to-slope" data-arg="${slope.id}">
            🚶 ここへ <ruby>歩<rt>ある</rt></ruby>く
          </button>`
       : `<p class="speech-box">
-           50m い内に 近づくと さかもんに 出会えるよ！${distNote}<br>
+           50m <ruby>以内<rt>いない</rt></ruby>に 近づくと さかもんに 出会えるよ！${distNote}<br>
            （おうちで 試したい ときは 右上の「GPS」を OFF に してね）
          </p>`;
   }
