@@ -28,6 +28,45 @@ let appState = loadState();
 let slopes = [];
 let slopeById = new Map();
 let deferredInstallPrompt = null;
+const monsterIdBySlopeId = new Map(
+  Object.values(MONSTERS).map((m) => [m.slopeId, m.id])
+);
+
+function renderTitleMonstersPreview() {
+  const preview = document.getElementById("title-monsters-preview");
+  if (!preview) return;
+
+  const clearedMonsterIds = [
+    ...new Set(
+      appState.clearedIds
+        .map((slopeId) => monsterIdBySlopeId.get(slopeId))
+        .filter(Boolean)
+    ),
+  ];
+
+  if (clearedMonsterIds.length === 0) {
+    preview.innerHTML = "";
+    preview.classList.add("hidden");
+    preview.classList.remove("title-monsters-preview--compact");
+    return;
+  }
+
+  let displayIds = clearedMonsterIds;
+  if (clearedMonsterIds.length >= 15) {
+    displayIds = [...clearedMonsterIds];
+    for (let i = displayIds.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [displayIds[i], displayIds[j]] = [displayIds[j], displayIds[i]];
+    }
+    displayIds = displayIds.slice(0, 14);
+  }
+
+  preview.classList.remove("hidden");
+  preview.classList.toggle("title-monsters-preview--compact", displayIds.length < 7);
+  preview.innerHTML = displayIds
+    .map((id) => renderMonsterSvg(id, "happy"))
+    .join("");
+}
 
 const screenTitle = document.getElementById("screen-title");
 const screenMap = document.getElementById("screen-map");
@@ -56,7 +95,9 @@ function showScreen(name, options = {}) {
   const { deferGps = false } = options;
   screenTitle.classList.toggle("screen--active", name === "title");
   screenMap.classList.toggle("screen--active", name === "map");
-  if (name === "map") {
+  if (name === "title") {
+    renderTitleMonstersPreview();
+  } else if (name === "map") {
     initMap({
       slopes,
       getState: () => appState,
@@ -425,19 +466,7 @@ function handleAction(act, arg) {
 
 async function bootstrap() {
   syncControls();
-
-  const preview = document.getElementById("title-monsters-preview");
-  if (preview) {
-    const ids = Object.keys(MONSTERS);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-    }
-    preview.innerHTML = ids
-      .slice(0, 14)
-      .map((id) => renderMonsterSvg(id, "happy"))
-      .join("");
-  }
+  renderTitleMonstersPreview();
 
   // イベント委譲：全画面の data-act ボタンを単一ハンドラで処理（inline onclick 不使用）
   document.getElementById("app").addEventListener("click", (e) => {

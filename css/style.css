@@ -197,12 +197,23 @@ rt {
   margin: 8px 0 16px;
 }
 
+.title-monsters-preview--compact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 .title-monsters-preview svg {
   width: 100%;
   max-width: 46px;
   height: auto;
   aspect-ratio: 1;
   display: block;
+}
+
+.title-monsters-preview--compact svg {
+  width: 46px;
+  height: 46px;
 }
 
 .title-actions {
