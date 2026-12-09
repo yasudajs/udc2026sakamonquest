@@ -190,16 +190,19 @@ rt {
 }
 
 .title-monsters-preview {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
   gap: 6px;
   margin: 8px 0 16px;
 }
 
 .title-monsters-preview svg {
-  width: 46px;
-  height: 46px;
+  width: 100%;
+  max-width: 46px;
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
 }
 
 .title-actions {

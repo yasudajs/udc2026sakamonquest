@@ -1,6 +1,6 @@
 import { loadState, saveState, resetCleared } from "./storage.js";
 import { setMuted, playTap } from "./sound.js";
-import { renderMonsterSvg } from "./monsters.js";
+import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 import {
   initMap,
   refreshMapStates,
@@ -428,30 +428,13 @@ async function bootstrap() {
 
   const preview = document.getElementById("title-monsters-preview");
   if (preview) {
-    preview.innerHTML = [
-      "hoshimin",
-      "idoido",
-      "marumaru",
-      "ryuryu",
-      "gontabunta",
-      "shinobin",
-      "makimon",
-      "chachamaru",
-      "churippun",
-      "pintoko",
-      "janpun",
-      "sasayan",
-      "kenchon",
-      "pinkoro",
-      "torotoron",
-      "nagasakan",
-      "spinmaru",
-      "rokkakun",
-      "tamazonon",
-      "heifurin",
-      "chikokun",
-      "toriimaru",
-    ]
+    const ids = Object.keys(MONSTERS);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    preview.innerHTML = ids
+      .slice(0, 14)
       .map((id) => renderMonsterSvg(id, "happy"))
       .join("");
   }
