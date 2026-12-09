@@ -2068,10 +2068,10 @@
     "length_m": 96,
     "story": "海星高校横から関食料品店の間の石段で147段あります。かつては「オランダ坂」と言われていましたが、長崎らしい坂の名前ということで「バッテン坂」となりました",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "海星高校の 横から つづく 147だんの 石だんだよ。むかしは「オランダ坂」と よばれていたけれど、長崎らしい 坂の 名前に したいという ことから「バッテン坂」に なったんだって。",
+    "is_sample": true,
+    "monster_id": "batten",
+    "course_order": 33,
     "map_number": 31
   },
   {
@@ -2132,10 +2132,10 @@
     "length_m": 235,
     "story": "大浦海岸通りにあるホテルニュータンダ側のオランダ坂から、二股に分かれて活水学院の方へ向かう坂。オランダ坂の写真に必ず写り、一般的にはオランダ坂に含められます",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "大浦海岸通りの オランダ坂から ふたたびに わかれて 活水学院の ほうへ むかう 坂だよ。オランダ坂の 写真に かならず うつる、よく 知られた 坂道なんだ。",
+    "is_sample": true,
+    "monster_id": "kassuin",
+    "course_order": 34,
     "map_number": 32
   },
   {
@@ -2212,10 +2212,10 @@
     "length_m": 408,
     "story": "明治初期に火薬を使って掘削された坂道。この切通しから活水坂、ジョーコインの坂、新教会跡の坂を一般的に「オランダ坂」と言っています",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "明治時代の はじめに、火薬を つかって 岩を きりひらいて つくられた 坂道だよ。この 切通しから 活水坂や ジョーコインの坂などを まとめて「オランダ坂」と よぶことが おおいんだ。",
+    "is_sample": true,
+    "monster_id": "kiridoshin",
+    "course_order": 35,
     "map_number": 33
   },
   {
@@ -2258,10 +2258,10 @@
     "length_m": 94,
     "story": "杠葉病院跡から海岸側に下る坂で、海洋気象台の南側。坂の途中に昔ロシア領事館があり、領事をロシア語で「コンスル」、英語で「コンセル」といい、それがなまって「コンスイ」となり、「ロシアコンスイ坂」と呼ばれたとのことです。坂上に杠葉病院があったことから「ゆずりはの坂」とも呼ばれます",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "むかし 坂の とちゅうに ロシア領事館（りょうじかん）が あったよ。領事を ロシア語で「コンスル」、英語で「コンセル」と いうことから なまって「コンスイ坂」と よばれるように なったんだって。",
+    "is_sample": true,
+    "monster_id": "konsuin",
+    "course_order": 36,
     "map_number": 34
   },
   {
@@ -2290,10 +2290,10 @@
     "length_m": 114,
     "story": "マリア園から大浦海岸方面へ下る狭い急坂。古い石畳の両側には洋館群があり、居留地の異国情緒が残っています。「だらだら坂」が変化して「ドンドン坂」となり、雨が降ると水流が急になる様子を表すとも言われています",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "マリア園から 大浦海岸へ くだる ほそく 急な 石だたみの 坂だよ。「だらだら坂」が かわって「ドンドン坂」に なり、雨が ふると 水が どんどん ながれる ようすも あらわして いるんだって。",
+    "is_sample": true,
+    "monster_id": "dondon",
+    "course_order": 37,
     "map_number": 35
   },
   {
@@ -2322,10 +2322,10 @@
     "length_m": 65,
     "story": "旧浪平小学校プール横の坂。昭和57年9月にプールができてから呼ばれるようになりました",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "むかし 浪平（なみひら）小学校の プールの 横に あった 坂だよ。昭和57年（1982年）に プールが できてから「プール坂」と よばれるように なったんだ。",
+    "is_sample": true,
+    "monster_id": "purun",
+    "course_order": 38,
     "map_number": 36
   },
   {
@@ -2534,10 +2534,10 @@
     "length_m": 608,
     "story": "バス停「飽の浦公園前」から十八銀行と親和銀行の間を通って「入船が丘」バス停に至る坂道。「上の坂」という名前は地形的な発想から付けられたと考えられます。長崎市が進める「車みち整備事業」の第一期工事として整備されました",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "「飽の浦（あきのうら）公園前」バス停から「入船が丘（いりふねがおか）」バス停まで つづく 608mの 長い 坂道だよ。長崎市の「車みち整備事業」の 第一期工事として つくられたんだ。",
+    "is_sample": true,
+    "monster_id": "kaminon",
+    "course_order": 39,
     "map_number": 37
   },
   {
@@ -2606,10 +2606,10 @@
     "length_m": 180,
     "story": "「飽の浦」バス停手前から、九電飽の浦変電所へ上がる坂道。勾配が35％と言われており、長崎で一番急な坂道で、長さが180ｍあります。車が通れる坂としては間違いなく急坂のNo.1です",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "「飽の浦」バス停の てまえから 九電の 変電所へ あがる 180mの 坂道だよ。かたむき（勾配）が 35％も あって、車が 通れる 坂としては 長崎で いちばん 急な 坂なんだって！",
+    "is_sample": true,
+    "monster_id": "bilibirin",
+    "course_order": 40,
     "map_number": 38
   },
   {
@@ -2658,10 +2658,10 @@
     "length_m": 229,
     "story": "市役所通りの桜町交差点から桜町電停方向へ下る坂道。坂の上近くに「安豊稲荷神社」があり、坂の名前はこの辺りの旧町名が「豊後町」だったことに由来します",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "桜町交差点から 桜町電停の ほうへ くだる 坂道だよ。坂の 上の ちかくに「安豊稲荷神社（あんぽういなりじんじゃ）」が あって、むかしの 町名「豊後町（ぶんごまち）」から 名づけられたんだ。",
+    "is_sample": true,
+    "monster_id": "bungon",
+    "course_order": 41,
     "map_number": 39
   },
   {
@@ -2702,10 +2702,10 @@
     "length_m": 70,
     "story": "ジークムント・Ｄ・レスナーが道を造ったり、街並みをきれいにしたりと町の発展に尽力した地区にある坂。レスナーの協力でユダヤ教会堂（シナゴーグ）が建設された場所でもあります",
     "origin": null,
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "ジークムント・D・レスナーが 道を つくったり 街並みを きれいに したりと、まちの 発展に 力をつくした 地区に ある 70mの 坂だよ。レスナーの 協力で ユダヤ教会堂も たてられたんだって。",
+    "is_sample": true,
+    "monster_id": "baikon",
+    "course_order": 42,
     "map_number": 40
   },
   {

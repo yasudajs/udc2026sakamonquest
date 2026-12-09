@@ -32,6 +32,16 @@ import { startInorinGame } from "./inorin.js";
 import { startAioinGame } from "./aioin.js";
 import { startIshibashinGame } from "./ishibashin.js";
 import { startJokoinGame } from "./jokoin.js";
+import { startBattenGame } from "./batten.js";
+import { startKassuinGame } from "./kassuin.js";
+import { startKiridoshinGame } from "./kiridoshin.js";
+import { startKonsuinGame } from "./konsuin.js";
+import { startDondonGame } from "./dondon.js";
+import { startPurunGame } from "./purun.js";
+import { startKaminonGame } from "./kaminon.js";
+import { startBilibirinGame } from "./bilibirin.js";
+import { startBungonGame } from "./bungon.js";
+import { startBaikonGame } from "./baikon.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -193,6 +203,56 @@ const GAME_RUNNERS = {
     title: "石だたみの 坂・マナーまるばつクイズ！",
     rule: "誠孝院の坂（ジョーコインの坂）の ルールや ひみつに ついて、「⭕ まる」か「❌ ばつ」で 4もん こたえよう！",
     start: startJokoinGame,
+  },
+  batten: {
+    title: "長崎べん ばってんクイズ！",
+    rule: "ばってんが だす 長崎べんクイズに 3もん 正解して、147段の バッテン坂を のぼりきろう！",
+    start: startBattenGame,
+  },
+  kassuin: {
+    title: "オランダ坂の ベストショット撮影！",
+    rule: "うごく 🏫 が みどりの わくに きたら「📷 パシャッ！」をタップ！3まい きれいな 写真を とろう。",
+    start: startKassuinGame,
+  },
+  kiridoshin: {
+    title: "岩を きりひらけ！切通しづくり",
+    rule: "「⛏️ コンコン！」を タップして 3つの 大きな 岩を くだき、408mの 切通しの坂を ひらこう！",
+    start: startKiridoshinGame,
+  },
+  konsuin: {
+    title: "領事館の スタンプおし！",
+    rule: "おてがみの おねがいに あわせて、あか・あお・きいろの スタンプを 5かい 正しく おそう！",
+    start: startKonsuinGame,
+  },
+  dondon: {
+    title: "あめの 日の どんどん水たまりジャンプ！",
+    rule: "浅い 水たまりは「🚶 すすむ」、深い 水たまりは「🦘 ジャンプ！」を えらんで 114m わたりきろう！",
+    start: startDondonGame,
+  },
+  purun: {
+    title: "クロールで スイスイ！プール坂",
+    rule: "「ひだり手 → みぎ手 → いきつぎ」の じゅんばんで タップして、65mの プール坂を およぎきろう！",
+    start: startPurunGame,
+  },
+  kaminon: {
+    title: "上の坂 608m バス停スタンプラリー！",
+    rule: "4つの バス停で「⬆️ 上へ のぼる！」を 見つけて タップし、608mの 上の坂を のぼりきろう！",
+    start: startKaminonGame,
+  },
+  bilibirin: {
+    title: "長崎No.1 急坂35%！でんきパワー充電！",
+    rule: "光っている「⚡ 充電！」を 2つずつ タップして 5かい フルチャージし、180mの 変電所の坂を のぼろう！",
+    start: startBilibirinGame,
+  },
+  bungon: {
+    title: "おいなりさんの 宝さがし！",
+    rule: "4つの とうろうの どこに 🦊✨ が かくれたか よく 見て、3かい 当てよう！",
+    start: startBungonGame,
+  },
+  baikon: {
+    title: "梅の花を 咲かせよう！街並みづくり",
+    rule: "6つの つぼみを 2かいずつ タップして 満開の 梅の花に しよう！",
+    start: startBaikonGame,
   },
 };
 

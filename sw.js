@@ -1,4 +1,4 @@
-const CACHE_NAME = "sakamon-quest-v4";
+const CACHE_NAME = "sakamon-quest-v5";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -49,6 +49,16 @@ const PRECACHE_ASSETS = [
   "./js/games/aioin.js",
   "./js/games/ishibashin.js",
   "./js/games/jokoin.js",
+  "./js/games/batten.js",
+  "./js/games/kassuin.js",
+  "./js/games/kiridoshin.js",
+  "./js/games/konsuin.js",
+  "./js/games/dondon.js",
+  "./js/games/purun.js",
+  "./js/games/kaminon.js",
+  "./js/games/bilibirin.js",
+  "./js/games/bungon.js",
+  "./js/games/baikon.js",
 ];
 
 self.addEventListener("install", (event) => {
