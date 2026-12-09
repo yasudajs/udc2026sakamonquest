@@ -70,6 +70,13 @@ import { startRoopunGame } from "./roopun.js";
 import { startYamazatonGame } from "./yamazaton.js";
 import { startShiroyamanGame } from "./shiroyaman.js";
 import { startHeiwanGame } from "./heiwan.js";
+import { startKamabokonGame } from "./kamabokon.js";
+import { startBukatsunGame } from "./bukatsun.js";
+import { startKyoshunGame } from "./kyoshun.js";
+import { startAkasakonGame } from "./akasakon.js";
+import { startHikokinGame } from "./hikokin.js";
+import { startEsujiGame } from "./esuji.js";
+import { startUchizakanGame } from "./uchizakan.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -421,6 +428,41 @@ const GAME_RUNNERS = {
     title: "二股クスと 平和の 折り鶴づくり！",
     rule: "5まいの おりがみを 2かいずつ タップして、平和の 折り鶴を 完成させよう！",
     start: startHeiwanGame,
+  },
+  kamabokon: {
+    title: "のぼって おりて！かまぼこ坂ラン",
+    rule: "かまぼこの かたちみたいに、のぼり坂は「⬆️ のぼる！」、くだり坂は「⬇️ おりる！」を 6かい タップしよう！",
+    start: startKamabokonGame,
+  },
+  bukatsun: {
+    title: "部活トレーニング！3しゅもくチャレンジ",
+    rule: "ダッシュ・ジャンプ・ガッツポーズの 3しゅもくを 4かいずつ タップして 115mの 地獄坂を のぼりきろう！",
+    start: startBukatsunGame,
+  },
+  kyoshun: {
+    title: "坂道発進（さかみちはっしん）マスター！",
+    rule: "「🛑 ブレーキ → ⚙️ ギア → 🚗 アクセル」の じゅんばんで 4かい 坂道発進を きめよう！",
+    start: startKyoshunGame,
+  },
+  akasakon: {
+    title: "おさんぽロープで みんなで のぼろう！",
+    rule: "手を あげている おともだち「✋ つなぐ！」を 5にん ぜんぶ タップして 243m のぼりきろう！",
+    start: startAkasakonGame,
+  },
+  hikokin: {
+    title: "大空へ ビューン！紙ひこうきとばし",
+    rule: "✈️が みどりの ゾーンに きた タイミングで「✈️ とばす！」を 3かい タップしよう！",
+    start: startHikokinGame,
+  },
+  esuji: {
+    title: "くねくね S字カーブ なぞりドライブ！",
+    rule: "S字の 道に ならんだ「1」から「6」を じゅんばんに タップして 2ステージ クリアしよう！",
+    start: startEsujiGame,
+  },
+  uchizakan: {
+    title: "打坂峠 652m！あんぜん車掌さん",
+    rule: "バスを まもる あんぜん車掌さんとして、5つの 安全確認を ただしく クリアしよう！",
+    start: startUchizakanGame,
   },
 };
 
