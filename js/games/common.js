@@ -50,6 +50,16 @@ import { startOribenGame } from "./oriben.js";
 import { startYoritomonGame } from "./yoritomon.js";
 import { startShuntokunGame } from "./shuntokun.js";
 import { startTakengeinGame } from "./takengein.js";
+import { startUmakkoGame } from "./umakko.js";
+import { startHaikunGame } from "./haikun.js";
+import { startZabonmaruGame } from "./zabonmaru.js";
+import { startOoideGame } from "./ooide.js";
+import { startTsubakinGame } from "./tsubakin.js";
+import { startSujinGame } from "./sujin.js";
+import { startKannainGame } from "./kannain.js";
+import { startIzumokameGame } from "./izumokame.js";
+import { startKongoinGame } from "./kongoin.js";
+import { startMannenGame } from "./mannen.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -301,6 +311,56 @@ const GAME_RUNNERS = {
     title: "若宮稲荷・竹ん芸（たけんげい）バランス！",
     rule: "「⬅️ ひだりへ」「➡️ みぎへ」を タップして、🦊を みどりの ゾーンに 保ちながら 193m すすめよう！",
     start: startTakengeinGame,
+  },
+  umakko: {
+    title: "お馬さんの 急カーブ安全あるき！",
+    rule: "急カーブは「🐴 ゆっくり」、まっすぐな道は「🏇 パカパカ」を えらんで 158m 安全に 歩こう！",
+    start: startUmakkoGame,
+  },
+  haikun: {
+    title: "五・七・五！俳句（はいく）づくり",
+    rule: "庄現坂の お題に あわせて 5もじの ことばを えらび、3つの 俳句を 完成させよう！",
+    start: startHaikunGame,
+  },
+  zabonmaru: {
+    title: "ころころ ザボンを キャッチ！",
+    rule: "ころがってくる「🍊 ザボン！」を 5つ タップして キャッチしよう！",
+    start: startZabonmaruGame,
+  },
+  ooide: {
+    title: "ぶらぶら節・しゃみせんリズム！",
+    rule: "お題に あわせて「テン！」「トン！」「シャン！」の しゃみせんを 6かい 鳴らそう！",
+    start: startOoideGame,
+  },
+  tsubakin: {
+    title: "まっかな 椿（つばき）を さがそう！",
+    rule: "葉っぱの なかに かくれた「🌺 椿」を 見つけて タップしよう（3ステージで クリア）！",
+    start: startTsubakinGame,
+  },
+  sujin: {
+    title: "表札（ひょうさつ）に かくれた 数字を たそう！",
+    rule: "表札の 漢字に はいった 数字を たしざんして、4もん 正解しよう！",
+    start: startSujinGame,
+  },
+  kannain: {
+    title: "唐人屋敷通り・ランタンあかりつけ！",
+    rule: "オレンジ色に ひかる「✨ ともす！」を タップして 6つの ランタンに あかりを ともそう！",
+    start: startKannainGame,
+  },
+  izumokame: {
+    title: "すべり止めペッタン！亀の子もようづくり",
+    rule: "「🧊 つるつる」な 坂道を ぜんぶ タップして、6つの 🐢すべり止めを つけよう！",
+    start: startIzumokameGame,
+  },
+  kongoin: {
+    title: "風頭石（かざがしらいし）みがき！",
+    rule: "「🧽 みがく！」を タップして 4つの 風頭石を ぴかぴかに みがきあげよう！",
+    start: startKongoinGame,
+  },
+  mannen: {
+    title: "つるは千年・かめは万年！おめでたペア",
+    rule: "「🦢 つる」なら 千年、「🐢 かめ」なら 万年を 6かい ただしく タップしよう！",
+    start: startMannenGame,
   },
 };
 

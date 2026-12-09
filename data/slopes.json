@@ -3302,10 +3302,10 @@
     "length_m": 158,
     "story": "日見新道の急カーブで馬が滑り落ちた。馬頭観音が祀られている。旧長崎街道の坂道。白い建物の手前を左に曲がる道は明治15年(1882年)に開通した有料道路「日見（明治）新道」。馬が崖下に滑り落ちるような急カーブの登り坂であったため、「馬落し坂」と呼ばれた",
     "origin": "馬が落ちることから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "明治15年（1882年）に つくられた 有料道路「日見（ひみ）新道」の 一部だよ。むかし 馬が がけの 下に すべり落ちる ような 急カーブの のぼり坂 だったことから「馬落し坂」と よばれ、馬頭観音も まつられて いるんだ。",
+    "is_sample": true,
+    "monster_id": "umakko",
+    "course_order": 51,
     "map_number": 51
   },
   {
@@ -3398,10 +3398,10 @@
     "length_m": 293,
     "story": "芭蕉と向井去来の句碑「渡鳥塚」がある。青銅塔も現存。このあたりを「庄現」といい、昔は「庄現桜」が咲いていた。坂の途中に芭蕉と向井去来の句碑「渡鳥塚」がある。付近には享保6年(1721年)の大災害の溺死者供養のため建てられた「青銅塔（からかねとう）」や、長崎市内で最大の豪潮塔形式の「本河内宝篋印塔」がある",
     "origin": "地名「庄現」から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "むかし「庄現桜（しょうげんざくら）」が 咲いていた 坂道だよ。坂の とちゅうには 松尾芭蕉と 向井去来の 俳句の 石碑「渡鳥塚（わたりどりづか）」や、大きな 石塔が 残っているんだ。",
+    "is_sample": true,
+    "monster_id": "haikun",
+    "course_order": 52,
     "map_number": 52
   },
   {
@@ -3438,10 +3438,10 @@
     "length_m": 30,
     "story": "坂の脇にザボンの木がある。聖母の騎士教会下あたりから日見新道に入り上る道。坂の脇にザボンの木があるので名付けられた",
     "origin": "ザボンの木から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "聖母の騎士教会の下から 日見新道へ あがる 急な 坂道だよ。坂の わきに 長崎特産の 大きな みかん「ザボン」の 木が あることから「ざぼん坂」と 名づけられたんだって。",
+    "is_sample": true,
+    "monster_id": "zabonmaru",
+    "course_order": 53,
     "map_number": 53
   },
   {
@@ -3478,10 +3478,10 @@
     "length_m": 93,
     "story": "中島川の大井手橋へ続く。『長崎ぶらぶら節』に歌われている。中島川のこの町の上流に大きな堰（井手）が築かれていたため「大井手町」と名付けられた。坂を下り渡る大井手橋は元禄11年(1698年)に架設され、長崎大水害（昭和57年/1982年）で全壊した。『長崎ぶらぶら節』で歌われている",
     "origin": "大井手（堰）から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "中島川に かかる 大井手橋へ つづく 坂道だよ。川の上流に 大きな 堰（井手）が あったことから「大井手町」と よばれ、『長崎ぶらぶら節』にも うたわれている 坂なんだ。",
+    "is_sample": true,
+    "monster_id": "ooide",
+    "course_order": 54,
     "map_number": 54
   },
   {
@@ -3550,10 +3550,10 @@
     "length_m": 85,
     "story": "昔は石畳で椿が繁っていた。つばき坂橋があった。昔は石畳の情緒ある坂で、坂沿いに沢山の椿が繁り、坂下には「つばき坂橋」が架かっていた。現在はアスファルト道になり、椿や石畳の面影はない",
     "origin": "椿の木から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "稲佐町にある 85mの 坂道だよ。むかしは 石だたみの まわりに たくさんの 椿（つばき）の 木が しげっていて、坂の下には「つばき坂橋」も かかって いたんだって。",
+    "is_sample": true,
+    "monster_id": "tsubakin",
+    "course_order": 55,
     "map_number": 55
   },
   {
@@ -3634,10 +3634,10 @@
     "length_m": 132,
     "story": "旧制県立瓊浦中学校の生徒が命名。数字の入った表札が多かった。稲佐小学校のグランド北側を下る坂段。旧制県立瓊浦中学校の生徒たちが、坂沿いの家の表札に「八木さん」「五十嵐さん」など数字が付いている名前が多かったため、この名を付け始めた",
     "origin": "数字の入った表札から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "稲佐小学校の グラウンド北がわを くだる 坂道だよ。むかし 中学校の 生徒たちが、坂ぞいの 家の 表札に「八木さん」「五十嵐さん」など 数字が つく 名前が おおいことから「数字坂」と よびはじめたんだって。",
+    "is_sample": true,
+    "monster_id": "sujin",
+    "course_order": 56,
     "map_number": 56
   },
   {
@@ -3684,10 +3684,10 @@
     "length_m": 238,
     "story": "唐人屋敷への通り道。**「唐人屋敷通り」**とも呼ばれる。元禄2年(1689年)に密貿易やキリスト教取り締まりのため建設された唐人屋敷（9400坪）の付近",
     "origin": "館内町の地名から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "江戸時代の 1689年に つくられた「唐人屋敷（とうじんやしき）」へ 通じる 坂道で、「唐人屋敷通り」とも よばれるよ。異国情緒（いこくじょうちょ）の ある 歴史の 道なんだ。",
+    "is_sample": true,
+    "monster_id": "kannain",
+    "course_order": 57,
     "map_number": 57
   },
   {
@@ -3756,10 +3756,10 @@
     "length_m": 147,
     "story": "昔は亀の子形の模様があった道。昔は滑り止めとして亀の子形の模様が入った道だったが、現在はアスファルト道。",
     "origin": "道路の模様から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "出雲にある 147mの 急な 坂道だよ。むかしは 車や 人が すべらない ように 亀の子の かたちの もようが 道に つけられて いたことから「亀の子坂」と よばれるんだ。",
+    "is_sample": true,
+    "monster_id": "izumokame",
+    "course_order": 58,
     "map_number": 58
   },
   {
@@ -3808,10 +3808,10 @@
     "length_m": 84,
     "story": "金剛院如意輪寺（現大崎神社）への参道。風頭石を使用。坂をのぼったところに金剛院如意輪寺（寛永17年/1640年創建）があり、その参道だった。明治維新で廃寺となり「大崎神社」に改められた。敷石には当時のまま風頭石が使われている",
     "origin": "金剛院があったことから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "丸山町の むかしの「金剛院（いまの 大崎神社）」へ のぼる 参道だよ。坂の 敷石（しきいし）には、江戸時代から つかわれて きた「風頭石（かざがしらいし）」が いまも 残っているんだ。",
+    "is_sample": true,
+    "monster_id": "kongoin",
+    "course_order": 59,
     "map_number": 59
   },
   {
@@ -3884,10 +3884,10 @@
     "length_m": 184,
     "story": "車の滑り止めとして亀の子形が付けられている。コンクリートの坂道に車の滑り止めとして亀の子の形が付けられている。「鶴は千年、亀は万年」から名付けられたとされる。",
     "origin": "「鶴は千年、亀は万年」から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "南が丘町に ある 184mの 坂道だよ。コンクリートの 坂に 車の すべり止めとして 亀の子の もようが つけられていて、「鶴は千年、亀は万年」から「万年坂」と 名づけられたと いわれているよ。",
+    "is_sample": true,
+    "monster_id": "mannen",
+    "course_order": 60,
     "map_number": 60
   },
   {
