@@ -42,6 +42,14 @@ import { startKaminonGame } from "./kaminon.js";
 import { startBilibirinGame } from "./bilibirin.js";
 import { startBungonGame } from "./bungon.js";
 import { startBaikonGame } from "./baikon.js";
+import { startIchibanGame } from "./ichiban.js";
+import { startShokuninGame } from "./shokunin.js";
+import { startKamenokonGame } from "./kamenokon.js";
+import { startMirusunGame } from "./mirusun.js";
+import { startOribenGame } from "./oriben.js";
+import { startYoritomonGame } from "./yoritomon.js";
+import { startShuntokunGame } from "./shuntokun.js";
+import { startTakengeinGame } from "./takengein.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -253,6 +261,46 @@ const GAME_RUNNERS = {
     title: "梅の花を 咲かせよう！街並みづくり",
     rule: "6つの つぼみを 2かいずつ タップして 満開の 梅の花に しよう！",
     start: startBaikonGame,
+  },
+  ichiban: {
+    title: "勝山市場の おかいもの上手！",
+    rule: "おきゃくさんの ちゅうもんを よく 見て、ぴったりの 品物を 4かい タップして わたそう！",
+    start: startIchibanGame,
+  },
+  shokunin: {
+    title: "松森天満宮・職人さん道具あわせ！",
+    rule: "職人さんが お仕事で つかう 道具を 4もん 正しく えらぼう！",
+    start: startShokuninGame,
+  },
+  kamenokon: {
+    title: "亀の子いしを さがして わたろう！",
+    rule: "「🐢 亀の子いし」だけを 5かい タップして 94mの 亀の子坂を わたろう！",
+    start: startKamenokonGame,
+  },
+  mirusun: {
+    title: "ミルスの坂・ABC アルファベットあわせ！",
+    rule: "大文字の アルファベットと ペアになる 小文字を 4もん えらぼう！",
+    start: startMirusunGame,
+  },
+  oriben: {
+    title: "織部灯籠（おりべとうろう）の あかりリレー！",
+    rule: "1ばんから 5ばんまで じゅんばんに「🔥」の 織部灯籠を タップして あかりを ともそう！",
+    start: startOribenGame,
+  },
+  yoritomon: {
+    title: "傾斜30.5度！頼朝坂 16m いっきのぼり！",
+    rule: "急な 坂で ずり落ちないように「⚔️ えいっ！のぼる！」を 連打して 16m かけあがろう！",
+    start: startYoritomonGame,
+  },
+  shuntokun: {
+    title: "春徳寺の坂・歴史タイムトラベル！",
+    rule: "春徳寺の坂に まつわる 歴史クイズに 3もん 正解して 206mを のぼりきろう！",
+    start: startShuntokunGame,
+  },
+  takengein: {
+    title: "若宮稲荷・竹ん芸（たけんげい）バランス！",
+    rule: "「⬅️ ひだりへ」「➡️ みぎへ」を タップして、🦊を みどりの ゾーンに 保ちながら 193m すすめよう！",
+    start: startTakengeinGame,
   },
 };
 

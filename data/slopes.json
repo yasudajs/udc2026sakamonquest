@@ -2820,10 +2820,10 @@
     "length_m": 64,
     "story": "昭和29年迄は路面電車が通っていた軌道敷の斜面地。昭和29年3月から、この斜面地に木造長屋の「勝山市場」が作られた。市場の石垣が傾斜しているのがよく分かる",
     "origin": "勝山市場に関連",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "昭和29年（1954年）まで 路面電車が 通っていた 線路あとの 坂に、木ぞう長屋の「勝山市場」が つくられたよ。市場の 石垣が 坂に あわせて かたむいているのが よく わかるんだ。",
+    "is_sample": true,
+    "monster_id": "ichiban",
+    "course_order": 43,
     "map_number": 43
   },
   {
@@ -2892,10 +2892,10 @@
     "length_m": 130,
     "story": "松森天満宮の前の通り。松森天満宮は長崎三社の一つで、明暦2年(1656年)に現在地に遷宮された。本殿の外囲いの瑞垣には、県指定有形文化財の薄肉浮彫り「職人尽」がはめ込まれている",
     "origin": "松森天満宮があることから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "長崎三社の ひとつ「松森天満宮」の まえの 坂道だよ。本殿の まわりには、いろんな 職人さんの すがたを ほった 県指定有形文化財「職人尽（しょくにんづくし）」が はめこまれて いるんだ。",
+    "is_sample": true,
+    "monster_id": "shokunin",
+    "course_order": 44,
     "map_number": 44
   },
   {
@@ -2960,10 +2960,10 @@
     "length_m": 94,
     "story": "敷石が亀の子の形をしていた。現在は一部のみ残存。左近稲荷神社横の坂で、敷石が亀の子の形をしていたことから名が付いた。現在はアスファルト道路になり、一部に亀の子状が残るのみ",
     "origin": "敷石の形状から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "左近稲荷神社の 横に ある 坂道だよ。むかし 敷石（しきいし）が 亀の子の かたちを していたことから「亀の子坂」と 名づけられたよ。いまも 一部に 亀の子のかたちの 石が 残っているんだって。",
+    "is_sample": true,
+    "monster_id": "kamenokon",
+    "course_order": 45,
     "map_number": 45
   },
   {
@@ -3002,10 +3002,10 @@
     "length_m": 71,
     "story": "米国宣教師ミルス家族が住んでいた。県立鳴滝高校の南側。大正6年(1917年)に米国から派遣されたミルス宣教師家族が住んだ洋風住宅があったため、地元でこう呼ばれた。時代の流れで言葉がなまり、**「みぞ坂(溝坂)」**とも呼ばれている",
     "origin": "ミルス宣教師の名前から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "鳴滝高校の 南がわに ある 坂だよ。大正6年（1917年）に アメリカから きた ミルス宣教師の 家族が 洋風の おうちに 住んでいたことから、そう よばれたよ。いまは なまって「みぞ坂」とも よばれるんだ。",
+    "is_sample": true,
+    "monster_id": "mirusun",
+    "course_order": 46,
     "map_number": 46
   },
   {
@@ -3054,10 +3054,10 @@
     "length_m": 108,
     "story": "鳴滝高校に上る坂。鳴滝高校に上る緩やかな坂道。坂道の正面が鳴滝高校。かつて唐通事・彭城仁左衛門の別荘があった場所で、狂歌師・大田蜀山人などの文人墨客も訪れていた。陶製の珍しい「織部灯籠」が復元設置されている",
     "origin": "学校への通学に関連",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "鳴滝高校へ のぼる ゆるやかな 坂道だよ。むかし 唐通事（とうつうじ）の 別荘が あった 場所で、めずらしい 陶器（とうき）で できた「織部灯籠（おりべとうろう）」が 復元されて たっているんだ。",
+    "is_sample": true,
+    "monster_id": "oriben",
+    "course_order": 47,
     "map_number": 47
   },
   {
@@ -3086,10 +3086,10 @@
     "length_m": 16,
     "story": "源頼朝が通ったという伝承があるが、頼朝が長崎に来た話はない。手前の道路より非常に急な坂（階段）。",
     "origin": "源頼朝に関連（詳細不明）",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "源頼朝（みなもとのよりとも）が 通ったという いいつたえが ある 坂だよ（ほんとうに 長崎へ きた おはなしは ないんだって）。かたむき 30.5どの、とても 急な 石だんの 坂なんだ。",
+    "is_sample": true,
+    "monster_id": "yoritomon",
+    "course_order": 48,
     "map_number": 48
   },
   {
@@ -3130,10 +3130,10 @@
     "length_m": 206,
     "story": "春徳寺への参道。煙草初植地の碑がある。桜馬場中学校の横で、春徳寺へ上る坂道。永禄10年(1567年)頃、アルメイダが長崎地方で最初にキリスト教を布教した際の最初の布教所があった地とされる。春徳寺は寛永17年(1640年)にトードス・オス・サントス教会の跡地に移転した。坂の途中には、慶長年間に日本で初めて煙草の栽培がされたとされる**「烟草初植地」の碑**がある",
     "origin": "春徳寺があることから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "桜馬場中学校の 横から 春徳寺へ のぼる 206mの 坂道だよ。1567年ごろ アルメイダが 長崎で はじめて キリスト教を つたえた 場所と いわれ、とちゅうには 日本で はじめて たばこを そだてた「烟草初植地」の 碑も あるんだ。",
+    "is_sample": true,
+    "monster_id": "shuntokun",
+    "course_order": 49,
     "map_number": 49
   },
   {
@@ -3218,10 +3218,10 @@
     "length_m": 193,
     "story": "若宮稲荷神社への参道。方形の鳥居で有名。若宮稲荷神社へと通じる坂道。若宮稲荷神社の秋の祭りには「竹ん芸」が奉納される。参道上方には、柱が丸でなく方形で造られた珍しい**「方形の鳥居」**がある",
     "origin": "鳥居があることから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "若宮稲荷神社へ つづく 193mの 坂道だよ。秋の おまつりでは 青竹の うえで 演技する「竹ん芸（たけんげい）」が おこなわれ、参道の 上には 柱が 四角い めずらしい「方形の鳥居」が あるんだ。",
+    "is_sample": true,
+    "monster_id": "takengein",
+    "course_order": 50,
     "map_number": 50
   },
   {
