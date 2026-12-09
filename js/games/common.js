@@ -13,6 +13,15 @@ import { startPintokoGame } from "./pintoko.js";
 import { startJanpunGame } from "./janpun.js";
 import { startSasayanGame } from "./sasayan.js";
 import { startKenchonGame } from "./kenchon.js";
+import { startPinkoroGame } from "./pinkoro.js";
+import { startTorotoronGame } from "./torotoron.js";
+import { startNagasakanGame } from "./nagasakan.js";
+import { startSpinmaruGame } from "./spinmaru.js";
+import { startRokkakunGame } from "./rokkakun.js";
+import { startTamazononGame } from "./tamazonon.js";
+import { startHeifurinGame } from "./heifurin.js";
+import { startChikokunGame } from "./chikokun.js";
+import { startToriimaruGame } from "./toriimaru.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -79,6 +88,51 @@ const GAME_RUNNERS = {
     title: "県庁坂 バス安全うんてん！",
     rule: "375mの バス通りを 安全に はしろう！信号や 標識を よく 見て、「🚌 すすむ」か「🛑 とまる」を 5かい 正しく えらべば ゴールだよ！",
     start: startKenchonGame,
+  },
+  pinkoro: {
+    title: "下駄（げた）で ぴょんぴょん 石だたみ！",
+    rule: "ピンコロ石の すきまに 下駄が はさまらないように、「🟫 平らな石」だけを 5かい タップして 99m わたろう！",
+    start: startPinkoroGame,
+  },
+  torotoron: {
+    title: "のんびり トロトロ ペース歩き！",
+    rule: "あせらず ゆっくり！「🐌 ゆっくり いっぽ」を タップして、メーターを みどりの ゾーンに 保ちながら 89m あるこう！",
+    start: startTorotoronGame,
+  },
+  nagasakan: {
+    title: "73だん！ひだり・みぎ 石だんかけあがり",
+    rule: "「🦶 ひだり」と「🦶 みぎ」の ボタンを 交互に タップして、諏訪神社の 73だんの 石だんを かけあがろう！",
+    start: startNagasakanGame,
+  },
+  spinmaru: {
+    title: "ホイルスピンに 気をつけろ！急坂ドライブ",
+    rule: "「🚗 アクセル」で 59mの 急坂を のぼろう！タイヤの ねつが 85%に なるまえに「🧊 冷やす」で 冷やしてね。",
+    start: startSpinmaruGame,
+  },
+  rokkakun: {
+    title: "6つの くねくねカーブを まがりきれ！",
+    rule: "おだいの むきに あわせて「⬅️ ひだり」「⬆️ まっすぐ」「➡️ みぎ」をタップして、6つの カーブ（771m）を まがりきろう！",
+    start: startRokkakunGame,
+  },
+  tamazonon: {
+    title: "和の 石だたみ パズル！",
+    rule: "「1」から じゅんばんに 数字の 石だたみを タップして、うつくしい 和の 石だんを 2ステージ 完成させよう！",
+    start: startTamazononGame,
+  },
+  heifurin: {
+    title: "シャンシャン！御幣（ごへい）ふり リズム",
+    rule: "へいふりんの 御幣（ごへい）が かたむく むきを よく 見て、「↖ ひだり」「⬆ うえ」「↗ みぎ」を 6かい 正しく タップしよう！",
+    start: startHeifurinGame,
+  },
+  chikokun: {
+    title: "めざましダッシュ！ちこく回避ラン",
+    rule: "いしや みずたまりを よけて、あいている 道の「🏃 はしる」を タップ！15秒の チャイムが なるまえに 72m はしりきろう！",
+    start: startChikokunGame,
+  },
+  toriimaru: {
+    title: "大鳥居（おおとりい）の 石はこび！みんなで せーの！",
+    rule: "「✨ シャン！せーの！」の 合図が でたら「🪨 せーの！ひっぱる！」をタップ！5かい 息を あわせて 320m はこびきろう！",
+    start: startToriimaruGame,
   },
 };
 

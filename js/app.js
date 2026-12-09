@@ -442,6 +442,15 @@ async function bootstrap() {
       "janpun",
       "sasayan",
       "kenchon",
+      "pinkoro",
+      "torotoron",
+      "nagasakan",
+      "spinmaru",
+      "rokkakun",
+      "tamazonon",
+      "heifurin",
+      "chikokun",
+      "toriimaru",
     ]
       .map((id) => renderMonsterSvg(id, "happy"))
       .join("");
