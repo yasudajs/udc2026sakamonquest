@@ -1,0 +1,31 @@
+# MIT License
+
+Copyright (c) 2026 yasudajs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-Party Data & Libraries / サードパーティデータ・ライブラリについて
+
+The MIT License above applies to the original source code and assets created for this project. The following third-party data and libraries remain subject to their respective licenses and terms:
+
+- **Slope Dataset (`docs/nagasaki_saka_data.xlsx` and derived slope metadata in `data/slopes.json`)**: Based on **Code for Nagasaki**（「長崎の坂」）.
+- **Map Tiles**: Provided by **OpenStreetMap** contributors under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright).
+- **Leaflet**: Loaded via CDN and licensed under the [BSD 2-Clause License](https://github.com/Leaflet/Leaflet/blob/main/LICENSE).
