@@ -3984,10 +3984,10 @@
     "length_m": 303,
     "story": "愛宕自動車学校の路上教習用私道。カーブが多い。平成4年に愛宕自動車学校の路上教習用に開通した私道。**カーブが多いことと「互譲の心」**から名づけられた。",
     "origin": "カーブの多さと「互譲の心」から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "星取町にある 303mの 坂道だよ。平成4年（1992年）に 自動車学校の 練習用として つくられた 道で、カーブが おおいことと「おたがいに ゆずりあう 心（互譲の心）」から 名づけられたんだって。",
+    "is_sample": true,
+    "monster_id": "yuzurin",
+    "course_order": 61,
     "map_number": 61
   },
   {
@@ -4064,10 +4064,10 @@
     "length_m": 114,
     "story": "北大浦小学校への石段。大浦石橋通りから北大浦小学校（廃校）へ上る石段。「よしはら」は「葦原」「葭原」とも書いていた。",
     "origin": "地名から（詳細不明）",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "東山町の 大浦石橋通りから むかしの 北大浦小学校へ のぼる 114mの 石だんの 坂だよ。むかしは「葦原（よしはら）」とも 書いて いたんだって。",
+    "is_sample": true,
+    "monster_id": "yoshiharan",
+    "course_order": 62,
     "map_number": 62
   },
   {
@@ -4112,10 +4112,10 @@
     "length_m": 60,
     "story": "13段、5段、53段の階段。景観が抜群。吉原坂の坂上でさらに上る坂段で、3つの階段（13段、5段、53段）からなる。坂段の上からは長崎港や稲佐山など抜群の景観が見える。",
     "origin": "階段の段数から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "吉原坂の 上から さらに のぼる 石だんの 坂だよ。13だん・5だん・53だんの 3つの 階段から できていて、うえからは 長崎港や 稲佐山が とても きれいに 見えるんだ。",
+    "is_sample": true,
+    "monster_id": "gojudan",
+    "course_order": 63,
     "map_number": 63
   },
   {
@@ -4168,10 +4168,10 @@
     "length_m": 80,
     "story": "非常に急で狭い石段。夜や雨の日は危険。細くて壁みたいにすごく急な石段。急で踏み面が狭く、上り下りが「怖い」ことから名付けられた。夜や雨の時は滑り落ちそう。",
     "origin": "急で怖いことから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "東山町にある、かたむき 39.1どの 壁みたいに 急で ほそい 石だんの 坂だよ。のぼりおりが とても 急で こわい ことから「ゆうれい坂」と 名づけられたんだって。",
+    "is_sample": true,
+    "monster_id": "kabezan",
+    "course_order": 64,
     "map_number": 64
   },
   {
@@ -4212,10 +4212,10 @@
     "length_m": 107,
     "story": "長崎大学歯学部へ続く坂。原爆で大きな被害を受けた。長崎大学歯学部へ続く坂で一般道ではない。元々は「旧長崎医科大学附属病院」があった場所。原爆投下時、爆心地から700ｍに位置し、多くの死者を出した。",
     "origin": "病院があったことから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "長崎大学歯学部へ つづく 107mの 坂道だよ。もとは「旧長崎医科大学附属病院」が あった 場所で、1945年の 原爆の ときには 爆心地から 約700mの ところに あり、おおきな 被害を うけたんだ。",
+    "is_sample": true,
+    "monster_id": "yasashin",
+    "course_order": 65,
     "map_number": 65
   },
   {
@@ -4268,10 +4268,10 @@
     "length_m": 173,
     "story": "浦上街道の一部で、坂上は「平野宿」があった所。浦上街道は江戸時代の中頃まで長崎からの第一の街道だった。",
     "origin": "宿場があったことから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "平野町にある 173mの 坂道だよ。むかし 長崎からの 大切な 道だった「浦上街道」の 一部で、坂の 上には 旅人が 泊まる「平野宿（ひらのじゅく）」が あったんだって。",
+    "is_sample": true,
+    "monster_id": "yadon",
+    "course_order": 66,
     "map_number": 66
   },
   {
@@ -4320,10 +4320,10 @@
     "length_m": 90,
     "story": "江平中学校の手前にある細い坂。昔は冬に坂道が凍った時、ロープを張って上り下りしていた。",
     "origin": "急で困難なことから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "江平中学校の てまえに ある 90mの ほそい 坂道だよ。むかし 冬に 坂道が こおった ときは、すべらない ように ロープを はって のぼりおり していたんだって。",
+    "is_sample": true,
+    "monster_id": "roopun",
+    "course_order": 67,
     "map_number": 67
   },
   {
@@ -4352,10 +4352,10 @@
     "length_m": 57,
     "story": "永井隆博士の本の印税で桜50本が寄贈された。永井隆博士の**「原子雲の下に生きて」の印税**から桜の木50本が寄贈されたことにちなんで名付けられた。",
     "origin": "永井隆博士から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "山里小学校の ちかくに ある 57mの 坂道だよ。永井隆博士（ながいたかしはかせ）が 書いた 本『原子雲の下に生きて』の 売上から、桜の木 50本が おくられたことに ちなんで 名づけられたんだ。",
+    "is_sample": true,
+    "monster_id": "yamazaton",
+    "course_order": 68,
     "map_number": 68
   },
   {
@@ -4416,10 +4416,10 @@
     "length_m": 105,
     "story": "永井隆博士『この子を残して』の印税で桜が寄贈された。永井隆博士の**『この子を残して』の印税**により寄贈された桜の木があることから命名された。",
     "origin": "永井隆博士から",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "城山小学校の ちかくに ある 105mの 坂道だよ。永井隆博士の 本『この子を残して』の 売上から おくられた 桜の木が あることから「永井坂」と 名づけられたんだ。",
+    "is_sample": true,
+    "monster_id": "shiroyaman",
+    "course_order": 69,
     "map_number": 69
   },
   {
@@ -4460,10 +4460,10 @@
     "length_m": 71,
     "story": "永井隆博士から桜が寄贈された。二股クスがある。被爆以前からある通学路。この坂の桜も永井隆博士から寄贈されたもので、永井坂に対して昭和50年代に命名された。登り口には原爆で朽ちた原木から芽吹き育った**「二股クス（双子クス）」**がある。",
     "origin": "平和への願いから",
-    "story_kids": null,
-    "is_sample": false,
-    "monster_id": null,
-    "course_order": null,
+    "story_kids": "城山町の 通学路に ある 71mの 坂道だよ。永井隆博士から おくられた 桜の 木が あり、のぼり口には 原爆で きずついた 木から 芽を 出して 育った「二股クス（双子クス）」が あるんだ。",
+    "is_sample": true,
+    "monster_id": "heiwan",
+    "course_order": 70,
     "map_number": 70
   },
   {

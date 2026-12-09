@@ -60,6 +60,16 @@ import { startKannainGame } from "./kannain.js";
 import { startIzumokameGame } from "./izumokame.js";
 import { startKongoinGame } from "./kongoin.js";
 import { startMannenGame } from "./mannen.js";
+import { startYuzurinGame } from "./yuzurin.js";
+import { startYoshiharanGame } from "./yoshiharan.js";
+import { startGojudanGame } from "./gojudan.js";
+import { startKabezanGame } from "./kabezan.js";
+import { startYasashinGame } from "./yasashin.js";
+import { startYadonGame } from "./yadon.js";
+import { startRoopunGame } from "./roopun.js";
+import { startYamazatonGame } from "./yamazaton.js";
+import { startShiroyamanGame } from "./shiroyaman.js";
+import { startHeiwanGame } from "./heiwan.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -361,6 +371,56 @@ const GAME_RUNNERS = {
     title: "つるは千年・かめは万年！おめでたペア",
     rule: "「🦢 つる」なら 千年、「🐢 かめ」なら 万年を 6かい ただしく タップしよう！",
     start: startMannenGame,
+  },
+  yuzurin: {
+    title: "ゆずりあい！まるい坂ドライブ",
+    rule: "せまい カーブや おうだんほどうを 見て、「🤝 ゆずる」か「🚗 すすむ」を 5かい 正しく えらぼう！",
+    start: startYuzurinGame,
+  },
+  yoshiharan: {
+    title: "あし原の 風にのって 石だんのぼり！",
+    rule: "「🍃 おい風！」に なった タイミングで「🥾 ぐんっと のぼる！」を 6かい タップしよう！",
+    start: startYoshiharanGame,
+  },
+  gojudan: {
+    title: "13段・5段・53段！3つの階段たしざん",
+    rule: "3つの 階段の 段数を たしざんして、71段 ぜんぶ のぼりきろう！",
+    start: startGojudanGame,
+  },
+  kabezan: {
+    title: "壁みたいな 39度の石段！てすりつかまり登り",
+    rule: "オレンジ色に ひかる てすりを 8かい つかんで、80mの ゆうれい坂を 安全に のぼりきろう！",
+    start: startKabezanGame,
+  },
+  yasashin: {
+    title: "やさしさ おとどけ！思いやりハート",
+    rule: "こまっている 人の おはなしを 聞いて、ぴったりの 思いやりを 5つ とどけよう！",
+    start: startYasashinGame,
+  },
+  yadon: {
+    title: "平野宿（ひらのじゅく）の おもてなし！",
+    rule: "4人の たびびとの おねがいを 聞いて、ほしい ものを タップして おもてなし しよう！",
+    start: startYadonGame,
+  },
+  roopun: {
+    title: "こおった 坂道！ロープを つかんで のぼろう",
+    rule: "「🪢 ロープをつかむ」と「🥾 いっぽのぼる」を 交互に タップして 90m のぼりきろう！",
+    start: startRoopunGame,
+  },
+  yamazaton: {
+    title: "山里の 桜を 50本 咲かせよう！",
+    rule: "5つの「🌳 10本」を 2かいずつ タップして、50本の 桜を 満開に しよう！",
+    start: startYamazatonGame,
+  },
+  shiroyaman: {
+    title: "ひらひら 桜の 花びらキャッチ！",
+    rule: "ひらひら まう「🌸 花びら」を 6まい タップして キャッチしよう！",
+    start: startShiroyamanGame,
+  },
+  heiwan: {
+    title: "二股クスと 平和の 折り鶴づくり！",
+    rule: "5まいの おりがみを 2かいずつ タップして、平和の 折り鶴を 完成させよう！",
+    start: startHeiwanGame,
   },
 };
 
