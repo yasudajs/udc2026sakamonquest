@@ -22,6 +22,16 @@ import { startTamazononGame } from "./tamazonon.js";
 import { startHeifurinGame } from "./heifurin.js";
 import { startChikokunGame } from "./chikokun.js";
 import { startToriimaruGame } from "./toriimaru.js";
+import { startFukkuranGame } from "./fukkuran.js";
+import { startRyomanGame } from "./ryoman.js";
+import { startAmemiGame } from "./amemi.js";
+import { startRochinGame } from "./rochin.js";
+import { startMatsurinGame } from "./matsurin.js";
+import { startUrakomonGame } from "./urakomon.js";
+import { startInorinGame } from "./inorin.js";
+import { startAioinGame } from "./aioin.js";
+import { startIshibashinGame } from "./ishibashin.js";
+import { startJokoinGame } from "./jokoin.js";
 
 const GAME_RUNNERS = {
   marumaru: {
@@ -133,6 +143,56 @@ const GAME_RUNNERS = {
     title: "大鳥居（おおとりい）の 石はこび！みんなで せーの！",
     rule: "「✨ シャン！せーの！」の 合図が でたら「🪨 せーの！ひっぱる！」をタップ！5かい 息を あわせて 320m はこびきろう！",
     start: startToriimaruGame,
+  },
+  fukkuran: {
+    title: "おなかに 力！ふっくらん パワーチャージ",
+    rule: "「💨 力を ためる！」を 5かい タップして パワー100%に しよう！たまったら「🚀 ふんばりジャンプ！」を 3かい きめて 231m のぼりきろう！",
+    start: startFukkuranGame,
+  },
+  ryoman: {
+    title: "亀山社中！貿易の つみこみ大作戦",
+    rule: "りょうまんの おねがいを よく 読んで、貿易の しなものを 4かい ただしく 船に つみこもう！",
+    start: startRyomanGame,
+  },
+  amemi: {
+    title: "やさしい ゆうれいの 水あめ集め！",
+    rule: "あちこちに あらわれる「🍬 水あめ」を 6こ タップして 集めよう！ちょうちんは さわらないでね。",
+    start: startAmemiGame,
+  },
+  rochin: {
+    title: "ロチの 羽ペン！ことばパズル",
+    rule: "ヒントを 見て、もじを 1もじ目から じゅんばんに タップしよう！3つの ことばを 完成させれば クリアだよ。",
+    start: startRochinGame,
+  },
+  matsurin: {
+    title: "松ヶ枝（まつがえ）ぐんぐん 育てよう！",
+    rule: "まつりんが ほしい「💧 水やり」「☀️ おひさま」「🎵 おうえん」を 6かい あげて、りっぱな 松の木に 育てよう！",
+    start: startMatsurinGame,
+  },
+  urakomon: {
+    title: "ひみつの 裏道・ガス灯かぞえ！",
+    rule: "暗い うら道で 一瞬だけ 光る ガス灯（💡）の かずを かぞえよう！3もん 正解で クリアだよ。",
+    start: startUrakomonGame,
+  },
+  inorin: {
+    title: "祈りの 三角ゾーン！3つの 音あわせ",
+    rule: "教会・お寺・神社の 3つの 音が 鳴る じゅんばんを おぼえて、おなじ じゅんばんで タップしよう（3ステージで クリア）！",
+    start: startInorinGame,
+  },
+  aioin: {
+    title: "体力作り坂 222段 チャレンジ！",
+    rule: "体力を 見ながら「🏃 一気に」「🚶 コツコツ」で 石だんを のぼろう！つかれたら「🥤 水分ほきゅう」して 222段をめざそう。",
+    start: startAioinGame,
+  },
+  ishibashin: {
+    title: "世界のみんなと あいさつクイズ！",
+    rule: "いろんな 国の あいさつを 見て、どこの 国の ことばか 3もん 当ててみよう！",
+    start: startIshibashinGame,
+  },
+  jokoin: {
+    title: "石だたみの 坂・マナーまるばつクイズ！",
+    rule: "誠孝院の坂（ジョーコインの坂）の ルールや ひみつに ついて、「⭕ まる」か「❌ ばつ」で 4もん こたえよう！",
+    start: startJokoinGame,
   },
 };
 

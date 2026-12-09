@@ -242,6 +242,116 @@ export const MONSTERS = {
     clearText: "「やったー！大きな 石が 無事に とどいたぞ！りっぱな 大鳥居が たちそうだね！」",
     desc: "大きな 鳥居の かんむりを のせた、ちからもちで やさしい さかもん。",
   },
+  fukkuran: {
+    id: "fukkuran",
+    slopeId: "NS121",
+    name: "ふっくらん",
+    fullNameHtml: "ふっくらん",
+    themeBg: "#fef9c3",
+    themeColor: "#ca8a04",
+    intro: "「ふんっ！おいらは ふっくらん！風頭山（かざがしらやま）へ つづく 急な 坂、おなかに 力を いれて ぐーっと いきを ためて のぼろう！」",
+    clearText: "「ふぅーっ！風頭山の てっぺんまで のぼりきったぞ！おなかの 力、ばっちりだね！」",
+    desc: "ほっぺを ふくらませて おなかに 力を いれる、げんきな さかもん。",
+  },
+  ryoman: {
+    id: "ryoman",
+    slopeId: "NS122",
+    name: "りょうまん",
+    fullNameHtml: "りょうまん",
+    themeBg: "#eff6ff",
+    themeColor: "#1d4ed8",
+    intro: "「日本の 夜明けぜよ！おいらは りょうまん！亀山社中（かめやましゃちゅう）で つかう 貿易（ぼうえき）の しなものを、船に つみこむのを てつだってくれ！」",
+    clearText: "「まっこと ありがとうぜよ！これで 亀山社中の 船も ばっちり 出航できるぜよ！」",
+    desc: "亀山社中と 大きな 海に あこがれる、ゆめいっぱいの さかもん。",
+  },
+  amemi: {
+    id: "amemi",
+    slopeId: "NS123",
+    name: "あめみん",
+    fullNameHtml: "あめみん",
+    themeBg: "#fdf4ff",
+    themeColor: "#9333ea",
+    intro: "「うらめしや〜…なんてね、やさしい ゆうれいの あめみんだよ。あかちゃんの ために かった 水あめを、おてらまで おとどけ するのを てつだってくれる？」",
+    clearText: "「ありがとう〜！あまい 水あめが とどいて、あかちゃんも にっこり わらったよ！」",
+    desc: "あまい 水あめを だいじに もっている、とっても やさしい ゆうれいさかもん。",
+  },
+  rochin: {
+    id: "rochin",
+    slopeId: "NS124",
+    name: "ろちん",
+    fullNameHtml: "ろちん",
+    themeBg: "#fef2f2",
+    themeColor: "#e11d48",
+    intro: "「ボンソワール！ぼくは ろちん。フランスから やってきた 作家さ！長崎の 思い出を 小説に 書いているんだけど、ことばを ならべるのを てつだってくれる？」",
+    clearText: "「メルシー！すてきな 長崎の 物語が できあがったよ！きみは 名作家だね！」",
+    desc: "ベレー帽と 羽ペンが お気に入りの、物語づくりが すきな さかもん。",
+  },
+  matsurin: {
+    id: "matsurin",
+    slopeId: "NS125",
+    name: "まつりん",
+    fullNameHtml: "まつりん",
+    themeBg: "#f0fdf4",
+    themeColor: "#166534",
+    intro: "「しゃきーん！ぼくは まつりん！むかしは『下り松』って よばれたけど、えんぎよく『松ヶ枝（まつがえ）』に なったんだ！元気な 松の 枝を 育てよう！」",
+    clearText: "「わあー！りっぱな 松の木に そだったよ！グラバー園へ いざ しゅっぱつ！」",
+    desc: "りっぱな 松の 枝を 頭に のせた、えんぎの いい さかもん。",
+  },
+  urakomon: {
+    id: "urakomon",
+    slopeId: "NS126",
+    name: "うらこもん",
+    fullNameHtml: "うらこもん",
+    themeBg: "#f1f5f9",
+    themeColor: "#475569",
+    intro: "「しずかだね〜。ぼくは うらこもん。にぎやかな 通りの ひとすじ うらに ある、ひみつの 石だたみの 坂だよ。ガス灯の あかりを いっしょに かぞえよう！」",
+    clearText: "「ぽわ〜っと あたたかい 光が ならんだね！うら道の ひみつ、おぼえていてね。」",
+    desc: "居留地時代の ガス灯を たいせつに まもる、おだやかな さかもん。",
+  },
+  inorin: {
+    id: "inorin",
+    slopeId: "NS127",
+    name: "いのりん",
+    fullNameHtml: "いのりん",
+    themeBg: "#eef2ff",
+    themeColor: "#4338ca",
+    intro: "「こんにちは、わたしは いのりん。教会・お寺・神社が ならぶ『祈りの 三角ゾーン』を 見まもっているよ。3つの 鐘（かね）と 鈴（すず）を やさしく 鳴らしてみよう！」",
+    clearText: "「うつくしい ひびきだね！坂の 上から 見える 長崎港も きらきら かがやいているよ。」",
+    desc: "ステンドグラスの ような かざりをつけた、やさしい 心のかみさま系さかもん。",
+  },
+  aioin: {
+    id: "aioin",
+    slopeId: "NS128",
+    name: "あいおいん",
+    fullNameHtml: "あいおいん",
+    themeBg: "#fff7ed",
+    themeColor: "#ea580c",
+    intro: "「ピーッ！おいらは あいおいん！『体力作り坂 222段』へ ようこそ！体力ゲージを うまく つかいながら、222だん ぜんぶ のぼりきろう！」",
+    clearText: "「ピーッ！222だん 完全せいは！大浦展望公園からの ながめ、さいこうだぜ！」",
+    desc: "スポーツ用ヘアバンドと ホイッスルが 自慢の、体力づくりコーチさかもん。",
+  },
+  ishibashin: {
+    id: "ishibashin",
+    slopeId: "NS129",
+    name: "いしばしん",
+    fullNameHtml: "いしばしん",
+    themeBg: "#eff6ff",
+    themeColor: "#2563eb",
+    intro: "「ハロー！ぼくは いしばしん！ここは『元祖（がんそ）オランダ坂』だよ。いろんな 国から きた みんなの あいさつを あててみよう！」",
+    clearText: "「ワンダフル！世界中の あいさつが わかったね！みんな ともだちだ！」",
+    desc: "シルクハットが 似合う、世界中の あいさつが とくいな さかもん。",
+  },
+  jokoin: {
+    id: "jokoin",
+    slopeId: "NS130",
+    name: "じょーこいん",
+    fullNameHtml: "じょーこいん",
+    themeBg: "#fefce8",
+    themeColor: "#b45309",
+    intro: "「ころころ〜！おいらは じょーこいん！誠孝院（せいこういん）の 坂は 石だたみ だから、自転車は おりて あるくのが ルールなんだ。安全マナーを クイズで たしかめよう！」",
+    clearText: "「ルールを まもって 安全に あるけたね！石だたみの 坂も よろこんでいるよ！」",
+    desc: "まるい コインの かざりが 自慢の、坂の ルールを まもる さかもん。",
+  },
 };
 
 export function renderMonsterSvg(monsterId, variant = "default") {
@@ -622,6 +732,176 @@ export function renderMonsterSvg(monsterId, variant = "default") {
             <circle cx="66" cy="92" r="2" fill="#fff"/>
             <circle cx="98" cy="92" r="2" fill="#fff"/>
             <path d="${isHappy ? "M65 109 Q80 121 95 109" : "M68 110 Q80 116 92 110"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "fukkuran":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="92" r="46" fill="${fillBody("#fde047")}" stroke="${stroke}" stroke-width="4"/>
+          <circle cx="70" cy="40" r="10" fill="${fillBody("#e0f2fe")}" stroke="${stroke}" stroke-width="3"/>
+          <circle cx="86" cy="36" r="12" fill="${fillBody("#e0f2fe")}" stroke="${stroke}" stroke-width="3"/>
+          <circle cx="98" cy="44" r="8" fill="${fillBody("#e0f2fe")}" stroke="${stroke}" stroke-width="3"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="88" r="5" fill="${eyeFill}"/>
+            <circle cx="96" cy="88" r="5" fill="${eyeFill}"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <circle cx="50" cy="100" r="9" fill="#fda4af" opacity="0.75"/>
+            <circle cx="110" cy="100" r="9" fill="#fda4af" opacity="0.75"/>
+            <path d="${isHappy ? "M66 105 Q80 117 94 105" : "M72 106 Q80 110 88 106"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "ryoman":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="92" r="44" fill="${fillBody("#93c5fd")}" stroke="${stroke}" stroke-width="4"/>
+          <path d="M56 54 Q66 26 88 32 Q106 36 104 54 Q80 48 56 54 Z" fill="${fillBody("#1e3a8a")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="124" r="9" fill="${fillBody("#fbbf24")}" stroke="${stroke}" stroke-width="2.5"/>
+          <circle cx="80" cy="124" r="3.5" fill="${fillBody("#1e3a8a")}"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="88" r="5.5" fill="${eyeFill}"/>
+            <circle cx="96" cy="88" r="5.5" fill="${eyeFill}"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M64 102 Q80 114 96 102" : "M68 104 Q80 109 92 104"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "amemi":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <path d="M36 92 C36 56 54 44 76 44 C98 44 116 56 116 92 L116 130 L102 120 L89 132 L76 120 L63 132 L50 120 L36 130 Z"
+            fill="${fillBody("#f3e8ff")}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="76,26 66,44 86,44" fill="${fillBody("#ffffff")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="128" y="84" width="6" height="44" rx="3" fill="${fillBody("#d97706")}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="131" cy="70" r="15" fill="${fillBody("#f472b6")}" stroke="${stroke}" stroke-width="3"/>
+          ${isSil ? "" : `
+            <circle cx="131" cy="70" r="8" fill="none" stroke="#fef08a" stroke-width="3.5"/>
+            <circle cx="62" cy="84" r="5" fill="${eyeFill}"/>
+            <circle cx="90" cy="84" r="5" fill="${eyeFill}"/>
+            <circle cx="64" cy="82" r="2" fill="#fff"/>
+            <circle cx="92" cy="82" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M63 99 Q76 111 89 99" : "M66 100 Q76 106 86 100"}" fill="none" stroke="${eyeFill}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="94" r="5" fill="#f9a8d4" opacity="0.6"/>
+            <circle cx="102" cy="94" r="5" fill="#f9a8d4" opacity="0.6"/>
+          `}
+        </svg>`;
+
+    case "rochin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="76" cy="94" r="44" fill="${fillBody("#fda4af")}" stroke="${stroke}" stroke-width="4"/>
+          <ellipse cx="76" cy="52" rx="44" ry="16" fill="${fillBody("#1e3a8a")}" stroke="${stroke}" stroke-width="3.5"/>
+          <circle cx="96" cy="44" r="7" fill="${fillBody("#fde047")}" stroke="${stroke}" stroke-width="2"/>
+          <path d="M124 114 L138 64 Q146 68 140 88 L128 118 Z" fill="${fillBody("#ffffff")}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+          ${isSil ? "" : `
+            <circle cx="60" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="92" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="62" cy="90" r="2" fill="#fff"/>
+            <circle cx="94" cy="90" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M62 107 Q76 119 90 107" : "M65 109 Q76 114 87 109"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "matsurin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="94" r="44" fill="${fillBody("#86efac")}" stroke="${stroke}" stroke-width="4"/>
+          <polygon points="80,18 106,44 54,44" fill="${fillBody("#166534")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="80,32 116,58 44,58" fill="${fillBody("#15803d")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="92" r="5.5" fill="${eyeFill}"/>
+            <circle cx="96" cy="92" r="5.5" fill="${eyeFill}"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="${isHappy ? "M65 107 Q80 119 95 107" : "M68 109 Q80 114 92 109"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "urakomon":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="94" r="44" fill="${fillBody("#cbd5e1")}" stroke="${stroke}" stroke-width="4"/>
+          <rect x="62" y="34" width="36" height="24" rx="6" fill="${fillBody("#334155")}" stroke="${stroke}" stroke-width="3"/>
+          <circle cx="80" cy="46" r="8" fill="${fillBody("#fef08a")}"/>
+          <polygon points="80,20 104,36 56,36" fill="${fillBody("#1e293b")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="96" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M66 107 Q80 118 94 107" : "M69 109 Q80 114 91 109"}" fill="none" stroke="${eyeFill}" stroke-width="3.5" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "inorin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="94" r="44" fill="${fillBody("#a5b4fc")}" stroke="${stroke}" stroke-width="4"/>
+          <polygon points="80,22 104,54 56,54" fill="${fillBody("#fde047")}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
+          ${isSil ? "" : `
+            <circle cx="80" cy="36" r="3.5" fill="#f472b6"/>
+            <circle cx="71" cy="47" r="3.5" fill="#38bdf8"/>
+            <circle cx="89" cy="47" r="3.5" fill="#4ade80"/>
+            <circle cx="64" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="96" cy="92" r="5" fill="${eyeFill}"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M66 107 Q80 118 94 107" : "M69 108 Q80 113 91 108"}" fill="none" stroke="${eyeFill}" stroke-width="3.5" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "aioin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="88" r="45" fill="${fillBody("#fdba74")}" stroke="${stroke}" stroke-width="4"/>
+          <rect x="36" y="56" width="88" height="14" rx="6" fill="${fillBody("#ef4444")}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="36" y="61" width="88" height="4" fill="${fillBody("#ffffff")}"/>
+          <circle cx="80" cy="126" r="8" fill="${fillBody("#cbd5e1")}" stroke="${stroke}" stroke-width="2.5"/>
+          <rect x="80" y="121" width="14" height="6" rx="2" fill="${fillBody("#cbd5e1")}" stroke="${stroke}" stroke-width="2"/>
+          ${isSil ? "" : `
+            <path d="M56 78 L70 83" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 78 L90 83" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="88" r="5" fill="${eyeFill}"/>
+            <circle cx="96" cy="88" r="5" fill="${eyeFill}"/>
+            <path d="${isHappy ? "M65 103 Q80 115 95 103" : "M68 104 Q80 110 92 104"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "ishibashin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="94" r="44" fill="${fillBody("#93c5fd")}" stroke="${stroke}" stroke-width="4"/>
+          <rect x="54" y="26" width="52" height="30" rx="4" fill="${fillBody("#1e293b")}" stroke="${stroke}" stroke-width="3"/>
+          <rect x="54" y="46" width="52" height="7" fill="${fillBody("#f97316")}"/>
+          <rect x="42" y="53" width="76" height="8" rx="4" fill="${fillBody("#1e293b")}" stroke="${stroke}" stroke-width="3"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="90" r="5.5" fill="${eyeFill}"/>
+            <circle cx="96" cy="90" r="5.5" fill="${eyeFill}"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="${isHappy ? "M65 106 Q80 118 95 106" : "M68 108 Q80 113 92 108"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
+          `}
+        </svg>`;
+
+    case "jokoin":
+      return `
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="94" r="44" fill="${fillBody("#fde68a")}" stroke="${stroke}" stroke-width="4"/>
+          <circle cx="80" cy="40" r="18" fill="${fillBody("#f59e0b")}" stroke="${stroke}" stroke-width="3.5"/>
+          <rect x="74" y="34" width="12" height="12" rx="2" fill="${fillBody("#fefce8")}" stroke="${stroke}" stroke-width="2"/>
+          ${isSil ? "" : `
+            <circle cx="64" cy="92" r="5.5" fill="${eyeFill}"/>
+            <circle cx="96" cy="92" r="5.5" fill="${eyeFill}"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="${isHappy ? "M65 107 Q80 119 95 107" : "M68 109 Q80 114 92 109"}" fill="none" stroke="${eyeFill}" stroke-width="4" stroke-linecap="round"/>
           `}
         </svg>`;
 
