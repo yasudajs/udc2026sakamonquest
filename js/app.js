@@ -77,6 +77,7 @@ const modalContent = document.getElementById("modal-content");
 const btnTrialToggle = document.getElementById("btn-trial-toggle");
 const btnMuteToggle = document.getElementById("btn-mute-toggle");
 const gpsBanner = document.getElementById("gps-banner");
+const btnGpsLocate = document.getElementById("btn-gps-locate");
 
 function syncControls() {
   setMuted(appState.muted);
@@ -87,6 +88,17 @@ function syncControls() {
   if (btnTrialToggle) {
     btnTrialToggle.textContent = appState.trialMode ? "GPS: OFF" : "GPS: ON";
     btnTrialToggle.classList.toggle("chip-btn--active", !appState.trialMode);
+  }
+  if (btnGpsLocate) {
+    if (appState.trialMode) {
+      btnGpsLocate.innerHTML = '🚉 <ruby>長崎駅<rt>ながさきえき</rt></ruby>にもどる';
+      btnGpsLocate.title = "長崎駅にもどる";
+      btnGpsLocate.classList.add("fab-gps--station");
+    } else {
+      btnGpsLocate.innerHTML = '📍 <ruby>現在地<rt>げんざいち</rt></ruby>';
+      btnGpsLocate.title = "現在地へ";
+      btnGpsLocate.classList.remove("fab-gps--station");
+    }
   }
   setTrialWalkerActive(appState.trialMode);
 }

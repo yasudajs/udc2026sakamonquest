@@ -14,7 +14,8 @@ let onNearbySample = null;
 const slopeLayers = new Map(); // id -> { polylines: [], marker: L.Marker|null }
 
 // おためしモード用RPG歩行キャラ状態
-let walkerPos = [32.7525, 129.8705]; // JR長崎駅（東口付近）からスタート
+const INITIAL_WALKER_POS = [32.7525, 129.8705]; // JR長崎駅（東口付近）からスタート
+let walkerPos = [...INITIAL_WALKER_POS];
 let walkerMarker = null;
 let targetMarker = null;
 let walkTarget = null; // [lat, lng] | null
@@ -314,9 +315,13 @@ export function startGpsWatch() {
 
 export function locateUserOnce(onFeedback) {
   if (getAppState && getAppState().trialMode) {
+    stopWalking();
+    walkerPos = [...INITIAL_WALKER_POS];
+    updateWalkerVisual();
     if (leafletMap) {
-      leafletMap.panTo(walkerPos, { animate: true });
+      leafletMap.setView(walkerPos, 17, { animate: true });
     }
+    checkProximity(walkerPos[0], walkerPos[1]);
     onFeedback(null);
     return;
   }

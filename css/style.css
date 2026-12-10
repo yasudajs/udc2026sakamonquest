@@ -336,6 +336,12 @@ rt {
   cursor: pointer;
 }
 
+.fab-gps--station {
+  border-color: #f97316;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
 .gps-banner {
   position: absolute;
   left: 12px;
