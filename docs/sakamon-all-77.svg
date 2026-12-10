@@ -1,0 +1,1671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1464" height="2472" viewBox="0 0 1464 2472">
+  <style>
+    text {
+      font-family: "BIZ UDPGothic", "Yu Gothic UI", "Hiragino Maru Gothic ProN", "Meiryo", sans-serif;
+    }
+  </style>
+  <rect x="0" y="0" width="1464" height="2472" fill="#fffaf0"/>
+  <rect x="16" y="16" width="1432" height="2440" rx="24" fill="none" stroke="#fed7aa" stroke-width="2"/>
+  <rect x="48" y="38" width="10" height="54" rx="5" fill="#f97316"/>
+  <text x="72" y="66" font-size="32" font-weight="900" fill="#1f2937">長崎さかもんクエスト 全77さかもん一覧</text>
+  <text x="72" y="94" font-size="16" font-weight="600" fill="#6b7280">長崎の坂道を守る 77体の「さかもん」たち（#1〜#77）</text>
+
+    <g transform="translate(48, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eef2ff"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#4338ca"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#1</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="86" r="46" fill="#4338ca" stroke="#334155" stroke-width="4"/>
+          <path d="M122 68 L142 58 L136 74 L148 80 L124 84 Z" fill="#312e81" stroke="#334155" stroke-width="3"/>
+          <rect x="44" y="66" width="72" height="24" rx="10" fill="#fde68a" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="65" cy="78" r="5" fill="#1e293b"/>
+            <circle cx="95" cy="78" r="5" fill="#1e293b"/>
+            <path d="M68 102 Q80 112 92 102" fill="none" stroke="#e0e7ff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">しのびん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">忍び坂</text>
+    </g>
+
+    <g transform="translate(246, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f5f3ff"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#7c3aed"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#2</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="90" r="44" fill="#c4b5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="48" y="34" width="56" height="20" rx="10" fill="#facc15" stroke="#334155" stroke-width="3"/>
+          <rect x="112" y="54" width="16" height="58" rx="6" transform="rotate(15 120 83)" fill="#fef3c7" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="62" cy="86" r="5" fill="#1e293b"/>
+            <circle cx="90" cy="86" r="5" fill="#1e293b"/>
+            <path d="M62 102 Q76 114 90 102" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">まきもん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">勅使坂</text>
+    </g>
+
+    <g transform="translate(444, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#059669"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#3</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#6ee7b7" stroke="#334155" stroke-width="4"/>
+          <path d="M50 56 L110 56 L102 30 L58 30 Z" fill="#fef3c7" stroke="#334155" stroke-width="3"/>
+          <path d="M108 38 C120 38 120 50 106 50" fill="none" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="52" cy="100" r="6" fill="#fda4af" opacity="0.6"/>
+            <circle cx="108" cy="100" r="6" fill="#fda4af" opacity="0.6"/>
+            <path d="M66 106 Q80 118 94 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ちゃちゃまる</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">山崎屋の坂</text>
+    </g>
+
+    <g transform="translate(642, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#db2777"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#4</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#f9a8d4" stroke="#334155" stroke-width="4"/>
+          <path d="M52 58 L52 30 L68 44 L80 26 L92 44 L108 30 L108 58 Z" fill="#fb7185" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M66 105 Q80 117 94 105" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">ちゅーりっぷん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">丸山オランダ坂</text>
+    </g>
+
+    <g transform="translate(840, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#e11d48"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#5</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="88" r="46" fill="#fb7185" stroke="#334155" stroke-width="4"/>
+          <rect x="36" y="54" width="88" height="14" rx="6" fill="#fde047" stroke="#334155" stroke-width="3"/>
+          <path d="M120 58 L142 48 L138 66 Z" fill="#fde047" stroke="#334155" stroke-width="3"/>
+          
+            <path d="M56 78 L69 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 78 L91 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="63" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="97" cy="88" r="5" fill="#1e293b"/>
+            <path d="M64 104 Q80 118 96 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ぴんとこ</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ピントコ坂</text>
+    </g>
+
+    <g transform="translate(1038, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#dc2626"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#6</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <path d="M52 54 L42 28 L66 44 Z" fill="#fde047" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M108 54 L118 28 L94 44 Z" fill="#fde047" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="88" r="45" fill="#fb923c" stroke="#334155" stroke-width="4"/>
+          <rect x="44" y="48" width="72" height="22" rx="10" fill="#334155" stroke="#334155" stroke-width="3"/>
+          <rect x="49" y="52" width="28" height="14" rx="6" fill="#38bdf8"/>
+          <rect x="83" y="52" width="28" height="14" rx="6" fill="#38bdf8"/>
+          <rect x="44" y="114" width="72" height="16" rx="8" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="63" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="97" cy="88" r="5" fill="#1e293b"/>
+            <path d="M64 102 Q80 115 96 102" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="52" cy="96" r="5" fill="#fecaca" opacity="0.7"/>
+            <circle cx="108" cy="96" r="5" fill="#fecaca" opacity="0.7"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">じゃんぷん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">地獄坂（南高）</text>
+    </g>
+
+    <g transform="translate(1236, 116)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef3c7"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#92400e"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#7</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <path d="M64 26 Q60 18 66 12" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M82 24 Q78 16 84 10" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+            <path d="M98 27 Q94 19 100 13" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          
+          <circle cx="80" cy="94" r="44" fill="#d6b38c" stroke="#334155" stroke-width="4"/>
+          <path d="M54 40 L106 40 L100 64 Q80 68 60 64 Z" fill="#ffffff" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M105 44 C118 44 118 58 103 58" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="80" cy="40" rx="26" ry="5" fill="#78350f" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M67 104 Q80 115 93 104" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="53" cy="99" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="107" cy="99" r="5.5" fill="#fda4af" opacity="0.65"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ささやん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ささやき坂</text>
+    </g>
+
+    <g transform="translate(48, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#ea580c"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#8</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="50" cy="92" r="34" fill="#fb7185" stroke="#334155" stroke-width="4"/>
+          <circle cx="110" cy="92" r="34" fill="#60a5fa" stroke="#334155" stroke-width="4"/>
+          
+            <circle cx="42" cy="88" r="4" fill="#1e293b"/>
+            <circle cx="58" cy="88" r="4" fill="#1e293b"/>
+            <path d="M42 100 Q50 109 58 100" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="102" cy="88" r="4" fill="#1e293b"/>
+            <circle cx="118" cy="88" r="4" fill="#1e293b"/>
+            <path d="M102 100 Q110 109 118 100" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M74 48 C74 41 80 41 80 47 C80 41 86 41 86 48 C86 55 80 59 80 59 C80 59 74 55 74 48 Z" fill="#f43f5e"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1f2937">ごんたとぶんた</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">けんか坂</text>
+    </g>
+
+    <g transform="translate(246, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="32" height="22" rx="11" fill="#dc2626"/>
+      <text x="30" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#9</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="88" r="44" fill="#fca5a5" stroke="#334155" stroke-width="4"/>
+          <path d="M44 58 L54 32 L72 50 Z" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <path d="M108 58 L98 32 L80 50 Z" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <rect x="114" y="42" width="10" height="68" rx="4" transform="rotate(20 119 76)" fill="#d97706" stroke="#334155" stroke-width="3"/>
+          
+            <path d="M56 76 L69 82" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M96 76 L83 82" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="62" cy="86" r="5" fill="#1e293b"/>
+            <circle cx="90" cy="86" r="5" fill="#1e293b"/>
+            <path d="M62 104 Q76 116 90 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">りゅうりゅう</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">巌流坂</text>
+    </g>
+
+    <g transform="translate(444, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#e0f2fe"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0284c7"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#10</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="44" fill="#7dd3fc" stroke="#334155" stroke-width="4"/>
+          <path d="M46 56 L54 32 L106 32 L114 56 Z" fill="#1e3a8a" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="40" y="52" width="80" height="10" rx="5" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="43" r="6" fill="#fbbf24" stroke="#334155" stroke-width="2"/>
+          <path d="M74 126 L80 116 L86 126 L80 140 Z" fill="#0284c7" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M65 104 Q80 117 95 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">けんちょん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">県庁坂</text>
+    </g>
+
+    <g transform="translate(642, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef3c7"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#b45309"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#11</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <rect x="34" y="56" width="92" height="80" rx="38" fill="#d6c7b2" stroke="#334155" stroke-width="4"/>
+          <rect x="50" y="34" width="60" height="12" rx="4" fill="#b45309" stroke="#334155" stroke-width="3"/>
+          <rect x="58" y="46" width="12" height="12" rx="2" fill="#92400e" stroke="#334155" stroke-width="2.5"/>
+          <rect x="90" y="46" width="12" height="12" rx="2" fill="#92400e" stroke="#334155" stroke-width="2.5"/>
+          <path d="M62 34 Q80 20 98 34" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="52" cy="100" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="100" r="5.5" fill="#fda4af" opacity="0.65"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ぴんころん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ピンコロ坂</text>
+    </g>
+
+    <g transform="translate(840, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#15803d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#12</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          <path d="M44 58 Q80 34 116 58 L108 66 Q80 54 52 66 Z" fill="#15803d" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="80" cy="40" r="7" fill="#fde68a" stroke="#334155" stroke-width="2.5"/>
+          
+            <path d="M58 92 Q64 86 70 92" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M90 92 Q96 86 102 92" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M66 108 Q80 120 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="52" cy="102" r="6" fill="#fda4af" opacity="0.55"/>
+            <circle cx="108" cy="102" r="6" fill="#fda4af" opacity="0.55"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">とろとろん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">トロトロ坂</text>
+    </g>
+
+    <g transform="translate(1038, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#b91c1c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#13</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="90" r="45" fill="#fca5a5" stroke="#334155" stroke-width="4"/>
+          <rect x="35" y="54" width="90" height="14" rx="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          <path d="M42 54 L56 68 M66 54 L80 68 M90 54 L104 68" stroke="#ef4444" stroke-width="5"/>
+          <path d="M122 58 L142 46 L138 66 Z" fill="#ef4444" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M114 96 L142 84 L138 114 Z" fill="#fde047" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <path d="M56 78 L70 84" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 78 L90 84" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5" fill="#1e293b"/>
+            <path d="M64 104 Q80 118 96 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ながさかん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">長坂</text>
+    </g>
+
+    <g transform="translate(1236, 328)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fffbeb"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#d97706"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#14</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="54" cy="130" r="12" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+          <circle cx="106" cy="130" r="12" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="88" r="45" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          <rect x="64" y="32" width="32" height="14" rx="5" fill="#f97316" stroke="#334155" stroke-width="3"/>
+          <rect x="40" y="102" width="80" height="12" rx="4" fill="#1e293b"/>
+          
+            <rect x="44" y="104" width="12" height="8" fill="#ffffff"/>
+            <rect x="68" y="104" width="12" height="8" fill="#ffffff"/>
+            <rect x="92" y="104" width="12" height="8" fill="#ffffff"/>
+            <circle cx="64" cy="80" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="80" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="78" r="2" fill="#fff"/>
+            <circle cx="98" cy="78" r="2" fill="#fff"/>
+            <path d="M65 92 Q80 103 95 92" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">すぴんまる</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">長坂横の坂</text>
+    </g>
+
+    <g transform="translate(48, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfeff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0e7490"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#15</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <polygon points="80,46 122,68 122,114 80,136 38,114 38,68" fill="#67e8f9" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="80,22 126,56 34,56" fill="#0e7490" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="80" cy="20" r="5" fill="#fbbf24" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="86" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="86" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="84" r="2" fill="#fff"/>
+            <circle cx="98" cy="84" r="2" fill="#fff"/>
+            <path d="M66 102 Q80 115 94 102" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ろっかくくん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">六角道</text>
+    </g>
+
+    <g transform="translate(246, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f5f3ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#6d28d9"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#16</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="44" fill="#c4b5fd" stroke="#334155" stroke-width="4"/>
+          <line x1="94" y1="54" x2="126" y2="28" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="116" cy="36" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="104" cy="46" r="6" fill="#fde047" stroke="#334155" stroke-width="2.5"/>
+          <path d="M56 126 L80 138 L104 126 L94 118 L80 128 L66 118 Z" fill="#7c3aed" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <circle cx="52" cy="98" r="5.5" fill="#f9a8d4" opacity="0.65"/>
+            <circle cx="108" cy="98" r="5.5" fill="#f9a8d4" opacity="0.65"/>
+            <path d="M67 102 Q80 113 93 102" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">たまぞのん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">玉園町の坂</text>
+    </g>
+
+    <g transform="translate(444, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#a16207"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#17</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="92" r="44" fill="#fde68a" stroke="#334155" stroke-width="4"/>
+          <rect x="34" y="60" width="84" height="11" rx="5" fill="#d97706" stroke="#334155" stroke-width="2.5"/>
+          <rect x="122" y="48" width="7" height="68" rx="3" fill="#b45309" stroke="#334155" stroke-width="2.5"/>
+          <path d="M125 32 L144 44 L134 52 L146 64 L132 72 L125 60 L118 72 L106 64 L116 52 L106 44 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="60" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="92" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="62" cy="88" r="2" fill="#fff"/>
+            <circle cx="94" cy="88" r="2" fill="#fff"/>
+            <path d="M62 106 Q76 118 90 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="49" cy="99" r="5" fill="#fda4af" opacity="0.6"/>
+            <circle cx="103" cy="99" r="5" fill="#fda4af" opacity="0.6"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">へいふりん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">ヘイフリ坂（幣振坂）筑後町</text>
+    </g>
+
+    <g transform="translate(642, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eef2ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#4f46e5"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#18</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="88" r="46" fill="#a5b4fc" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,16 88,36 109,36 92,48 98,68 80,56 62,68 68,48 51,36 72,36"
+            fill="#fde047" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="63" cy="84" r="5" fill="#1e293b"/>
+            <circle cx="97" cy="84" r="5" fill="#1e293b"/>
+            <path d="M66 99 Q80 111 94 99" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="53" cy="94" r="6" fill="#f9a8d4" opacity="0.65"/>
+            <circle cx="107" cy="94" r="6" fill="#f9a8d4" opacity="0.65"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ほしみん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">西坂</text>
+    </g>
+
+    <g transform="translate(840, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#047857"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#19</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="48" cy="50" r="14" fill="#f87171" stroke="#334155" stroke-width="3.5"/>
+          <circle cx="112" cy="50" r="14" fill="#f87171" stroke="#334155" stroke-width="3.5"/>
+          <circle cx="80" cy="92" r="45" fill="#6ee7b7" stroke="#334155" stroke-width="4"/>
+          <path d="M80 48 Q80 28 96 24 Q92 42 80 48 Z" fill="#16a34a" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="M65 104 Q80 116 95 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="52" cy="98" r="5.5" fill="#fda4af" opacity="0.6"/>
+            <circle cx="108" cy="98" r="5.5" fill="#fda4af" opacity="0.6"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ちこくん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ちこく坂</text>
+    </g>
+
+    <g transform="translate(1038, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff1f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#be123c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#20</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="96" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          <rect x="44" y="28" width="72" height="9" rx="4" fill="#dc2626" stroke="#334155" stroke-width="3"/>
+          <rect x="52" y="42" width="56" height="7" rx="3" fill="#dc2626" stroke="#334155" stroke-width="2.5"/>
+          <rect x="56" y="37" width="9" height="22" fill="#dc2626" stroke="#334155" stroke-width="2.5"/>
+          <rect x="95" y="37" width="9" height="22" fill="#dc2626" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="92" r="2" fill="#fff"/>
+            <circle cx="98" cy="92" r="2" fill="#fff"/>
+            <path d="M65 109 Q80 121 95 109" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">とりいまる</text>
+      
+      <text x="90" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">ヘイフリ坂</text>
+      <text x="90" y="184" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6b7280">（寺町 皓台寺横）</text>
+    </g>
+
+    <g transform="translate(1236, 540)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef9c3"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ca8a04"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#21</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="46" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          <circle cx="70" cy="40" r="10" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>
+          <circle cx="86" cy="36" r="12" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>
+          <circle cx="98" cy="44" r="8" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <circle cx="50" cy="100" r="9" fill="#fda4af" opacity="0.75"/>
+            <circle cx="110" cy="100" r="9" fill="#fda4af" opacity="0.75"/>
+            <path d="M66 105 Q80 117 94 105" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ふっくらん</text>
+      
+      <text x="90" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">ヘイフリ坂</text>
+      <text x="90" y="184" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6b7280">（寺町 延命寺横）</text>
+    </g>
+
+    <g transform="translate(48, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#1d4ed8"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#22</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <path d="M56 54 Q66 26 88 32 Q106 36 104 54 Q80 48 56 54 Z" fill="#1e3a8a" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="124" r="9" fill="#fbbf24" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="124" r="3.5" fill="#1e3a8a"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="M64 102 Q80 114 96 102" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">りょうまん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">龍馬通りの坂</text>
+    </g>
+
+    <g transform="translate(246, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf4ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#9333ea"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#23</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <path d="M36 92 C36 56 54 44 76 44 C98 44 116 56 116 92 L116 130 L102 120 L89 132 L76 120 L63 132 L50 120 L36 130 Z"
+            fill="#f3e8ff" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="76,26 66,44 86,44" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="128" y="84" width="6" height="44" rx="3" fill="#d97706" stroke="#334155" stroke-width="2"/>
+          <circle cx="131" cy="70" r="15" fill="#f472b6" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="131" cy="70" r="8" fill="none" stroke="#fef08a" stroke-width="3.5"/>
+            <circle cx="62" cy="84" r="5" fill="#1e293b"/>
+            <circle cx="90" cy="84" r="5" fill="#1e293b"/>
+            <circle cx="64" cy="82" r="2" fill="#fff"/>
+            <circle cx="92" cy="82" r="2" fill="#fff"/>
+            <path d="M63 99 Q76 111 89 99" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="94" r="5" fill="#f9a8d4" opacity="0.6"/>
+            <circle cx="102" cy="94" r="5" fill="#f9a8d4" opacity="0.6"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">あめみん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ゆうれい坂</text>
+    </g>
+
+    <g transform="translate(444, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#e11d48"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#24</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="94" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          <ellipse cx="76" cy="52" rx="44" ry="16" fill="#1e3a8a" stroke="#334155" stroke-width="3.5"/>
+          <circle cx="96" cy="44" r="7" fill="#fde047" stroke="#334155" stroke-width="2"/>
+          <path d="M124 114 L138 64 Q146 68 140 88 L128 118 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="60" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="92" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="62" cy="90" r="2" fill="#fff"/>
+            <circle cx="94" cy="90" r="2" fill="#fff"/>
+            <path d="M62 107 Q76 119 90 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ろちん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">十人町の坂</text>
+    </g>
+
+    <g transform="translate(642, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#166534"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#25</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,18 106,44 54,44" fill="#166534" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="80,32 116,58 44,58" fill="#15803d" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="M65 107 Q80 119 95 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">まつりん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">下り松の坂</text>
+    </g>
+
+    <g transform="translate(840, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f1f5f9"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#475569"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#26</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#cbd5e1" stroke="#334155" stroke-width="4"/>
+          <rect x="62" y="34" width="36" height="24" rx="6" fill="#334155" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="46" r="8" fill="#fef08a"/>
+          <polygon points="80,20 104,36 56,36" fill="#1e293b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">うらこもん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">下り松裏の坂</text>
+    </g>
+
+    <g transform="translate(1038, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eef2ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#4338ca"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#27</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#a5b4fc" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,22 104,54 56,54" fill="#fde047" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="80" cy="36" r="3.5" fill="#f472b6"/>
+            <circle cx="71" cy="47" r="3.5" fill="#38bdf8"/>
+            <circle cx="89" cy="47" r="3.5" fill="#4ade80"/>
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">いのりん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">祈念坂</text>
+    </g>
+
+    <g transform="translate(1236, 752)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ea580c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#28</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="88" r="45" fill="#fdba74" stroke="#334155" stroke-width="4"/>
+          <rect x="36" y="56" width="88" height="14" rx="6" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <rect x="36" y="61" width="88" height="4" fill="#ffffff"/>
+          <circle cx="80" cy="126" r="8" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+          <rect x="80" y="121" width="14" height="6" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          
+            <path d="M56 78 L70 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 78 L90 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5" fill="#1e293b"/>
+            <path d="M65 103 Q80 115 95 103" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">あいおいん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">地獄坂（相生町）</text>
+    </g>
+
+    <g transform="translate(48, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#2563eb"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#29</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="54" y="26" width="52" height="30" rx="4" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+          <rect x="54" y="46" width="52" height="7" fill="#f97316"/>
+          <rect x="42" y="53" width="76" height="8" rx="4" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M65 106 Q80 118 95 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">いしばしん</text>
+      
+      <text x="90" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">オランダ坂</text>
+      <text x="90" y="184" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6b7280">（東山手 石橋側）</text>
+    </g>
+
+    <g transform="translate(246, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#b45309"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#30</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fde68a" stroke="#334155" stroke-width="4"/>
+          <circle cx="80" cy="40" r="18" fill="#f59e0b" stroke="#334155" stroke-width="3.5"/>
+          <rect x="74" y="34" width="12" height="12" rx="2" fill="#fefce8" stroke="#334155" stroke-width="2"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="M65 107 Q80 119 95 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">じょーこいん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">誠孝院の坂</text>
+    </g>
+
+    <g transform="translate(444, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff1f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#e11d48"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#31</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          <path d="M62 28 L98 54 M98 28 L62 54" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+          <path d="M62 28 L98 54 M98 28 L62 54" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          
+            <circle cx="64" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M64 106 Q80 120 96 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ばってん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">バッテン坂</text>
+    </g>
+
+    <g transform="translate(642, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#db2777"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#32</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#f9a8d4" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,44 56,28 56,54" fill="#db2777" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="80,44 104,28 104,54" fill="#db2777" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="43" r="6" fill="#fbcfe8" stroke="#334155" stroke-width="2.5"/>
+          <rect x="66" y="114" width="28" height="18" rx="4" fill="#334155" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="123" r="5" fill="#38bdf8"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="M66 102 Q80 112 94 102" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かっすいん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">活水坂</text>
+    </g>
+
+    <g transform="translate(840, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fffbeb"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#b45309"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#33</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fcd34d" stroke="#334155" stroke-width="4"/>
+          <path d="M40 68 C40 36 120 36 120 68 Z" fill="#f59e0b" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="34" y="64" width="92" height="10" rx="5" fill="#d97706" stroke="#334155" stroke-width="3"/>
+          <rect x="72" y="42" width="16" height="14" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M64 108 Q80 120 96 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">きりどおしん</text>
+      
+      <text x="90" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#6b7280">オランダ坂</text>
+      <text x="90" y="184" text-anchor="middle" font-size="9.5" font-weight="500" fill="#6b7280">（東山手 切通しの坂）</text>
+    </g>
+
+    <g transform="translate(1038, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfeff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0891b2"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#34</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#67e8f9" stroke="#334155" stroke-width="4"/>
+          <rect x="44" y="34" width="72" height="30" rx="14" fill="#0e7490" stroke="#334155" stroke-width="3.5"/>
+          <path d="M108 38 Q128 24 126 44 Q118 52 108 46 Z" fill="#22c55e" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.6"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.6"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">こんすいん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">コンスイ坂</text>
+    </g>
+
+    <g transform="translate(1236, 964)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#2563eb"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#35</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <path d="M46 62 C50 32 110 32 114 62 Z" fill="#fde047" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="80" cy="62" rx="46" ry="8" fill="#facc15" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">どんどん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ドンドン坂</text>
+    </g>
+
+    <g transform="translate(48, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#e0f2fe"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0284c7"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#36</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="45" fill="#7dd3fc" stroke="#334155" stroke-width="4"/>
+          <path d="M36 82 C36 44 124 44 124 82 Q80 70 36 82 Z" fill="#0284c7" stroke="#334155" stroke-width="3"/>
+          <rect x="48" y="54" width="28" height="16" rx="7" fill="#38bdf8" stroke="#f97316" stroke-width="3"/>
+          <rect x="84" y="54" width="28" height="16" rx="7" fill="#38bdf8" stroke="#f97316" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ぷーるん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">プール坂</text>
+    </g>
+
+    <g transform="translate(246, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#15803d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#37</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          <rect x="76" y="42" width="8" height="16" fill="#64748b" stroke="#334155" stroke-width="2"/>
+          <circle cx="80" cy="30" r="14" fill="#15803d" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="30" r="7" fill="#ffffff"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.6"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.6"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かみのん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">上の坂</text>
+    </g>
+
+    <g transform="translate(444, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ca8a04"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#38</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <polygon points="84,14 66,42 80,42 70,62 96,34 82,34" fill="#f59e0b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="94" r="44" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          
+            <circle cx="64" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M64 107 Q80 120 96 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">びりびりん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">変電所の坂</text>
+    </g>
+
+    <g transform="translate(642, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ea580c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#39</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <polygon points="44,68 48,26 74,56" fill="#ea580c" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="116,68 112,26 86,56" fill="#ea580c" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          
+            <polygon points="50,60 52,36 68,54" fill="#ffffff"/>
+            <polygon points="110,60 108,36 92,54" fill="#ffffff"/>
+          
+          <circle cx="80" cy="94" r="44" fill="#fdba74" stroke="#334155" stroke-width="4"/>
+          <path d="M58 128 Q80 146 102 128 L96 118 Q80 128 64 118 Z" fill="#dc2626" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M66 105 Q80 116 94 105" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ぶんごん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">豊後坂</text>
+    </g>
+
+    <g transform="translate(840, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#be185d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#40</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fbcfe8" stroke="#334155" stroke-width="4"/>
+          <circle cx="80" cy="30" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="68" cy="39" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="92" cy="39" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="72" cy="51" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="88" cy="51" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="7" fill="#fde047" stroke="#334155" stroke-width="2"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#f472b6" opacity="0.55"/>
+            <circle cx="108" cy="102" r="5.5" fill="#f472b6" opacity="0.55"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ばいこん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">梅香崎の坂</text>
+    </g>
+
+    <g transform="translate(1038, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ca8a04"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#41</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="84" r="52" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          <circle cx="80" cy="84" r="40" fill="none" stroke="#ca8a04" stroke-width="3" stroke-dasharray="8 6"/>
+          
+            <circle cx="64" cy="78" r="6" fill="#1e293b"/>
+            <circle cx="96" cy="78" r="6" fill="#1e293b"/>
+            <circle cx="66" cy="76" r="2" fill="#fff"/>
+            <circle cx="98" cy="76" r="2" fill="#fff"/>
+            <path d="M64 96 Q80 112 96 96" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">まるまる</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">マンホールの坂</text>
+    </g>
+
+    <g transform="translate(1236, 1176)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfeff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0891b2"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#42</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#67e8f9" stroke="#334155" stroke-width="4"/>
+          <path d="M46 62 L54 32 L106 32 L114 62 Z" fill="#b45309" stroke="#334155" stroke-width="4"/>
+          <rect x="44" y="56" width="72" height="10" rx="4" fill="#78350f" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <path d="M64 106 Q80 120 96 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="112" r="6" fill="#cffafe"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">いどいど</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">代官坂</text>
+    </g>
+
+    <g transform="translate(48, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#c2410c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#43</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="45" fill="#fdba74" stroke="#334155" stroke-width="4"/>
+          <rect x="35" y="56" width="90" height="14" rx="7" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          <path d="M44 56 L58 70 M70 56 L84 70 M96 56 L110 70" stroke="#ea580c" stroke-width="5"/>
+          <rect x="64" y="118" width="32" height="18" rx="4" fill="#1e3a8a" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="88" r="2" fill="#fff"/>
+            <circle cx="98" cy="88" r="2" fill="#fff"/>
+            <path d="M65 106 Q80 118 95 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">いちばん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">勝山市場の坂</text>
+    </g>
+
+    <g transform="translate(246, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef3c7"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#92400e"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#44</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="92" r="44" fill="#fcd34d" stroke="#334155" stroke-width="4"/>
+          <rect x="32" y="56" width="88" height="13" rx="6" fill="#1e3a8a" stroke="#334155" stroke-width="3"/>
+          <rect x="126" y="72" width="8" height="50" rx="3" fill="#b45309" stroke="#334155" stroke-width="2.5"/>
+          <rect x="114" y="58" width="32" height="18" rx="4" fill="#d97706" stroke="#334155" stroke-width="2.5"/>
+          
+            <path d="M54 78 L68 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M98 78 L84 83" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="62" cy="88" r="5" fill="#1e293b"/>
+            <circle cx="90" cy="88" r="5" fill="#1e293b"/>
+            <path d="M62 106 Q76 118 90 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">しょくにん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">松森の坂</text>
+    </g>
+
+    <g transform="translate(444, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#15803d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#45</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          <path d="M40 62 C44 26 116 26 120 62 Z" fill="#15803d" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          
+            <polygon points="80,36 94,46 88,58 72,58 66,46" fill="none" stroke="#bbf7d0" stroke-width="2.5"/>
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 108 Q80 120 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かめのこん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">亀の子坂</text>
+    </g>
+
+    <g transform="translate(642, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#1d4ed8"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#46</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <rect x="94" y="24" width="12" height="22" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,24 126,60 34,60" fill="#dc2626" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="90" r="11" fill="none" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="96" cy="90" r="11" fill="none" stroke="#1e293b" stroke-width="3"/>
+            <line x1="75" y1="90" x2="85" y2="90" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="64" cy="90" r="4.5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="4.5" fill="#1e293b"/>
+            <path d="M66 109 Q80 120 94 109" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">みるすん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ミルスの坂</text>
+    </g>
+
+    <g transform="translate(840, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#047857"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#47</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#6ee7b7" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,24 120,56 40,56" fill="#047857" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="80" cy="22" r="5" fill="#fbbf24" stroke="#334155" stroke-width="2.5"/>
+          <rect x="70" y="114" width="20" height="16" rx="4" fill="#fef08a" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="M66 103 Q80 113 94 103" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">おりべん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">遅刻坂</text>
+    </g>
+
+    <g transform="translate(1038, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#991b1b"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#48</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fca5a5" stroke="#334155" stroke-width="4"/>
+          <path d="M36 68 C38 34 122 34 124 68 Z" fill="#1e293b" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M56 32 L80 48 L104 32 L80 56 Z" fill="#facc15" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <path d="M56 80 L70 85" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 80 L90 85" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="90" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="90" r="5" fill="#1e293b"/>
+            <path d="M64 107 Q80 119 96 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">よりともん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">頼朝坂</text>
+    </g>
+
+    <g transform="translate(1236, 1388)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf4ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#7e22ce"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#49</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#e9d5ff" stroke="#334155" stroke-width="4"/>
+          <circle cx="80" cy="30" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="68" cy="39" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="92" cy="39" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="72" cy="51" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="88" cy="51" r="9" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="6" fill="#fde047"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">しゅんとくん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">春徳寺の坂</text>
+    </g>
+
+    <g transform="translate(48, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff1f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#be123c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#50</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <rect x="128" y="34" width="10" height="96" rx="4" fill="#16a34a" stroke="#334155" stroke-width="3"/>
+          <circle cx="76" cy="94" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          <polygon points="54,54 50,28 70,46" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="98,54 102,28 82,46" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="76" cy="52" rx="22" ry="14" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="62" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="90" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="64" cy="90" r="2" fill="#fff"/>
+            <circle cx="92" cy="90" r="2" fill="#fff"/>
+            <path d="M62 108 Q76 120 90 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">たけげいん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">とりい坂</text>
+    </g>
+
+    <g transform="translate(246, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef3c7"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#92400e"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#51</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <polygon points="48,66 42,26 70,54" fill="#92400e" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="112,66 118,26 90,54" fill="#92400e" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="80" cy="94" r="44" fill="#fcd34d" stroke="#334155" stroke-width="4"/>
+          <path d="M68 62 C68 78 92 78 92 62" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">うまっこ</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">馬落し坂</text>
+    </g>
+
+    <g transform="translate(444, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#15803d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#52</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="96" r="42" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,26 128,60 32,60" fill="#eab308" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="80" cy="20" r="7" fill="#38bdf8" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="94" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="94" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="92" r="2" fill="#fff"/>
+            <circle cx="98" cy="92" r="2" fill="#fff"/>
+            <path d="M66 109 Q80 120 94 109" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">はいくん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">庄現坂</text>
+    </g>
+
+    <g transform="translate(642, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ca8a04"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#53</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="92" r="46" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          <path d="M80 46 Q80 22 104 20 Q98 42 80 46 Z" fill="#16a34a" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <circle cx="52" cy="98" r="6" fill="#fb923c" opacity="0.5"/>
+            <circle cx="108" cy="98" r="6" fill="#fb923c" opacity="0.5"/>
+            <path d="M65 105 Q80 118 95 105" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ざぼんまる</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ざぼん坂</text>
+    </g>
+
+    <g transform="translate(840, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfeff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0891b2"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#54</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="92" r="44" fill="#67e8f9" stroke="#334155" stroke-width="4"/>
+          <rect x="32" y="56" width="88" height="13" rx="6" fill="#0284c7" stroke="#334155" stroke-width="3"/>
+          <polygon points="124,66 146,56 138,108 122,102" fill="#fde047" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="60" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="92" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="62" cy="88" r="2" fill="#fff"/>
+            <circle cx="94" cy="88" r="2" fill="#fff"/>
+            <path d="M62 106 Q76 118 90 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">おおいでん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">おおいで坂</text>
+    </g>
+
+    <g transform="translate(1038, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff1f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#be123c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#55</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          <path d="M46 44 Q58 28 72 44 Z" fill="#16a34a" stroke="#334155" stroke-width="2.5"/>
+          <path d="M88 44 Q102 28 114 44 Z" fill="#16a34a" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="40" r="18" fill="#dc2626" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="40" r="7" fill="#fde047"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 119 94 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">つばきん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">椿坂</text>
+    </g>
+
+    <g transform="translate(1236, 1600)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#2563eb"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#56</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="48" y="28" width="64" height="28" rx="6" fill="#fef3c7" stroke="#334155" stroke-width="3"/>
+          <rect x="54" y="34" width="52" height="16" rx="3" fill="#1d4ed8"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 108 Q80 119 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">すうじん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">数字坂</text>
+    </g>
+
+    <g transform="translate(48, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#dc2626"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#57</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fca5a5" stroke="#334155" stroke-width="4"/>
+          <path d="M44 62 C44 32 116 32 116 62 Z" fill="#dc2626" stroke="#334155" stroke-width="3.5"/>
+          <circle cx="80" cy="30" r="7" fill="#facc15" stroke="#334155" stroke-width="2.5"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 107 Q80 119 95 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かんないん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">館内の坂</text>
+    </g>
+
+    <g transform="translate(246, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#059669"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#58</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#6ee7b7" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,26 112,42 104,60 56,60 48,42" fill="#059669" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">いずもかめ</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">亀の子坂</text>
+    </g>
+
+    <g transform="translate(444, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f5f3ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#6d28d9"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#59</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#c4b5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="46" y="34" width="68" height="24" rx="8" fill="#6d28d9" stroke="#334155" stroke-width="3.5"/>
+          <rect x="46" y="48" width="68" height="7" fill="#fbbf24"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">こんごういん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">金剛院の坂</text>
+    </g>
+
+    <g transform="translate(642, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fffbeb"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#d97706"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#60</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fde68a" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,22 104,48 80,58 56,48" fill="#f59e0b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="44,36 62,48 54,56" fill="#fbbf24" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="116,36 98,48 106,56" fill="#fbbf24" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="M66 107 Q80 119 94 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">まんねん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">万年坂</text>
+    </g>
+
+    <g transform="translate(840, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfeff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0891b2"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#61</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#67e8f9" stroke="#334155" stroke-width="4"/>
+          <path d="M80 26 L62 38 L62 56 L80 46 Z" fill="#22c55e" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M80 26 L98 38 L98 56 L80 46 Z" fill="#fde047" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 108 Q80 119 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ゆずりん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">まるい坂</text>
+    </g>
+
+    <g transform="translate(1038, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f0fdf4"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#15803d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#62</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <line x1="66" y1="54" x2="58" y2="24" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+          <line x1="80" y1="50" x2="80" y2="18" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+          <line x1="94" y1="54" x2="102" y2="24" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="58" cy="24" rx="5" ry="9" fill="#d97706"/>
+          <ellipse cx="80" cy="18" rx="5" ry="9" fill="#d97706"/>
+          <ellipse cx="102" cy="24" rx="5" ry="9" fill="#d97706"/>
+          <circle cx="80" cy="94" r="44" fill="#86efac" stroke="#334155" stroke-width="4"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 108 Q80 119 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">よしはらん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">吉原坂</text>
+    </g>
+
+    <g transform="translate(1236, 1812)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#1d4ed8"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#63</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="46" y="42" width="28" height="22" rx="8" fill="#1e3a8a" stroke="#334155" stroke-width="3"/>
+          <rect x="86" y="42" width="28" height="22" rx="8" fill="#1e3a8a" stroke="#334155" stroke-width="3"/>
+          <circle cx="60" cy="53" r="6" fill="#38bdf8"/>
+          <circle cx="100" cy="53" r="6" fill="#38bdf8"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ごじゅうだん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">五十段坂</text>
+    </g>
+
+    <g transform="translate(48, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#f5f3ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#6d28d9"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#64</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#c4b5fd" stroke="#334155" stroke-width="4"/>
+          <rect x="46" y="48" width="68" height="12" rx="5" fill="#4c1d95" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="48" r="11" fill="#fef08a" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 108 Q80 119 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かべざん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ゆうれい坂</text>
+    </g>
+
+    <g transform="translate(246, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fef2f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#e11d48"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#65</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#ffe4e6" stroke="#334155" stroke-width="4"/>
+          <path d="M48 56 L58 32 L102 32 L112 56 Z" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M74 44 C74 39 80 39 80 43 C80 39 86 39 86 44 C86 49 80 53 80 53 C80 53 74 49 74 44 Z" fill="#e11d48"/>
+          
+            <circle cx="64" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">やさしん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">病院坂</text>
+    </g>
+
+    <g transform="translate(444, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#b45309"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#66</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="96" r="44" fill="#fdba74" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,22 128,58 32,58" fill="#b45309" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="92" r="2" fill="#fff"/>
+            <circle cx="98" cy="92" r="2" fill="#fff"/>
+            <path d="M65 109 Q80 121 95 109" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">やどん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">宿ん坂</text>
+    </g>
+
+    <g transform="translate(642, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#e0f2fe"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0284c7"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#67</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="34" cy="88" r="14" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <circle cx="126" cy="88" r="14" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="90" r="44" fill="#7dd3fc" stroke="#334155" stroke-width="4"/>
+          <rect x="46" y="122" width="68" height="14" rx="7" fill="#eab308" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="88" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="86" r="2" fill="#fff"/>
+            <circle cx="98" cy="86" r="2" fill="#fff"/>
+            <path d="M65 104 Q80 116 95 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ろーぷん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">地獄坂</text>
+    </g>
+
+    <g transform="translate(840, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#db2777"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#68</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fbcfe8" stroke="#334155" stroke-width="4"/>
+          <circle cx="80" cy="30" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="68" cy="39" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="92" cy="39" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="72" cy="51" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="88" cy="51" r="9" fill="#db2777" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="6" fill="#fde047"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">やまざとん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">永井坂</text>
+    </g>
+
+    <g transform="translate(1038, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#be185d"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#69</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <ellipse cx="62" cy="34" rx="8" ry="12" transform="rotate(-25 62 34)" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <ellipse cx="98" cy="34" rx="8" ry="12" transform="rotate(25 98 34)" fill="#f472b6" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="80" cy="94" r="44" fill="#fda4af" stroke="#334155" stroke-width="4"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fecdd3" opacity="0.7"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fecdd3" opacity="0.7"/>
+            <path d="M66 107 Q80 119 94 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">しろやまん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">永井坂</text>
+    </g>
+
+    <g transform="translate(1236, 2024)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#059669"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#70</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <path d="M80 52 Q62 22 46 32 Q58 52 80 52 Z" fill="#059669" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M80 52 Q98 22 114 32 Q102 52 80 52 Z" fill="#10b981" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="94" r="44" fill="#d1fae5" stroke="#334155" stroke-width="4"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <circle cx="108" cy="102" r="5.5" fill="#fda4af" opacity="0.65"/>
+            <path d="M66 107 Q80 118 94 107" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">へいわん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">平和坂</text>
+    </g>
+
+    <g transform="translate(48, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff1f2"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#e11d48"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#71</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <path d="M32 118 C32 52 128 52 128 118 Z" fill="#fb7185" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M44 118 C44 68 116 68 116 118 Z" fill="#ffffff"/>
+          <rect x="26" y="118" width="108" height="16" rx="4" fill="#d97706" stroke="#334155" stroke-width="3"/>
+          
+            <circle cx="64" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="94" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="92" r="2" fill="#fff"/>
+            <circle cx="98" cy="92" r="2" fill="#fff"/>
+            <path d="M66 107 Q80 117 94 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">かまぼこん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">かまぼこ坂</text>
+    </g>
+
+    <g transform="translate(246, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fff7ed"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ea580c"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#72</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="76" cy="92" r="44" fill="#fdba74" stroke="#334155" stroke-width="4"/>
+          <rect x="32" y="56" width="88" height="14" rx="6" fill="#ea580c" stroke="#334155" stroke-width="3"/>
+          <circle cx="128" cy="118" r="16" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          
+            <polygon points="128,110 135,115 132,123 124,123 121,115" fill="#1e293b"/>
+            <circle cx="60" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="92" cy="90" r="5.5" fill="#1e293b"/>
+            <circle cx="62" cy="88" r="2" fill="#fff"/>
+            <circle cx="94" cy="88" r="2" fill="#fff"/>
+            <path d="M62 106 Q76 118 90 106" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ぶかつん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">地獄坂</text>
+    </g>
+
+    <g transform="translate(444, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fefce8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#ca8a04"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#73</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fde047" stroke="#334155" stroke-width="4"/>
+          <polygon points="80,26 106,56 54,56" fill="#f59e0b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="50" cy="102" r="7" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <circle cx="110" cy="102" r="7" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+            <path d="M66 108 Q80 119 94 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">きょうしゅん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">自動車学校下の坂</text>
+    </g>
+
+    <g transform="translate(642, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#fdf2f8"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#db2777"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#74</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#fbcfe8" stroke="#334155" stroke-width="4"/>
+          <path d="M44 62 C48 30 112 30 116 62 Z" fill="#fde047" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="80" cy="62" rx="44" ry="7" fill="#facc15" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="44" r="7" fill="#e11d48"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <circle cx="52" cy="102" r="5.5" fill="#f472b6" opacity="0.6"/>
+            <circle cx="108" cy="102" r="5.5" fill="#f472b6" opacity="0.6"/>
+            <path d="M66 107 Q80 119 94 107" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">あかさこん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">赤迫保育園の坂</text>
+    </g>
+
+    <g transform="translate(840, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#e0f2fe"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#0284c7"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#75</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <polygon points="36,84 12,102 38,108" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="124,84 148,102 122,108" fill="#ffffff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="92" r="44" fill="#7dd3fc" stroke="#334155" stroke-width="4"/>
+          <rect x="46" y="48" width="28" height="18" rx="7" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+          <rect x="86" y="48" width="28" height="18" rx="7" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">ひこうきん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">ひこうき坂</text>
+    </g>
+
+    <g transform="translate(1038, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#ecfdf5"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#059669"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#76</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#6ee7b7" stroke="#334155" stroke-width="4"/>
+          <path d="M94 26 C70 22 66 40 82 42 C98 44 94 60 68 56" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">えすじー</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">S字カーブ</text>
+    </g>
+
+    <g transform="translate(1236, 2236)">
+      <rect x="0" y="0" width="180" height="196" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+      <rect x="10" y="10" width="160" height="118" rx="12" fill="#eff6ff"/>
+      <rect x="14" y="14" width="38" height="22" rx="11" fill="#1e40af"/>
+      <text x="33" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">#77</text>
+      <svg x="34" y="14" width="112" height="112" viewBox="0 0 160 160">
+        <circle cx="80" cy="94" r="44" fill="#93c5fd" stroke="#334155" stroke-width="4"/>
+          <path d="M46 58 L54 32 L106 32 L114 58 Z" fill="#1e3a8a" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="40" y="54" width="80" height="10" rx="5" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+          <circle cx="80" cy="43" r="6" fill="#fbbf24"/>
+          
+            <circle cx="64" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="96" cy="92" r="5.5" fill="#1e293b"/>
+            <circle cx="66" cy="90" r="2" fill="#fff"/>
+            <circle cx="98" cy="90" r="2" fill="#fff"/>
+            <path d="M65 108 Q80 120 95 108" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <text x="90" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2937">うちざかん</text>
+      <text x="90" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b7280">打坂</text>
+    </g>
+</svg>
