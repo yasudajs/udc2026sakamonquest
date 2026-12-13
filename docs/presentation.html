@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026 発表資料</title>
+  <style>
+    :root {
+      --bg-cream: #fffbf5;
+      --bg-card: #ffffff;
+      --bg-warm: #fff3e0;
+      --bg-green-soft: #ecfdf5;
+      --bg-blue-soft: #eff6ff;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-border: #fed7aa;
+      --green: #16a34a;
+      --green-border: #bbf7d0;
+      --blue: #0284c7;
+      --blue-border: #bae6fd;
+      --slate: #1e293b;
+      --muted: #475569;
+      --light-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 14px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 12px 28px rgba(30, 41, 59, 0.10);
+      --shadow-phone: 0 18px 36px rgba(15, 23, 42, 0.22);
+      --font-sans: "BIZ UDPGothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-sans);
+      color: var(--slate);
+      background: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen presentation mode */
+    @media screen {
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      body.overview-mode {
+        overflow-y: auto;
+        display: block;
+        padding: 72px 24px 48px;
+      }
+
+      .deck-viewport {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        transform-origin: center center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      body.overview-mode .deck-viewport {
+        width: 100%;
+        max-width: 1320px;
+        height: auto;
+        transform: none !important;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+        gap: 28px;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: none;
+      }
+
+      .slide.is-active {
+        display: flex;
+      }
+
+      body.overview-mode .slide {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+      }
+
+      .nav-bar {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        color: #f8fafc;
+        font-size: 13px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+
+      body.overview-mode .nav-bar {
+        top: 14px;
+        bottom: auto;
+      }
+
+      .nav-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        background: rgba(249, 115, 22, 0.85);
+        border-color: transparent;
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+
+      .nav-counter {
+        min-width: 64px;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .nav-hint {
+        color: #94a3b8;
+        font-size: 11px;
+        padding-left: 6px;
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    /* Print / PDF mode */
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1280px;
+        height: auto;
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .nav-bar {
+        display: none !important;
+      }
+
+      .deck-viewport {
+        width: 1280px;
+        height: auto;
+        transform: none !important;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Slide Base */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg-cream);
+      flex-direction: column;
+      padding: 40px 52px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--orange) 0%, #fb923c 55%, var(--green) 100%);
+    }
+
+    .slide--hero {
+      background: linear-gradient(135deg, #fff7ed 0%, #fffbf5 52%, #ecfdf5 100%);
+      padding: 44px 56px;
+    }
+
+    /* Header & Footer inside slide */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--orange-border);
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--orange-dark);
+      background: var(--bg-warm);
+      border: 1px solid var(--orange-border);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .slide-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--slate);
+      line-height: 1.25;
+    }
+
+    .slide-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--light-muted);
+      font-weight: 600;
+    }
+
+    .slide-num {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Phone mockup frame */
+    .phone-frame {
+      background: #0f172a;
+      border-radius: 28px;
+      padding: 9px;
+      box-shadow: var(--shadow-phone);
+      border: 2px solid #334155;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #ffffff;
+    }
+
+    .phone-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card--warm {
+      background: var(--bg-warm);
+      border-color: var(--orange-border);
+    }
+
+    .card--green {
+      background: var(--bg-green-soft);
+      border-color: var(--green-border);
+    }
+
+    .card--blue {
+      background: var(--bg-blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .badge--orange { background: #ffedd5; color: #c2410c; }
+    .badge--green { background: #dcfce7; color: #15803d; }
+    .badge--blue { background: #e0f2fe; color: #0369a1; }
+
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--slate);
+      line-height: 1.35;
+    }
+
+    .card p, .card li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .list-clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-clean li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .list-clean li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--orange);
+      font-size: 12px;
+    }
+
+    .list-clean--green li::before {
+      color: var(--green);
+    }
+
+    .list-clean--blue li::before {
+      color: var(--blue);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--orange-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--orange-dark);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value span {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--slate);
+      margin-left: 2px;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--slate);
+      border: 1px solid var(--border);
+    }
+
+    .url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--orange-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-box {
+      background: linear-gradient(90deg, #fff7ed 0%, #ecfdf5 100%);
+      border: 1.5px solid var(--orange-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .step-card h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--slate);
+    }
+
+    .step-card p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="deck-viewport" class="deck-viewport">
+
+    <!-- Slide 1: 表紙 -->
+    <section class="slide slide--hero is-active" data-slide="1">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:48px; flex:1; min-height:0;">
+        <div style="flex:1.25; display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="slide-kicker" style="margin-bottom:0; font-size:14px;">アーバンデータチャレンジ 2026（UDC2026）応募作品</span>
+          </div>
+          <h1 style="font-size:50px; font-weight:900; line-height:1.18; color:var(--slate); letter-spacing:-0.01em;">
+            さかもんクエスト<br>
+            <span style="font-size:32px; color:var(--orange-dark);">〜長崎の坂の大冒険〜</span>
+          </h1>
+          <p style="font-size:22px; font-weight:800; color:var(--green); background:#ffffff; border:1.5px solid var(--green-border); padding:10px 18px; border-radius:14px; width:fit-content; box-shadow:var(--shadow-sm);">
+            「歩いて、遊んで、知る。長崎の坂。」
+          </p>
+          <p style="font-size:16px; line-height:1.7; color:var(--muted); max-width:650px;">
+            長崎の坂の上に住むかわいいモンスター「さかもん」と出会い、<br>
+            ミニゲームで仲良くなりながら、地元の坂の歴史や名前の由来を<br>
+            楽しく学べる子ども向け位置情報対応 Web RPG（PWA）です。
+          </p>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:4px;">
+            <div class="url-pill">🌐 https://yasudajs.github.io/udc2026sakamonquest/</div>
+            <span class="tag">Code for Nagasaki「長崎の坂」データ活用</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding-right:12px;">
+          <div class="phone-frame" style="width:270px; height:584px;">
+            <img src="screenshots/01-title.png" alt="さかもんクエスト タイトル画面" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">1 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: アプリを作る意義 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">01. アプリを作る意義</span>
+          <h2 class="slide-title">長崎の「坂」の課題と、オープンデータが持つ可能性</h2>
+        </div>
+        <span class="slide-subtitle">「しんどい坂」から「冒険したくなる坂」へ</span>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="card card--warm" style="justify-content:space-between;">
+          <div>
+            <span class="card-badge badge--orange">地域・子どもたちの課題</span>
+            <h3>日常の風景すぎて、魅力や歴史が伝わりにくい</h3>
+            <ul class="list-clean">
+              <li><strong>「きつい・大変」というネガティブな印象</strong>：長崎の街は坂と石段の連続。通学や移動の負担として捉えられがちです。</li>
+              <li><strong>失われゆく坂の名前と物語</strong>：江戸・明治期から続く由来や別名があっても、地元の子どもたちほど知る機会が少ないのが現状です。</li>
+              <li><strong>歴史資料は大人向けが中心</strong>：文字中心の解説や古地図は小学生にはハードルが高く、街歩きへの興味につながりにくい課題があります。</li>
+            </ul>
+          </div>
+          <div style="background:#ffffff; border-radius:12px; padding:12px 16px; border:1px solid var(--orange-border); font-size:13.5px; font-weight:700; color:var(--orange-dark);">
+            💡 地域の宝である「坂の物語」を、子ども目線で体験できる仕組みが必要
+          </div>
+        </div>
+
+        <div class="card card--green" style="justify-content:space-between;">
+          <div>
+            <span class="card-badge badge--green">オープンデータ × ゲーミフィケーションの意義</span>
+            <h3>77本の坂データに「命」を吹き込む</h3>
+            <ul class="list-clean list-clean--green">
+              <li><strong>Code for Nagasaki「長崎の坂」を活用</strong>：市内の全77坂・総延長約13.2kmのルート座標・勾配・歴史・名前の由来がオープンデータとして整備されています。</li>
+              <li><strong>データからオリジナルキャラクターを創出</strong>：各坂の歴史や特徴をもとに、77体の「さかもん」と77種類のミニゲームを制作しました。</li>
+              <li><strong>遊びを通じて地元への愛着を醸成</strong>：モンスターと仲良くなる体験が、坂の歴史を自分事として記憶するきっかけになります。</li>
+            </ul>
+          </div>
+          <div style="background:#ffffff; border-radius:12px; padding:12px 16px; border:1px solid var(--green-border); font-size:13.5px; font-weight:700; color:var(--green);">
+            🌱 市民が作った地域データを、次世代の「シビックプライド」へつなぐ
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">2 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: このアプリで実現したいこと -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">02. このアプリで実現したいこと</span>
+          <h2 class="slide-title">子どもたちに届けたい「3つの体験」</h2>
+        </div>
+        <span class="slide-subtitle">地元の坂の歴史を知り、親しむための設計</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card--warm">
+          <span class="card-badge badge--orange">体験 ① 歴史に親しむ</span>
+          <h3>坂の物語を「やさしい言葉」と「遊び」で知る</h3>
+          <p style="margin-bottom:12px;">
+            ただ解説を読ませるのではなく、坂の由来にちなんだミニゲームで遊んだあとに「物語カード」を贈ります。
+          </p>
+          <ul class="list-clean">
+            <li>すべての漢字に<strong>ふりがな（ルビ）</strong>を表示</li>
+            <li><strong>「やさしい文」と「原文」</strong>をワンタップ切替</li>
+            <li>失敗してもペナルティなしで何度でも挑戦可能</li>
+          </ul>
+        </div>
+
+        <div class="card card--green">
+          <span class="card-badge badge--green">体験 ② 道として歩く</span>
+          <h3>坂を「点」ではなく「線（ルート）」で冒険する</h3>
+          <p style="margin-bottom:12px;">
+            Googleマイマップの線データ（LineString）を地図上にそのまま描画し、坂の入口から出口までを冒険の道として表現しました。
+          </p>
+          <ul class="list-clean list-clean--green">
+            <li>クリアで<strong>オレンジ → 緑</strong>へ地図が変化</li>
+            <li>勾配（角度）から<strong>3段階の難易度</strong>を表示</li>
+            <li>坂の長さ（m）や別名も一目でわかる</li>
+          </ul>
+        </div>
+
+        <div class="card card--blue">
+          <span class="card-badge badge--blue">体験 ③ 誰でも安全に</span>
+          <h3>現地でも教室でも遊べる「2つのモード」</h3>
+          <p style="margin-bottom:12px;">
+            実際に街を歩くGPSモードに加え、遠方や坂道に出にくい日でも遊べる「おためしモード」を搭載しています。
+          </p>
+          <ul class="list-clean list-clean--blue">
+            <li><strong>GPSモード</strong>：坂から50m以内で自動出現</li>
+            <li><strong>おためしモード</strong>：RPG十字キー・タップで移動</li>
+            <li>会員登録・課金・広告・位置情報の外部送信なし</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:18px;">
+        🎯 目指す姿：「あ、ここ〇〇の坂だ！」「むかし△△があったんだよ」と、子どもたちが家族や友だちに地元の坂を誇らしげに話せるようになること。
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">3 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: アプリ概要（数字で見る） -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">03. アプリの説明</span>
+          <h2 class="slide-title">数字で見る「さかもんクエスト」</h2>
+        </div>
+        <span class="slide-subtitle">長崎の全77坂を完全収録したWeb RPG</span>
+      </div>
+
+      <div style="display:flex; gap:32px; flex:1; min-height:0; align-items:center;">
+        <div style="flex:1.45; display:flex; flex-direction:column; gap:16px;">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-value">77<span>坂</span></div>
+              <div class="kpi-label">総延長 約13.2kmの坂ルートを完全収録</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">77<span>体</span></div>
+              <div class="kpi-label">歴史・由来から生まれたオリジナルSVGさかもん</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">77<span>種</span></div>
+              <div class="kpi-label">1〜3分で遊べる坂ごとの固有ミニゲーム</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">0<span>円</span></div>
+              <div class="kpi-label">インストール・会員登録・サーバー通信すべて不要</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:16px 20px;">
+            <h3 style="font-size:17px; margin-bottom:6px;">スマホでそのまま遊べる PWA（Progressive Web App）</h3>
+            <p style="font-size:14px;">
+              ブラウザからURLを開くだけですぐに遊べ、スマートフォンのホーム画面に追加すればアプリのように起動できます。Web Audio API による効果音（ミュート切替可）も搭載しています。
+            </p>
+            <div class="tag-row">
+              <span class="tag">📱 モバイルファースト</span>
+              <span class="tag">📍 GPS 50m判定</span>
+              <span class="tag">🎮 おためし十字キー</span>
+              <span class="tag">📖 全77坂図鑑</span>
+              <span class="tag">🔊 効果音付き</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:0.75; display:flex; flex-direction:column; align-items:center;">
+          <div class="phone-frame" style="width:236px; height:510px;">
+            <img src="screenshots/03-map.png" alt="さかもんクエスト 地図画面" />
+          </div>
+          <div class="phone-caption">長崎駅周辺の地図画面（おためしモード）</div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">4 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: 遊び方の流れ（4ステップ） -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">04. アプリの説明（ゲームフロー）</span>
+          <h2 class="slide-title">遊び方の流れ：歩いて、遊んで、集める 4ステップ</h2>
+        </div>
+        <span class="slide-subtitle">直感的なタップ操作だけで完結</span>
+      </div>
+
+      <div class="grid-4" style="align-items:stretch;">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>地図で坂を探す</h4>
+          <p>地図上のオレンジ色の坂を目指して歩く（または十字キーで移動）</p>
+          <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
+            <img src="screenshots/03-map.png" alt="ステップ1 地図画面" style="border-radius:15px;" />
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>さかもんに出会う</h4>
+          <p>坂に50m以内に近づくと、その坂に住むさかもんが登場！</p>
+          <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
+            <img src="screenshots/05-encounter.png" alt="ステップ2 出会い画面" style="border-radius:15px;" />
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>ミニゲームで遊ぶ</h4>
+          <p>1〜3分の短いゲームで仲良くなる。失敗してもやり直しOK</p>
+          <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
+            <img src="screenshots/06-minigame-marumaru.png" alt="ステップ3 ミニゲーム画面" style="border-radius:15px;" />
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>物語カードを獲得</h4>
+          <p>坂の歴史がわかるカードが図鑑に集まり、地図が緑色に！</p>
+          <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
+            <img src="screenshots/08-story-card.png" alt="ステップ4 物語カード" style="border-radius:15px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">5 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: 画面紹介① 地図と2つのプレイスタイル -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">05. アプリの機能紹介①</span>
+          <h2 class="slide-title">地図画面と 2つのプレイスタイル</h2>
+        </div>
+        <span class="slide-subtitle">クリア状態の色分けと、勾配に応じた難易度表示</span>
+      </div>
+
+      <div style="display:flex; gap:26px; flex:1; min-height:0; align-items:center;">
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/03-map.png" alt="地図画面" />
+            </div>
+            <div class="phone-caption">クリア済み（緑）と未クリア（オレンジ）</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/04-slope-detail.png" alt="坂の詳細ボトムシート" />
+            </div>
+            <div class="phone-caption">坂をタップすると詳細情報を表示</div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+          <div class="card card--warm">
+            <span class="card-badge badge--orange">2つの遊び方</span>
+            <h3>GPSモード ＆ おためしモード</h3>
+            <ul class="list-clean">
+              <li><strong>GPSモード（冒険を始める）</strong>：スマホのGPSで現在地を追跡し、坂の50m以内に入るとバナーで出会いをお知らせ。</li>
+              <li><strong>おためしモード（GPSオフ）</strong>：画面左下のRPG十字キーや地図タップでアバターを移動。「長崎駅にもどる」ボタンでいつでも起点に戻れます。</li>
+            </ul>
+          </div>
+
+          <div class="card card--green">
+            <span class="card-badge badge--green">オープンデータの可視化</span>
+            <h3>坂の特徴がひと目でわかる詳細シート</h3>
+            <ul class="list-clean list-clean--green">
+              <li><strong>勾配から算出した難易度</strong>：傾斜度に応じて「やさしい（6°未満）」「ふつう（6〜12°）」「つよい坂（12°以上）」に分類。</li>
+              <li><strong>長さ・別名・場所</strong>：線データから計算した長さ（m）や、地元で呼ばれる別名も表示します。</li>
+              <li><strong>クリア進捗の可視化</strong>：画面下の凡例に「クリア 8/77」のように進み具合を常時表示。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">6 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: 画面紹介② ミニゲーム -->
+    <section class="slide" data-slide="7">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">06. アプリの機能紹介②</span>
+          <h2 class="slide-title">坂の物語から生まれた 77種類のミニゲーム</h2>
+        </div>
+        <span class="slide-subtitle">「倒す」だけではない、やさしいゲームデザイン</span>
+      </div>
+
+      <div style="display:flex; gap:26px; flex:1; min-height:0; align-items:center;">
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+          <div class="card card--warm">
+            <span class="card-badge badge--orange">ゲーム例①：マンホールの坂（NS201）</span>
+            <h3>「まるまるを さがせ！」（観察・探索）</h3>
+            <p>
+              長崎で初めて石畳が敷かれた場所でありながら、現在はマンホールが多いことからこの名が付いた坂。石畳に並んだふたの中から、少しだけ模様が違う「まるまる」を制限時間内に見つけ出します。
+            </p>
+          </div>
+
+          <div class="card card--blue">
+            <span class="card-badge badge--blue">ゲーム例②：けんか坂（NS108）</span>
+            <h3>「なかなおり大作戦」（言葉選びパズル）</h3>
+            <p>
+              1700年の「深堀喧嘩騒動」の発端となった石段の坂。けんか中の2匹「ごんたとぶんた」の言い分を聞き、仲直りできる優しい言葉を選びます。最後は必ず仲直りして仲間になります。
+            </p>
+          </div>
+
+          <div class="card card--green">
+            <span class="card-badge badge--green">子ども・歴史への配慮</span>
+            <h3>多様なジャンルと文化・歴史への敬意</h3>
+            <p>
+              「探す」「仲直り」「記憶」「なぞなぞ」「タイミング競争」など坂ごとに異なる体験を設計。西坂（二十六聖人殉教地）では静かにあかりを灯すゲームにするなど、場所の背景にも配慮しています。
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/06-minigame-marumaru.png" alt="まるまるをさがせ" />
+            </div>
+            <div class="phone-caption">マンホールの坂「まるまるをさがせ」</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/07-minigame-gontabunta.png" alt="なかなおり大作戦" />
+            </div>
+            <div class="phone-caption">けんか坂「なかなおり大作戦」</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">7 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: 画面紹介③ 物語カードと図鑑 -->
+    <section class="slide" data-slide="8">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">07. アプリの機能紹介③</span>
+          <h2 class="slide-title">歴史に親しむ「物語カード」と「さかもん図鑑」</h2>
+        </div>
+        <span class="slide-subtitle">子どもにも大人にも読みやすい2段表示とコレクション機能</span>
+      </div>
+
+      <div style="display:flex; gap:26px; flex:1; min-height:0; align-items:center;">
+        <div style="display:flex; gap:18px; align-items:flex-start;">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/08-story-card.png" alt="物語カード画面" />
+            </div>
+            <div class="phone-caption">物語カード（やさしい文／原文切替）</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="phone-frame" style="width:236px; height:510px;">
+              <img src="screenshots/09-zukan.png" alt="さかもん図鑑画面" />
+            </div>
+            <div class="phone-caption">さかもん図鑑（未獲得はシルエット）</div>
+          </div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:16px;">
+          <div class="card card--warm">
+            <span class="card-badge badge--orange">学びの工夫</span>
+            <h3>「やさしい文」と「大人の原文」の2段構成</h3>
+            <ul class="list-clean">
+              <li><strong>小学生向けのやさしい文</strong>：事実を変えずに短い文とひらがな中心で書き直し、子どもが自分で読んで理解できるようにしています。</li>
+              <li><strong>大人の原文</strong>：保護者や歴史好きの方が詳しく読めるよう、元データの解説や名前の由来もそのまま切り替え表示できます。</li>
+              <li><strong>別名も記録</strong>：たとえば「けんか坂（別名：大音寺坂、天満宮坂）」のように、忘れられかけた呼び名もしっかり残します。</li>
+            </ul>
+          </div>
+
+          <div class="card card--green">
+            <span class="card-badge badge--green">くり返し楽しめる図鑑</span>
+            <h3>3つのタブで全77坂を探索・コレクション</h3>
+            <ul class="list-clean list-clean--green">
+              <li><strong>物語カード / さかもんタブ</strong>：未入手はシルエット表示され、「全部集めたい！」という探究心を刺激します。</li>
+              <li><strong>全77坂タブ</strong>：名前順・場所別などで並べ替えができ、タップすると地図上のその坂へすぐジャンプできます。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">8 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: 全77体のオリジナルさかもん -->
+    <section class="slide" data-slide="9">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">08. キャラクターデザイン</span>
+          <h2 class="slide-title">全77体のオリジナル「さかもん」大集合</h2>
+        </div>
+        <span class="slide-subtitle">外部画像ゼロ・すべてインラインSVGで描き下ろし</span>
+      </div>
+
+      <div style="display:flex; gap:24px; flex:1; min-height:0; align-items:center;">
+        <div style="flex:1.75; height:100%; display:flex; align-items:center; justify-content:center; background:#ffffff; border:1.5px solid var(--orange-border); border-radius:18px; padding:10px; box-shadow:var(--shadow-sm);">
+          <img src="sakamon-all-77-10x8.png" alt="長崎さかもんクエスト 全77さかもん一覧" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:10px;" />
+        </div>
+
+        <div style="flex:0.85; display:flex; flex-direction:column; gap:14px;">
+          <div class="card card--warm">
+            <span class="card-badge badge--orange">デザイン方針</span>
+            <h3>丸みのある親しみやすい姿</h3>
+            <p>
+              すべてのさかもんをプログラム生成可能な<strong>インラインSVG</strong>で制作。坂の物語にちなんだ小物（星飾り、木の刀、井戸の桶、カステラ、オランダ帽など）で個性を表現しています。
+            </p>
+          </div>
+          <div class="card card--green">
+            <span class="card-badge badge--green">技術的メリット</span>
+            <h3>軽量・高精細・拡張しやすい</h3>
+            <ul class="list-clean list-clean--green">
+              <li>どんな画面サイズでもくっきり表示</li>
+              <li>画像ファイル読み込み待ちがなく軽快</li>
+              <li>表情（通常・よろこび・シルエット）も統一制御</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">9 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: オープンデータ活用と技術構成 -->
+    <section class="slide" data-slide="10">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">09. データ活用・技術アーキテクチャ</span>
+          <h2 class="slide-title">オープンデータ統合と、サーバー不要の軽量構成</h2>
+        </div>
+        <span class="slide-subtitle">維持費ゼロで誰でも動かせる静的Webアプリ（MITライセンス）</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card--blue" style="justify-content:space-between;">
+          <div>
+            <span class="card-badge badge--blue">オープンデータ統合パイプライン</span>
+            <h3>2つの地域データを結合し slopes.json を生成</h3>
+            <ul class="list-clean list-clean--blue">
+              <li><strong>Excel「長崎の坂」（Code for Nagasaki）</strong>：77件のNS番号・名前・ふりがな・特徴・歴史・由来・勾配・代表座標を抽出。</li>
+              <li><strong>Googleマイマップ「長崎の坂」KML</strong>：78本の線データ（LineString）から坂のルート座標と正確な距離（m）を算出。</li>
+              <li><strong>統合ルール</strong>：同名異坂（ゆうれい坂、地獄坂など）があるため、名前だけでなく<strong>NS番号＋座標の近接</strong>で正確にマッピング。</li>
+            </ul>
+          </div>
+          <div style="background:#ffffff; border-radius:12px; padding:12px 14px; border:1px solid var(--blue-border); font-size:13px; color:var(--slate); font-weight:700;">
+            📁 <code>node scripts/build-data.mjs</code>（Node.js標準モジュールのみで再生成可能）
+          </div>
+        </div>
+
+        <div class="card" style="justify-content:space-between;">
+          <div>
+            <span class="card-badge badge--orange">技術スタック ＆ プライバシー設計</span>
+            <h3>GitHub Pages 静的配信だけで完結</h3>
+            <ul class="list-clean">
+              <li><strong>フロントエンド</strong>：HTML5 / CSS3 / Vanilla JS（ES Modules・ビルド不要）</li>
+              <li><strong>地図表示</strong>：Leaflet 1.9.4 + OpenStreetMap タイル（APIキー不要）</li>
+              <li><strong>ブラウザAPI</strong>：Geolocation API（50m接近判定）/ Web Audio API / Service Worker（PWA）</li>
+              <li><strong>プライバシー保護</strong>：進行状況は端末内の <code>localStorage</code> にのみ保存。位置情報の外部送信や個人情報の収集は一切行いません。</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Vanilla JS (ESM)</span>
+            <span class="tag">Leaflet + OSM</span>
+            <span class="tag">PWA / Service Worker</span>
+            <span class="tag">GitHub Pages</span>
+            <span class="tag">MIT License</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">10 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: 安全への配慮と活用シーン -->
+    <section class="slide" data-slide="11">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">10. 安全性・教育現場での活用</span>
+          <h2 class="slide-title">安全への徹底配慮と、まち歩き・教育での活用シーン</h2>
+        </div>
+        <span class="slide-subtitle">子どもが安心して使える工夫と今後の展開可能性</span>
+      </div>
+
+      <div style="display:flex; gap:28px; flex:1; min-height:0; align-items:center;">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="phone-frame" style="width:230px; height:498px;">
+            <img src="screenshots/02-safety.png" alt="あそびかたと安全のおやくそく" />
+          </div>
+          <div class="phone-caption">初回起動時に必ず表示される安全ガイド</div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+          <div class="card card--warm">
+            <span class="card-badge badge--orange">安全についてのおやくそく（初回必須表示）</span>
+            <h3>リアルな坂道で事故を起こさないための4つの約束</h3>
+            <p>
+              ① 歩きながら画面を見ない（立ち止まって遊ぶ）／ ② 車や自転車に気をつける・坂道で走らない ／ ③ 大人と一緒に出かける・行く場所を伝える ／ ④ 暗くなったら冒険をおしまいにする。
+            </p>
+          </div>
+
+          <div class="grid-2" style="gap:14px; flex:unset;">
+            <div class="card card--green" style="padding:16px 18px;">
+              <h3 style="font-size:16.5px; margin-bottom:6px;">👨‍👩‍👧‍👦 親子の週末まち歩き</h3>
+              <p style="font-size:13.5px;">休日に「今日はこの坂のさかもんに会いに行こう！」と、運動と郷土学習を兼ねた親子のお出かけに。</p>
+            </div>
+            <div class="card card--blue" style="padding:16px 18px;">
+              <h3 style="font-size:16.5px; margin-bottom:6px;">🏫 小学校の総合・社会科授業</h3>
+              <p style="font-size:13.5px;">おためしモードを使い、教室のタブレットから地域の歴史を調べる事前学習・事後学習教材として。</p>
+            </div>
+            <div class="card" style="padding:16px 18px;">
+              <h3 style="font-size:16.5px; margin-bottom:6px;">🧳 観光客のディープな散策</h3>
+              <p style="font-size:13.5px;">ガイドブックに載りにくい路地裏の坂にも光を当て、長崎の街の奥深さを楽しく案内。</p>
+            </div>
+            <div class="card" style="padding:16px 18px;">
+              <h3 style="font-size:16px; margin-bottom:6px;">🗺️ 他地域への横展開（OSS）</h3>
+              <p style="font-size:13.5px;">MITライセンスで公開しているため、他自治体の坂・史跡データにも同じ仕組みを応用可能。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">11 / 12</span>
+      </div>
+    </section>
+
+    <!-- Slide 12: まとめ -->
+    <section class="slide slide--hero" data-slide="12">
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; flex:1; gap:22px;">
+        <span class="slide-kicker" style="font-size:14px; margin-bottom:0;">11. まとめ</span>
+        <h2 style="font-size:40px; font-weight:900; color:var(--slate); line-height:1.3;">
+          「歩いて、遊んで、知る。長崎の坂。」
+        </h2>
+        <p style="font-size:18px; line-height:1.8; color:var(--muted); max-width:860px;">
+          オープンデータとして受け継がれた長崎77坂の記録に、<br>
+          かわいい「さかもん」とミニゲームの楽しさを掛け合わせることで、<br>
+          子どもたちが<strong>自分の足で歩き、地元の歴史を知り、街を好きになる</strong>体験を目指しました。
+        </p>
+
+        <div class="grid-3" style="width:100%; max-width:1040px; flex:unset; margin-top:4px;">
+          <div class="card" style="align-items:center; text-align:center; padding:18px;">
+            <div style="font-size:28px; margin-bottom:6px;">🌐</div>
+            <h3 style="font-size:16px; margin-bottom:6px;">公開アプリ（GitHub Pages）</h3>
+            <p style="font-size:11.5px; color:var(--orange-dark); font-weight:700; white-space:nowrap;">
+              https://yasudajs.github.io/udc2026sakamonquest/
+            </p>
+          </div>
+          <div class="card" style="align-items:center; text-align:center; padding:18px;">
+            <div style="font-size:28px; margin-bottom:6px;">📊</div>
+            <h3 style="font-size:16px; margin-bottom:6px;">データ出典・謝辞</h3>
+            <p style="font-size:13px;">
+              Code for Nagasaki「長崎の坂」<br>
+              OpenStreetMap / Leaflet
+            </p>
+          </div>
+          <div class="card" style="align-items:center; text-align:center; padding:18px;">
+            <div style="font-size:28px; margin-bottom:6px;">📄</div>
+            <h3 style="font-size:16px; margin-bottom:6px;">オープンソース公開</h3>
+            <p style="font-size:13px;">
+              MIT License<br>
+              （地域の学び・他都市展開を歓迎）
+            </p>
+          </div>
+        </div>
+
+        <p style="font-size:16px; font-weight:800; color:var(--green); margin-top:4px;">
+          ご清聴ありがとうございました！ぜひスマホで長崎の坂を冒険してみてください。
+        </p>
+      </div>
+
+      <div class="slide-footer">
+        <span>さかもんクエスト 〜長崎の坂の大冒険〜 | UDC2026</span>
+        <span class="slide-num">12 / 12</span>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="nav-bar" aria-label="スライド操作">
+    <button type="button" class="nav-btn" id="btn-prev">◀ 前へ</button>
+    <span class="nav-counter" id="nav-counter">1 / 12</span>
+    <button type="button" class="nav-btn" id="btn-next">次へ ▶</button>
+    <button type="button" class="nav-btn" id="btn-overview">一覧</button>
+    <span class="nav-hint">← → / Space / F: 全画面</span>
+  </nav>
+
+  <script>
+    (() => {
+      const viewport = document.getElementById("deck-viewport");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnOverview = document.getElementById("btn-overview");
+      const counter = document.getElementById("nav-counter");
+      let current = 0;
+
+      function updateScale() {
+        if (document.body.classList.contains("overview-mode")) {
+          viewport.style.transform = "";
+          return;
+        }
+        const pad = 24;
+        const scaleX = (window.innerWidth - pad * 2) / 1280;
+        const scaleY = (window.innerHeight - pad * 2 - 48) / 720;
+        const scale = Math.max(0.25, Math.min(scaleX, scaleY, 1.35));
+        viewport.style.transform = `scale(${scale})`;
+      }
+
+      function showSlide(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((el, i) => {
+          el.classList.toggle("is-active", i === current);
+        });
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === slides.length - 1;
+        if (location.hash !== `#${current + 1}`) {
+          history.replaceState(null, "", `#${current + 1}`);
+        }
+      }
+
+      function toggleOverview(force) {
+        const next = typeof force === "boolean"
+          ? force
+          : !document.body.classList.contains("overview-mode");
+        document.body.classList.toggle("overview-mode", next);
+        btnOverview.textContent = next ? "スライド表示" : "一覧";
+        updateScale();
+      }
+
+      btnPrev.addEventListener("click", () => showSlide(current - 1));
+      btnNext.addEventListener("click", () => showSlide(current + 1));
+      btnOverview.addEventListener("click", () => toggleOverview());
+
+      slides.forEach((slide, i) => {
+        slide.addEventListener("click", () => {
+          if (document.body.classList.contains("overview-mode")) {
+            toggleOverview(false);
+            showSlide(i);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          if (!document.body.classList.contains("overview-mode")) {
+            e.preventDefault();
+            showSlide(current + 1);
+          }
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          if (!document.body.classList.contains("overview-mode")) {
+            e.preventDefault();
+            showSlide(current - 1);
+          }
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          showSlide(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          showSlide(slides.length - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        } else if (e.key === "Escape" && document.body.classList.contains("overview-mode")) {
+          toggleOverview(false);
+        }
+      });
+
+      window.addEventListener("resize", updateScale);
+      const hashNum = parseInt(location.hash.replace("#", ""), 10);
+      if (Number.isFinite(hashNum) && hashNum >= 1 && hashNum <= slides.length) {
+        current = hashNum - 1;
+      }
+      showSlide(current);
+      updateScale();
+    })();
+  </script>
+</body>
+</html>
