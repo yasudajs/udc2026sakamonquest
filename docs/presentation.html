@@ -555,10 +555,11 @@
 
     <!-- Slide 1: 表紙 -->
     <section class="slide slide--hero is-active" data-slide="1">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:48px; flex:1; min-height:0;">
-        <div style="flex:1.25; display:flex; flex-direction:column; gap:18px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:28px; flex:1; min-height:0;">
+        <div style="flex:1.25; display:flex; flex-direction:column; gap:14px;">
+          <img src="screenshots/udc-logo.png" alt="UDCロゴ" style="height:54px; width:auto; object-fit:contain; align-self:flex-start;" />
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="slide-kicker" style="margin-bottom:0; font-size:14px;">アーバンデータチャレンジ 2026（UDC2026）応募作品</span>
+            <span class="slide-kicker" style="margin-bottom:0; font-size:14px;">アーバンデータチャレンジ 2026応募作品</span>
           </div>
           <h1 style="font-size:50px; font-weight:900; line-height:1.18; color:var(--slate); letter-spacing:-0.01em;">
             さかもんクエスト<br>
@@ -574,12 +575,19 @@
           </p>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:4px;">
             <div class="url-pill">🌐 https://yasudajs.github.io/udc2026sakamonquest/</div>
-            <span class="tag">Code for Nagasaki「長崎の坂」データ活用</span>
+            <span class="tag">Code for Nagasaki「長崎の坂」活用</span>
           </div>
+          <p style="font-size:16px; font-weight:800; color:var(--slate); margin-top:4px;">チーム名　：　さかもんクエスト</p>
         </div>
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding-right:12px;">
-          <div class="phone-frame" style="width:270px; height:584px;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:20px; padding-right:8px;">
+          <div class="phone-frame" style="width:240px; height:520px;">
             <img src="screenshots/01-title.png" alt="さかもんクエスト タイトル画面" />
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:10px; background:#ffffff; border:1.5px solid var(--orange-border); border-radius:16px; padding:14px; box-shadow:var(--shadow-sm);">
+            <img src="screenshots/app-qr.png" alt="アプリQRコード" style="width:150px; height:150px; object-fit:contain;" />
+            <p style="font-size:13px; font-weight:700; color:var(--slate); text-align:center; line-height:1.45;">
+              アプリはこちらの<br>QRコードからどうぞ。
+            </p>
           </div>
         </div>
       </div>
@@ -606,8 +614,8 @@
             <h3>日常の風景すぎて、魅力や歴史が伝わりにくい</h3>
             <ul class="list-clean">
               <li><strong>「きつい・大変」というネガティブな印象</strong>：長崎の街は坂と石段の連続。通学や移動の負担として捉えられがちです。</li>
-              <li><strong>失われゆく坂の名前と物語</strong>：江戸・明治期から続く由来や別名があっても、地元の子どもたちほど知る機会が少ないのが現状です。</li>
-              <li><strong>歴史資料は大人向けが中心</strong>：文字中心の解説や古地図は小学生にはハードルが高く、街歩きへの興味につながりにくい課題があります。</li>
+              <li><strong>失われゆく坂の名前と物語</strong>：江戸・明治期から続く由来や別名があっても、地元の人でも知る機会が少ないのが現状です。</li>
+              <li><strong>歴史資料は大人向けが中心</strong>：文字中心の解説や古地図は読まれるハードルが高く、街歩きへの興味につながりにくい課題があります。</li>
             </ul>
           </div>
           <div style="background:#ffffff; border-radius:12px; padding:12px 16px; border:1px solid var(--orange-border); font-size:13.5px; font-weight:700; color:var(--orange-dark);">
@@ -618,9 +626,9 @@
         <div class="card card--green" style="justify-content:space-between;">
           <div>
             <span class="card-badge badge--green">オープンデータ × ゲーミフィケーションの意義</span>
-            <h3>77本の坂データに「命」を吹き込む</h3>
+            <h3>77本の坂データに「楽しさ」を加える</h3>
             <ul class="list-clean list-clean--green">
-              <li><strong>Code for Nagasaki「長崎の坂」を活用</strong>：市内の全77坂・総延長約13.2kmのルート座標・勾配・歴史・名前の由来がオープンデータとして整備されています。</li>
+              <li><strong>Code for Nagasaki「長崎の坂データ」を活用</strong>：市内の77坂・総延長約13.2kmのルート座標・勾配・歴史・名前の由来が整備されたデータを利用しました。<br><span style="font-size:12px; color:var(--muted);">※Code for Nagasaki「長崎の坂データ」(CC BY 4.0)</span></li>
               <li><strong>データからオリジナルキャラクターを創出</strong>：各坂の歴史や特徴をもとに、77体の「さかもん」と77種類のミニゲームを制作しました。</li>
               <li><strong>遊びを通じて地元への愛着を醸成</strong>：モンスターと仲良くなる体験が、坂の歴史を自分事として記憶するきっかけになります。</li>
             </ul>
@@ -668,7 +676,7 @@
             Googleマイマップの線データ（LineString）を地図上にそのまま描画し、坂の入口から出口までを冒険の道として表現しました。
           </p>
           <ul class="list-clean list-clean--green">
-            <li>クリアで<strong>オレンジ → 緑</strong>へ地図が変化</li>
+            <li>クリアで<strong>オレンジ → 緑</strong>へ色が変化</li>
             <li>勾配（角度）から<strong>3段階の難易度</strong>を表示</li>
             <li>坂の長さ（m）や別名も一目でわかる</li>
           </ul>
@@ -717,7 +725,7 @@
             </div>
             <div class="kpi-card">
               <div class="kpi-value">77<span>体</span></div>
-              <div class="kpi-label">歴史・由来から生まれたオリジナルSVGさかもん</div>
+              <div class="kpi-label">歴史・由来から生まれたオリジナルさかもん</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-value">77<span>種</span></div>
@@ -725,7 +733,7 @@
             </div>
             <div class="kpi-card">
               <div class="kpi-value">0<span>円</span></div>
-              <div class="kpi-label">インストール・会員登録・サーバー通信すべて不要</div>
+              <div class="kpi-label">GitHub Pagesを使った静的サイトのため、ランニングコストゼロで継続的な運用可能</div>
             </div>
           </div>
 
@@ -737,7 +745,7 @@
             <div class="tag-row">
               <span class="tag">📱 モバイルファースト</span>
               <span class="tag">📍 GPS 50m判定</span>
-              <span class="tag">🎮 おためし十字キー</span>
+              <span class="tag">🎮 簡単操作の十字キー</span>
               <span class="tag">📖 全77坂図鑑</span>
               <span class="tag">🔊 効果音付き</span>
             </div>
@@ -772,7 +780,7 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h4>地図で坂を探す</h4>
-          <p>地図上のオレンジ色の坂を目指して歩く（または十字キーで移動）</p>
+          <p>地図上のオレンジ色の坂を目指して歩く（または十字キー）</p>
           <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
             <img src="screenshots/03-map.png" alt="ステップ1 地図画面" style="border-radius:15px;" />
           </div>
@@ -781,7 +789,7 @@
         <div class="step-card">
           <div class="step-num">2</div>
           <h4>さかもんに出会う</h4>
-          <p>坂に50m以内に近づくと、その坂に住むさかもんが登場！</p>
+          <p>坂に50m以内に近づくと、その坂のさかもんが登場！</p>
           <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
             <img src="screenshots/05-encounter.png" alt="ステップ2 出会い画面" style="border-radius:15px;" />
           </div>
@@ -790,7 +798,7 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <h4>ミニゲームで遊ぶ</h4>
-          <p>1〜3分の短いゲームで仲良くなる。失敗してもやり直しOK</p>
+          <p>1〜3分の短いゲームで仲良くなる。失敗してもOK</p>
           <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
             <img src="screenshots/06-minigame-marumaru.png" alt="ステップ3 ミニゲーム画面" style="border-radius:15px;" />
           </div>
@@ -799,7 +807,7 @@
         <div class="step-card">
           <div class="step-num">4</div>
           <h4>物語カードを獲得</h4>
-          <p>坂の歴史がわかるカードが図鑑に集まり、地図が緑色に！</p>
+          <p>坂の歴史カードが図鑑に集まり、地図が緑色に！</p>
           <div class="phone-frame" style="width:176px; height:380px; padding:7px; border-radius:22px;">
             <img src="screenshots/08-story-card.png" alt="ステップ4 物語カード" style="border-radius:15px;" />
           </div>
@@ -843,14 +851,14 @@
             <span class="card-badge badge--orange">2つの遊び方</span>
             <h3>GPSモード ＆ おためしモード</h3>
             <ul class="list-clean">
-              <li><strong>GPSモード（冒険を始める）</strong>：スマホのGPSで現在地を追跡し、坂の50m以内に入るとバナーで出会いをお知らせ。</li>
-              <li><strong>おためしモード（GPSオフ）</strong>：画面左下のRPG十字キーや地図タップでアバターを移動。「長崎駅にもどる」ボタンでいつでも起点に戻れます。</li>
+              <li><strong>冒険を始める（GPSオンで実際に現地で歩いて遊べる）</strong>：スマホのGPSで現在地を追跡し、実際に街を歩きながら楽しむことができます。坂の50m以内に入るとバナーで出会いをお知らせいたします。</li>
+              <li><strong>おためしモード（GPSオフで現地ではなくても遊べる）</strong>：画面左下のRPG十字キーや地図タップでアバターを移動。「長崎駅にもどる」ボタンでいつでも起点に戻れます。</li>
             </ul>
           </div>
 
           <div class="card card--green">
             <span class="card-badge badge--green">オープンデータの可視化</span>
-            <h3>坂の特徴がひと目でわかる詳細シート</h3>
+            <h3>坂の特徴がひと目でわかる詳細画面</h3>
             <ul class="list-clean list-clean--green">
               <li><strong>勾配から算出した難易度</strong>：傾斜度に応じて「やさしい（6°未満）」「ふつう（6〜12°）」「つよい坂（12°以上）」に分類。</li>
               <li><strong>長さ・別名・場所</strong>：線データから計算した長さ（m）や、地元で呼ばれる別名も表示します。</li>
@@ -879,18 +887,18 @@
       <div style="display:flex; gap:26px; flex:1; min-height:0; align-items:center;">
         <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
           <div class="card card--warm">
-            <span class="card-badge badge--orange">ゲーム例①：マンホールの坂（NS201）</span>
+            <span class="card-badge badge--orange">ゲーム例①：マンホールの坂</span>
             <h3>「まるまるを さがせ！」（観察・探索）</h3>
             <p>
-              長崎で初めて石畳が敷かれた場所でありながら、現在はマンホールが多いことからこの名が付いた坂。石畳に並んだふたの中から、少しだけ模様が違う「まるまる」を制限時間内に見つけ出します。
+              長崎で初めて石畳が敷かれた場所でありながら、現在はマンホールが多いことからこの名が付いた坂。石畳に並んだふたの中から「まるまる」を制限時間内に見つけ出す。
             </p>
           </div>
 
           <div class="card card--blue">
-            <span class="card-badge badge--blue">ゲーム例②：けんか坂（NS108）</span>
+            <span class="card-badge badge--blue">ゲーム例②：けんか坂</span>
             <h3>「なかなおり大作戦」（言葉選びパズル）</h3>
             <p>
-              1700年の「深堀喧嘩騒動」の発端となった石段の坂。けんか中の2匹「ごんたとぶんた」の言い分を聞き、仲直りできる優しい言葉を選びます。最後は必ず仲直りして仲間になります。
+              1700年の「深堀喧嘩騒動」の発端となった坂。けんか中の「ごんたとぶんた」の言い分を聞き、仲直りできる優しい言葉を選びます。最後は必ず仲直りして仲間になります。
             </p>
           </div>
 
@@ -999,7 +1007,7 @@
             <span class="card-badge badge--orange">デザイン方針</span>
             <h3>丸みのある親しみやすい姿</h3>
             <p>
-              すべてのさかもんをプログラム生成可能な<strong>インラインSVG</strong>で制作。坂の物語にちなんだ小物（星飾り、木の刀、井戸の桶、カステラ、オランダ帽など）で個性を表現しています。
+              すべてのさかもんを丸みのある可愛らしいアイコンで制作。坂の物語にちなんだ小物（星飾り、木の刀、井戸の桶、カステラ、オランダ帽など）で個性を表現しています。
             </p>
           </div>
           <div class="card card--green">
@@ -1027,7 +1035,7 @@
           <span class="slide-kicker">09. データ活用・技術アーキテクチャ</span>
           <h2 class="slide-title">オープンデータ統合と、サーバー不要の軽量構成</h2>
         </div>
-        <span class="slide-subtitle">維持費ゼロで誰でも動かせる静的Webアプリ（MITライセンス）</span>
+        <span class="slide-subtitle">維持費ゼロで誰でも動かせる静的Webアプリ</span>
       </div>
 
       <div class="grid-2">
@@ -1036,13 +1044,13 @@
             <span class="card-badge badge--blue">オープンデータ統合パイプライン</span>
             <h3>2つの地域データを結合し slopes.json を生成</h3>
             <ul class="list-clean list-clean--blue">
-              <li><strong>Excel「長崎の坂」（Code for Nagasaki）</strong>：77件のNS番号・名前・ふりがな・特徴・歴史・由来・勾配・代表座標を抽出。</li>
-              <li><strong>Googleマイマップ「長崎の坂」KML</strong>：78本の線データ（LineString）から坂のルート座標と正確な距離（m）を算出。</li>
-              <li><strong>統合ルール</strong>：同名異坂（ゆうれい坂、地獄坂など）があるため、名前だけでなく<strong>NS番号＋座標の近接</strong>で正確にマッピング。</li>
+              <li><strong>Excel「長崎の坂」（CC BY 4.0）</strong>：77件のNS番号・名前・ふりがな・特徴・歴史・由来・勾配・代表座標を抽出。</li>
+              <li><strong>Googleマイマップ「長崎の坂」KML（CC BY 4.0）</strong>：78本の線データ（LineString）から坂のルート座標と正確な距離（m）を算出。</li>
+              <li><strong>統合ルール</strong>：同名異坂（ゆうれい坂、地獄坂など）があるため、名前だけでなく、<strong>元データの分類番号＋座標の近接</strong>で正確にマッピング。</li>
             </ul>
           </div>
           <div style="background:#ffffff; border-radius:12px; padding:12px 14px; border:1px solid var(--blue-border); font-size:13px; color:var(--slate); font-weight:700;">
-            📁 <code>node scripts/build-data.mjs</code>（Node.js標準モジュールのみで再生成可能）
+            📁 slopes.json生成用のスクリプトを用意してあります。<br>将来的にデータが更新されてもすぐに最新版に修正可能。
           </div>
         </div>
 
@@ -1060,7 +1068,7 @@
           <div class="tag-row">
             <span class="tag">Vanilla JS (ESM)</span>
             <span class="tag">Leaflet + OSM</span>
-            <span class="tag">PWA / Service Worker</span>
+            <span class="tag">PWA</span>
             <span class="tag">GitHub Pages</span>
             <span class="tag">MIT License</span>
           </div>
@@ -1096,7 +1104,7 @@
             <span class="card-badge badge--orange">安全についてのおやくそく（初回必須表示）</span>
             <h3>リアルな坂道で事故を起こさないための4つの約束</h3>
             <p>
-              ① 歩きながら画面を見ない（立ち止まって遊ぶ）／ ② 車や自転車に気をつける・坂道で走らない ／ ③ 大人と一緒に出かける・行く場所を伝える ／ ④ 暗くなったら冒険をおしまいにする。
+              ① 歩きながら画面を見ない（立ち止まって遊ぶ）、② 車や自転車に気をつける・坂道で走らない、③ 大人と一緒に出かける・行く場所を伝える、④ 暗くなったら冒険をおしまいにする。
             </p>
           </div>
 
@@ -1135,7 +1143,7 @@
           「歩いて、遊んで、知る。長崎の坂。」
         </h2>
         <p style="font-size:18px; line-height:1.8; color:var(--muted); max-width:860px;">
-          オープンデータとして受け継がれた長崎77坂の記録に、<br>
+          データとして受け継がれた長崎77坂の記録に、<br>
           かわいい「さかもん」とミニゲームの楽しさを掛け合わせることで、<br>
           子どもたちが<strong>自分の足で歩き、地元の歴史を知り、街を好きになる</strong>体験を目指しました。
         </p>
@@ -1153,6 +1161,7 @@
             <h3 style="font-size:16px; margin-bottom:6px;">データ出典・謝辞</h3>
             <p style="font-size:13px;">
               Code for Nagasaki「長崎の坂」<br>
+              （CC BY 4.0）<br>
               OpenStreetMap / Leaflet
             </p>
           </div>
