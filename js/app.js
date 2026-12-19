@@ -178,7 +178,7 @@ function renderSafetyHtml(isFirstLaunch = false) {
     </ol>
     <p style="font-size:0.85rem;color:#4b5563;margin:0 0 14px;">
       ※ おうちや 教室で 試したい ときは「おためしモード」で GPSなしでも 遊べるよ。<br>
-      ※ データ: Code for Nagasaki（長崎の坂）
+      ※ データ: Code for Nagasaki「長崎の坂」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer" style="color:inherit;">CC BY 4.0</a>）をもとに作成
     </p>
     <button type="button" class="btn btn--primary btn--xl" data-act="ack-safety">
       わかった！

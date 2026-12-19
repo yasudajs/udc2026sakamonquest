@@ -111,7 +111,7 @@ node scripts/build-icons.mjs
 
 ## データ出典・クレジット
 
-- **坂データ**: Code for Nagasaki（「長崎の坂」Excel データおよび Google マイマップ）
+- **坂データ**: Code for Nagasaki「長崎の坂」（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) / Excel データおよび Google マイマップをもとに加工して利用）
 - **地図タイル**: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors（ODbL）
 - **地図ライブラリ**: [Leaflet](https://leafletjs.com/)（BSD 2-Clause License）
 

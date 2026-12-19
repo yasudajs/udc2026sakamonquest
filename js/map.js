@@ -141,7 +141,7 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | データ: Code for Nagasaki（長崎の坂）',
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | データ: Code for Nagasaki「長崎の坂」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）',
     maxZoom: 19,
   }).addTo(leafletMap);
 

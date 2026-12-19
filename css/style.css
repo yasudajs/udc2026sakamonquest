@@ -228,6 +228,11 @@ rt {
   color: var(--muted);
 }
 
+.title-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* 地図画面ヘッダー */
 .topbar {
   display: flex;

@@ -26,6 +26,6 @@ SOFTWARE.
 
 The MIT License above applies to the original source code and assets created for this project. The following third-party data and libraries remain subject to their respective licenses and terms:
 
-- **Slope Dataset (`docs/nagasaki_saka_data.xlsx` and derived slope metadata in `data/slopes.json`)**: Based on **Code for Nagasaki**（「長崎の坂」）.
+- **Slope Dataset (`docs/nagasaki_saka_data.xlsx` and derived slope metadata in `data/slopes.json`)**: Based on **Code for Nagasaki**（「長崎の坂」）, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified and converted into `data/slopes.json` for this application).
 - **Map Tiles**: Provided by **OpenStreetMap** contributors under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright).
 - **Leaflet**: Loaded via CDN and licensed under the [BSD 2-Clause License](https://github.com/Leaflet/Leaflet/blob/main/LICENSE).
