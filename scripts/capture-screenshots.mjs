@@ -311,6 +311,13 @@ async function main() {
     await sleep(3200);
     await saveShot(cdp, "03-map.png");
 
+    // 3b. Aerial photo mode (GSI seamlessphoto)
+    await triggerAction(cdp, "set-map-type", "photo");
+    await sleep(3500);
+    await saveShot(cdp, "03b-map-photo.png");
+    await triggerAction(cdp, "set-map-type", "standard");
+    await sleep(1200);
+
     // 4. Slope detail sheet (NS201 マンホールの坂)
     await triggerAction(cdp, "focus-slope", "NS201");
     await sleep(1600);

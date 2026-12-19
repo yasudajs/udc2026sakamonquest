@@ -276,8 +276,8 @@ async function main() {
       return results;
     })()`);
 
-    if (slideAudit.length !== 12) {
-      throw new Error(`Expected 12 slides, found ${slideAudit.length}`);
+    if (slideAudit.length !== 13) {
+      throw new Error(`Expected 13 slides, found ${slideAudit.length}`);
     }
 
     const overflows = slideAudit.filter(
@@ -286,7 +286,7 @@ async function main() {
     if (overflows.length > 0) {
       console.warn("Slide overflow detected:", JSON.stringify(overflows));
     } else {
-      console.log("All 12 slides fit within 1280x720 with zero overflow.");
+      console.log("All 13 slides fit within 1280x720 with zero overflow.");
     }
 
     if (previewDir) {
