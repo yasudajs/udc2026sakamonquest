@@ -364,6 +364,41 @@ rt {
   gap: 8px;
 }
 
+.map-type-switch {
+  position: absolute;
+  right: 12px;
+  bottom: 38px;
+  z-index: 450;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #cbd5e1;
+  box-shadow: var(--shadow);
+}
+
+.map-type-btn {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.map-type-btn--active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 /* 凡例バー */
 .map-legend {
   display: flex;

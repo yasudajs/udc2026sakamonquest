@@ -11,6 +11,7 @@ import {
   renderSlopeDetailHtml,
   setTrialWalkerActive,
   setSelectedSlope,
+  setMapType,
   walkToSlope,
 } from "./map.js";
 import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
@@ -101,6 +102,13 @@ function syncControls() {
     }
   }
   setTrialWalkerActive(appState.trialMode);
+  const mapTypeButtons = document.querySelectorAll("#map-type-switch .map-type-btn");
+  for (const btn of mapTypeButtons) {
+    const isActive = btn.dataset.arg === appState.mapType;
+    btn.classList.toggle("map-type-btn--active", isActive);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+  }
+  setMapType(appState.mapType);
 }
 
 function showScreen(name, options = {}) {
@@ -351,6 +359,16 @@ function handleAction(act, arg) {
       saveState(appState);
       syncControls();
       break;
+
+    case "set-map-type": {
+      const nextType = arg === "photo" ? "photo" : "standard";
+      if (appState.mapType !== nextType) {
+        appState.mapType = nextType;
+        saveState(appState);
+        syncControls();
+      }
+      break;
+    }
 
     case "open-safety":
       openModal(renderSafetyHtml(false));

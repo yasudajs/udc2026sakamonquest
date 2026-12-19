@@ -5,6 +5,7 @@ const DEFAULT_STATE = {
   safetySeen: false,
   trialMode: false,
   muted: false,
+  mapType: "standard",
 };
 
 export function loadState() {
@@ -17,6 +18,7 @@ export function loadState() {
       safetySeen: Boolean(parsed.safetySeen),
       trialMode: Boolean(parsed.trialMode),
       muted: Boolean(parsed.muted),
+      mapType: parsed.mapType === "photo" ? "photo" : "standard",
     };
   } catch {
     return { ...DEFAULT_STATE };

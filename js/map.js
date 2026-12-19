@@ -1,6 +1,8 @@
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 
 let leafletMap = null;
+let baseLayers = null;
+let activeMapType = "standard";
 let watchId = null;
 let playerMarker = null;
 let lastGpsPos = null;
@@ -139,11 +141,23 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
     zoomControl: true,
   });
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | データ: Code for Nagasaki「長崎の坂」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）',
-    maxZoom: 19,
-  }).addTo(leafletMap);
+  baseLayers = {
+    standard: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | データ: Code for Nagasaki「長崎の坂」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）',
+      maxZoom: 19,
+    }),
+    photo: L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg", {
+      attribution:
+        '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a> | データ: Code for Nagasaki「長崎の坂」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）',
+      maxNativeZoom: 18,
+      maxZoom: 19,
+    }),
+  };
+
+  const initialMapType =
+    getAppState && getAppState().mapType === "photo" ? "photo" : activeMapType;
+  setMapType(initialMapType);
 
   // 非サンプル坂を先に描画（青・細い）
   const nonSamples = allSlopes.filter((s) => !s.is_sample);
@@ -229,6 +243,20 @@ function addSlopeToMap(slope) {
   marker.bindTooltip(tooltipHtml(slope, false), { direction: "top", offset: [0, -14] });
 
   slopeLayers.set(slope.id, { polylines, marker });
+}
+
+export function setMapType(type) {
+  const next = type === "photo" ? "photo" : "standard";
+  activeMapType = next;
+  if (!leafletMap || !baseLayers) return;
+  const other = next === "photo" ? "standard" : "photo";
+  if (leafletMap.hasLayer(baseLayers[other])) {
+    leafletMap.removeLayer(baseLayers[other]);
+  }
+  if (!leafletMap.hasLayer(baseLayers[next])) {
+    baseLayers[next].addTo(leafletMap);
+  }
+  baseLayers[next].bringToBack();
 }
 
 export function setSelectedSlope(slopeId) {

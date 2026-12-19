@@ -92,6 +92,16 @@
           <button type="button" class="dpad-btn" data-dir="down" aria-label="したへ 歩く">▼</button>
           <div class="dpad-spacer"></div>
         </div>
+
+        <!-- 地図 / 航空写真 切り替えスイッチ -->
+        <div id="map-type-switch" class="map-type-switch" role="group" aria-label="ちずの表示きりかえ">
+          <button type="button" class="map-type-btn map-type-btn--active" data-act="set-map-type" data-arg="standard" aria-pressed="true">
+            🗺️ ちず
+          </button>
+          <button type="button" class="map-type-btn" data-act="set-map-type" data-arg="photo" aria-pressed="false">
+            🛰️ しゃしん
+          </button>
+        </div>
       </div>
 
       <!-- 地図下の凡例（常時表示） -->
