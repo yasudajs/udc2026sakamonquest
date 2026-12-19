@@ -126,6 +126,43 @@ function parseSheetRows(xml, sharedStrings) {
   return rows;
 }
 
+// workbook.xml と workbook.xml.rels から「シート名 -> ZIP内パス」の対応表を作成する
+function resolveSheetPathsByName(entries) {
+  const workbookXml = entries.get("xl/workbook.xml")?.toString("utf8") || "";
+  const relsXml = entries.get("xl/_rels/workbook.xml.rels")?.toString("utf8") || "";
+
+  const relMap = new Map();
+  const relRegex = /<Relationship\b([^>]*?)\/?>/g;
+  let rm;
+  while ((rm = relRegex.exec(relsXml)) !== null) {
+    const attrs = rm[1];
+    const idMatch = attrs.match(/\bId="([^"]+)"/);
+    const targetMatch = attrs.match(/\bTarget="([^"]+)"/);
+    if (idMatch && targetMatch) {
+      let target = decodeXmlEntities(targetMatch[1]).replace(/^\/+/, "");
+      if (!target.startsWith("xl/")) target = `xl/${target}`;
+      relMap.set(idMatch[1], target);
+    }
+  }
+
+  const sheetPaths = new Map();
+  const sheetRegex = /<sheet\b([^>]*?)\/?>/g;
+  let sm;
+  while ((sm = sheetRegex.exec(workbookXml)) !== null) {
+    const attrs = sm[1];
+    const nameMatch = attrs.match(/\bname="([^"]+)"/);
+    const rIdMatch = attrs.match(/\br:id="([^"]+)"/);
+    if (nameMatch && rIdMatch) {
+      const sheetName = decodeXmlEntities(nameMatch[1]);
+      const targetPath = relMap.get(rIdMatch[1]);
+      if (targetPath) {
+        sheetPaths.set(sheetName, targetPath);
+      }
+    }
+  }
+  return sheetPaths;
+}
+
 function fetchText(url) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, (res) => {
@@ -730,8 +767,17 @@ async function main() {
   const xlsxBuf = fs.readFileSync(XLSX_PATH);
   const entries = readZipEntries(xlsxBuf);
   const sharedStrings = parseSharedStrings(entries.get("xl/sharedStrings.xml").toString("utf8"));
-  const sheet1Rows = parseSheetRows(entries.get("xl/worksheets/sheet1.xml").toString("utf8"), sharedStrings);
-  const sheet2Rows = parseSheetRows(entries.get("xl/worksheets/sheet2.xml").toString("utf8"), sharedStrings);
+  const sheetPaths = resolveSheetPathsByName(entries);
+  const part1Path = sheetPaths.get("長崎の坂part1");
+  const sheet2Path = sheetPaths.get("シート2");
+  if (!part1Path || !entries.has(part1Path)) {
+    throw new Error(`シート「長崎の坂part1」が見つかりません（検出シート: ${[...sheetPaths.keys()].join(", ")}）`);
+  }
+  if (!sheet2Path || !entries.has(sheet2Path)) {
+    throw new Error(`シート「シート2」が見つかりません（検出シート: ${[...sheetPaths.keys()].join(", ")}）`);
+  }
+  const sheet1Rows = parseSheetRows(entries.get(part1Path).toString("utf8"), sharedStrings);
+  const sheet2Rows = parseSheetRows(entries.get(sheet2Path).toString("utf8"), sharedStrings);
 
   // Build map of sheet2 by normalized name
   const sheet2ByName = new Map();
