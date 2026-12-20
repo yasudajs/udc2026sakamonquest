@@ -148,7 +148,7 @@ rt {
 .title-hero {
   max-width: 460px;
   width: 100%;
-  margin: auto;
+  margin: auto auto 0;
   background: rgba(255, 255, 255, 0.92);
   border-radius: 28px;
   padding: 24px 20px;
@@ -224,11 +224,15 @@ rt {
 
 /* TOP画面 ともだちに つたえるエリア */
 .title-share {
-  margin-top: 16px;
-  padding: 12px 14px;
-  background: #fffbeb;
+  max-width: 460px;
+  width: 100%;
+  margin: 16px auto auto;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.92);
   border: 2px solid #fde68a;
-  border-radius: 18px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
 }
 
 .title-share-heading {
