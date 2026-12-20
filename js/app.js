@@ -170,41 +170,6 @@ function closeSlopeSheet() {
   slopeSheetBody.innerHTML = "";
 }
 
-function renderQrModalHtml() {
-  const url = getShareUrl();
-  const qrSvg = renderQrSvg(url, { label: "さかもんクエストのQRコード" });
-  const canNativeShare = typeof navigator.share === "function";
-  const safeUrl = url
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-
-  return `
-    <div class="modal-header">
-      <h2 class="modal-title">📱 ともだちに つたえる</h2>
-      <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
-    </div>
-    <div class="qr-modal-wrap">
-      <p class="qr-modal-desc">カメラで QRコードを よみとって あそべるよ！</p>
-      <div class="qr-modal-box">${qrSvg}</div>
-      <p class="qr-modal-url">${safeUrl}</p>
-      <div class="qr-modal-actions">
-        <button type="button" class="btn btn--share-copy" data-act="copy-url">
-          🔗 URLをコピー
-        </button>
-        ${
-          canNativeShare
-            ? `<button type="button" class="btn btn--share-native" data-act="share-app">
-                 📤 シェアする
-               </button>`
-            : ""
-        }
-        <p id="modal-share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  `;
-}
-
 function getShareUrl() {
   if (window.location.origin && window.location.origin !== "null") {
     return `${window.location.origin}${window.location.pathname}`;
@@ -214,15 +179,14 @@ function getShareUrl() {
 
 function initShareSection() {
   const qrWrap = document.getElementById("title-qr-code");
-  const qrBtn = document.getElementById("title-qr-btn");
-  if (qrWrap && qrBtn) {
+  if (qrWrap) {
     const svg = renderQrSvg(getShareUrl(), {
       label: "さかもんクエストのQRコード",
     });
     if (svg) {
       qrWrap.innerHTML = svg;
     } else {
-      qrBtn.classList.add("hidden");
+      qrWrap.classList.add("hidden");
     }
   }
   const shareBtn = document.getElementById("btn-share-app");
@@ -258,20 +222,14 @@ async function copyTextToClipboard(text) {
 }
 
 function showShareFeedback(message) {
-  const targets = [
-    document.getElementById("share-feedback"),
-    document.getElementById("modal-share-feedback"),
-  ].filter(Boolean);
-  for (const el of targets) {
-    el.textContent = message;
-  }
+  const el = document.getElementById("share-feedback");
+  if (!el) return;
+  el.textContent = message;
   if (shareFeedbackTimer) {
     clearTimeout(shareFeedbackTimer);
   }
   shareFeedbackTimer = setTimeout(() => {
-    for (const el of targets) {
-      el.textContent = "";
-    }
+    el.textContent = "";
     shareFeedbackTimer = null;
   }, 2500);
 }
@@ -595,10 +553,6 @@ function handleAction(act, arg) {
       showScreen("map");
       focusSlopeOnMap(arg);
       openSlopeSheet(arg);
-      break;
-
-    case "open-qr-modal":
-      openModal(renderQrModalHtml());
       break;
 
     case "copy-url": {
