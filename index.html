@@ -8,6 +8,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="さかもんクエスト" />
   <title>さかもんクエスト 〜長崎の坂の大冒険〜</title>
+  <meta name="description" content="歩いて、遊んで、知る。長崎の坂。全77坂のモンスター「さかもん」と出会い、ミニゲームで仲良くなれる位置情報Web RPG。" />
+  <!-- ※ 公開URLを変更・フォークした場合は og:url / og:image を書き換えてください -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="さかもんクエスト" />
+  <meta property="og:title" content="さかもんクエスト 〜長崎の坂の大冒険〜" />
+  <meta property="og:description" content="歩いて、遊んで、知る。長崎の坂。全77坂のモンスター「さかもん」と出会えるWeb RPG！" />
+  <meta property="og:url" content="https://yasudajs.github.io/udc2026sakamonquest/" />
+  <meta property="og:image" content="https://yasudajs.github.io/udc2026sakamonquest/icons/icon-512.png" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="さかもんクエスト 〜長崎の坂の大冒険〜" />
+  <meta name="twitter:description" content="歩いて、遊んで、知る。長崎の坂。全77坂のモンスター「さかもん」と出会えるWeb RPG！" />
+  <meta name="twitter:image" content="https://yasudajs.github.io/udc2026sakamonquest/icons/icon-512.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
@@ -43,6 +56,30 @@
           <button type="button" id="btn-pwa-install" class="btn btn--green btn--lg hidden" data-act="install-pwa">
             📲 アプリとして <ruby>追加<rt>ついか</rt></ruby>する
           </button>
+        </div>
+        <div class="title-share" aria-label="ともだちにつたえる">
+          <p class="title-share-heading">📣 ともだちに つたえる</p>
+          <div class="title-share-body">
+            <button
+              type="button"
+              id="title-qr-btn"
+              class="title-qr-btn"
+              data-act="open-qr-modal"
+              aria-label="QRコードをおおきくひょうじする"
+            >
+              <span id="title-qr-code" class="title-qr-code"></span>
+              <span class="title-qr-hint">タップで<ruby>拡大<rt>かくだい</rt></ruby></span>
+            </button>
+            <div class="title-share-buttons">
+              <button type="button" id="btn-copy-url" class="btn btn--share-copy" data-act="copy-url">
+                🔗 URLをコピー
+              </button>
+              <button type="button" id="btn-share-app" class="btn btn--share-native hidden" data-act="share-app">
+                📤 シェアする
+              </button>
+              <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
         </div>
         <p class="title-credit">データ: Code for Nagasaki「<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）をもとに作成</p>
       </div>

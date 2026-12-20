@@ -15,6 +15,7 @@ import {
   walkToSlope,
 } from "./map.js";
 import { renderZukanHtml, setZukanTab, setZukanSort } from "./zukan.js";
+import { renderQrSvg } from "./qrcode.js";
 import {
   cleanupActiveGame,
   renderEncounterHtml,
@@ -29,6 +30,7 @@ let appState = loadState();
 let slopes = [];
 let slopeById = new Map();
 let deferredInstallPrompt = null;
+let shareFeedbackTimer = null;
 const monsterIdBySlopeId = new Map(
   Object.values(MONSTERS).map((m) => [m.slopeId, m.id])
 );
@@ -166,6 +168,112 @@ function closeSlopeSheet() {
   setSelectedSlope(null);
   slopeSheet.classList.add("hidden");
   slopeSheetBody.innerHTML = "";
+}
+
+function renderQrModalHtml() {
+  const url = getShareUrl();
+  const qrSvg = renderQrSvg(url, { label: "さかもんクエストのQRコード" });
+  const canNativeShare = typeof navigator.share === "function";
+  const safeUrl = url
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
+  return `
+    <div class="modal-header">
+      <h2 class="modal-title">📱 ともだちに つたえる</h2>
+      <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
+    </div>
+    <div class="qr-modal-wrap">
+      <p class="qr-modal-desc">カメラで QRコードを よみとって あそべるよ！</p>
+      <div class="qr-modal-box">${qrSvg}</div>
+      <p class="qr-modal-url">${safeUrl}</p>
+      <div class="qr-modal-actions">
+        <button type="button" class="btn btn--share-copy" data-act="copy-url">
+          🔗 URLをコピー
+        </button>
+        ${
+          canNativeShare
+            ? `<button type="button" class="btn btn--share-native" data-act="share-app">
+                 📤 シェアする
+               </button>`
+            : ""
+        }
+        <p id="modal-share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  `;
+}
+
+function getShareUrl() {
+  if (window.location.origin && window.location.origin !== "null") {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+  return "https://yasudajs.github.io/udc2026sakamonquest/";
+}
+
+function initShareSection() {
+  const qrWrap = document.getElementById("title-qr-code");
+  const qrBtn = document.getElementById("title-qr-btn");
+  if (qrWrap && qrBtn) {
+    const svg = renderQrSvg(getShareUrl(), {
+      label: "さかもんクエストのQRコード",
+    });
+    if (svg) {
+      qrWrap.innerHTML = svg;
+    } else {
+      qrBtn.classList.add("hidden");
+    }
+  }
+  const shareBtn = document.getElementById("btn-share-app");
+  if (shareBtn && typeof navigator.share === "function") {
+    shareBtn.classList.remove("hidden");
+  }
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 権限や非HTTPS環境ではフォールバックへ進む
+    }
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  textarea.remove();
+  return ok;
+}
+
+function showShareFeedback(message) {
+  const targets = [
+    document.getElementById("share-feedback"),
+    document.getElementById("modal-share-feedback"),
+  ].filter(Boolean);
+  for (const el of targets) {
+    el.textContent = message;
+  }
+  if (shareFeedbackTimer) {
+    clearTimeout(shareFeedbackTimer);
+  }
+  shareFeedbackTimer = setTimeout(() => {
+    for (const el of targets) {
+      el.textContent = "";
+    }
+    shareFeedbackTimer = null;
+  }, 2500);
 }
 
 function renderSafetyHtml(isFirstLaunch = false) {
@@ -489,6 +597,34 @@ function handleAction(act, arg) {
       openSlopeSheet(arg);
       break;
 
+    case "open-qr-modal":
+      openModal(renderQrModalHtml());
+      break;
+
+    case "copy-url": {
+      copyTextToClipboard(getShareUrl()).then((ok) => {
+        showShareFeedback(ok ? "✅ URLをコピーしたよ！" : "コピーできなかったよ…");
+      });
+      break;
+    }
+
+    case "share-app": {
+      if (typeof navigator.share !== "function") break;
+      navigator
+        .share({
+          title: "さかもんクエスト 〜長崎の坂の大冒険〜",
+          text: "歩いて、遊んで、知る。長崎の坂。全77坂のさかもんを集めよう！",
+          url: getShareUrl(),
+        })
+        .catch((err) => {
+          if (err && err.name === "AbortError") return;
+          copyTextToClipboard(getShareUrl()).then((ok) => {
+            if (ok) showShareFeedback("✅ URLをコピーしたよ！");
+          });
+        });
+      break;
+    }
+
     default:
       break;
   }
@@ -497,6 +633,7 @@ function handleAction(act, arg) {
 async function bootstrap() {
   syncControls();
   renderTitleMonstersPreview();
+  initShareSection();
 
   // イベント委譲：全画面の data-act ボタンを単一ハンドラで処理（inline onclick 不使用）
   document.getElementById("app").addEventListener("click", (e) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "sakamon-quest-v12";
+const CACHE_NAME = "sakamon-quest-v13";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -13,6 +13,7 @@ const PRECACHE_ASSETS = [
   "./js/app.js",
   "./js/map.js",
   "./js/monsters.js",
+  "./js/qrcode.js",
   "./js/sound.js",
   "./js/storage.js",
   "./js/zukan.js",

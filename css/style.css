@@ -222,6 +222,140 @@ rt {
   gap: 12px;
 }
 
+/* TOP画面 ともだちに つたえるエリア */
+.title-share {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 18px;
+}
+
+.title-share-heading {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.title-share-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.title-qr-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease;
+}
+
+.title-qr-btn:active {
+  transform: scale(0.96);
+}
+
+.title-qr-code svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+}
+
+.title-qr-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.title-share-buttons {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn--share-copy,
+.btn--share-native {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.btn--share-copy {
+  background: #ffffff;
+  color: #c2410c;
+  border: 2px solid #fb923c;
+}
+
+.btn--share-native {
+  background: #dcfce7;
+  color: #15803d;
+  border: 2px solid #4ade80;
+}
+
+.share-feedback {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15803d;
+  text-align: center;
+}
+
+/* QRコード拡大モーダル */
+.qr-modal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.qr-modal-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.qr-modal-box {
+  padding: 10px;
+  background: #ffffff;
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+}
+
+.qr-modal-box svg {
+  width: min(260px, 68vw);
+  height: auto;
+  display: block;
+}
+
+.qr-modal-url {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.qr-modal-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .title-credit {
   margin: 16px 0 0;
   font-size: 0.78rem;
