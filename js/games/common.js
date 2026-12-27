@@ -516,8 +516,14 @@ export function renderRuleHtml(slope) {
       <h2 class="modal-title">🎮 ${game.title}</h2>
       <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
     </div>
-    <div class="monster-stage" style="background:${monster.themeBg};padding:12px;">
+    <div class="monster-stage" style="background:${monster.themeBg};">
       ${renderMonsterSvg(monster.id, "default")}
+      <div style="font-size:1.3rem;font-weight:800;color:${monster.themeColor};margin-top:6px;">
+        ${monster.fullNameHtml}
+      </div>
+      <div style="font-size:0.88rem;color:#4b5563;">
+        <ruby>${slope.name}<rt>${slope.furigana}</rt></ruby>
+      </div>
     </div>
     <div class="speech-box">${game.rule}</div>
     <div class="stack-actions">
