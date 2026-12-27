@@ -517,9 +517,7 @@ export function renderRuleHtml(slope) {
       <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
     </div>
     <div class="monster-stage" style="background:${monster.themeBg};padding:12px;">
-      <div style="width:96px;height:96px;margin:0 auto;">
-        ${renderMonsterSvg(monster.id, "default")}
-      </div>
+      ${renderMonsterSvg(monster.id, "default")}
     </div>
     <div class="speech-box">${game.rule}</div>
     <div class="stack-actions">
