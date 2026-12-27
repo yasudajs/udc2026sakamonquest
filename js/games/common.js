@@ -585,6 +585,9 @@ export function renderResultHtml(slope, extra = {}) {
       <div style="font-size:1.25rem;font-weight:800;color:${monster.themeColor};margin-top:6px;">
         ${monster.fullNameHtml} が なかまに なった！
       </div>
+      <div style="font-size:0.88rem;color:#4b5563;">
+        <ruby>${slope.name}<rt>${slope.furigana}</rt></ruby>
+      </div>
     </div>
     <div class="speech-box">
       ${msg}

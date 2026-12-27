@@ -1,4 +1,4 @@
-const CACHE_NAME = "sakamon-quest-v15";
+const CACHE_NAME = "sakamon-quest-v16";
 
 const PRECACHE_ASSETS = [
   "./",
