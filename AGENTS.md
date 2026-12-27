@@ -8,4 +8,4 @@
 
 ### バージョニング・リリース運用（SemVer）
 - **プッシュ（公開）時に SemVer を1つ上げる**: リモートへプッシュして公開するタイミングで、その公開に含まれる変更内容に応じてセマンティックバージョン（`MAJOR.MINOR.PATCH`）を1つ上げる（破壊的変更は `MAJOR`、機能追加は `MINOR`、バグ修正・軽微な調整のみは `PATCH`）。`docs/` や `README.md`、`AGENTS.md` などアプリ本体に影響しない変更のみのプッシュではバージョンを上げない。
-- **`sw.js` のキャッシュ名と Git タグを揃える**: バージョンを上げる際は `sw.js` の `CACHE_NAME` を `sakamon-quest-vX.Y.Z` に更新してコミットし、対象コミットに `vX.Y.Z` の Git タグを付けてから、タグを含めてプッシュする（例: `git push` および `git push origin vX.Y.Z`）。
+- **`sw.js` のキャッシュ名・`index.html` のバージョン表記・Git タグを揃える**: バージョンを上げる際は `sw.js` の `CACHE_NAME` を `sakamon-quest-vX.Y.Z` に、`index.html` の `.title-version` を `vX.Y.Z` に更新してコミットし、対象コミットに `vX.Y.Z` の Git タグを付けてから、タグを含めてプッシュする（例: `git push` および `git push origin vX.Y.Z`）。
