@@ -1,5 +1,5 @@
 import { loadState, saveState, resetCleared } from "./storage.js";
-import { setMuted, playTap, playMilestone, playGrandFanfare } from "./sound.js";
+import { setMuted, playTap, playMilestone, startEndingBgm, stopEndingBgm } from "./sound.js";
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 import {
   MILESTONES,
@@ -217,11 +217,13 @@ function showScreen(name, options = {}) {
 }
 
 function openModal(html) {
+  stopEndingBgm();
   modalContent.innerHTML = html;
   modalOverlay.classList.remove("hidden");
 }
 
 function closeModal() {
+  stopEndingBgm();
   cleanupActiveGame();
   modalOverlay.classList.add("hidden");
   modalContent.innerHTML = "";
@@ -457,13 +459,13 @@ function handleStartGame(slopeId) {
           renderTitleRewards();
 
           if (clearedCount === totalSamples) {
-            playGrandFanfare();
             openModal(
               renderEndingModalHtml(appState, slopes, slopeById, {
                 newlyCompleted: true,
                 lastSlopeId: completedSlope.id,
               })
             );
+            startEndingBgm();
             return;
           }
           if (MILESTONES.includes(clearedCount)) {
@@ -654,12 +656,12 @@ function handleAction(act, arg) {
       break;
 
     case "open-ending":
-      playGrandFanfare();
       openModal(
         renderEndingModalHtml(appState, slopes, slopeById, {
           newlyCompleted: false,
         })
       );
+      startEndingBgm();
       break;
 
     case "open-certificate":
