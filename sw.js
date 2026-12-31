@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   "./js/map.js",
   "./js/monsters.js",
   "./js/qrcode.js",
+  "./js/rewards.js",
   "./js/sound.js",
   "./js/storage.js",
   "./js/zukan.js",

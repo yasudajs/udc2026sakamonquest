@@ -1,4 +1,5 @@
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
+import { getRankInfo, isComplete, getActiveCompanionIds } from "./rewards.js";
 
 let leafletMap = null;
 let baseLayers = null;
@@ -9,11 +10,16 @@ let lastGpsPos = null;
 let gpsFacingLeft = false;
 let selectedSlopeId = null;
 let allSlopes = [];
+let slopeById = new Map();
 let getAppState = null;
 let onSelectSlope = null;
 let onNearbySample = null;
+let lastCrownState = false;
 
 const slopeLayers = new Map(); // id -> { polylines: [], marker: L.Marker|null }
+let companionMarkers = []; // { id, marker }
+let walkerTrail = [];
+let gpsTrail = [];
 
 // おためしモード用RPG歩行キャラ状態
 const INITIAL_WALKER_POS = [32.7525, 129.8705]; // JR長崎駅（東口付近）からスタート
@@ -29,9 +35,19 @@ let walkerControlsBound = false;
 const heldDirs = new Set(); // "up" | "down" | "left" | "right"
 const WALK_SPEED_MPS = 90; // おためしRPG用の街歩き速度（約90m/秒）
 
-function renderWalkerSvg() {
+function hasMasterCrown() {
+  if (!getAppState) return false;
+  const state = getAppState();
+  const sampleCount = allSlopes.filter((s) => s.is_sample).length || 77;
+  return isComplete(state.clearedIds, sampleCount);
+}
+
+function renderWalkerSvg(hasCrown = false) {
+  const crownSvg = hasCrown
+    ? `<polygon points="21,11 25,2 30,8 33,0 36,8 41,2 45,11" fill="#facc15" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>`
+    : "";
   return `
-    <svg viewBox="0 0 64 64" aria-hidden="true">
+    <svg viewBox="0 -6 64 70" aria-hidden="true">
       <ellipse cx="32" cy="57" rx="14" ry="4.5" fill="rgba(0,0,0,0.22)"/>
       <!-- リュック -->
       <rect x="13" y="29" width="11" height="17" rx="4" fill="#0284c7" stroke="#1e293b" stroke-width="2.5"/>
@@ -45,6 +61,7 @@ function renderWalkerSvg() {
       <!-- ぼうし -->
       <path d="M20 18 C21 8, 45 8, 46 18 Z" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
       <rect x="33" y="15" width="17" height="4.5" rx="2" fill="#ea580c" stroke="#1e293b" stroke-width="2"/>
+      ${crownSvg}
       <!-- め・くち -->
       <circle cx="37" cy="22" r="2" fill="#1e293b"/>
       <path d="M34 26 Q37 28.5 40 26" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
@@ -57,9 +74,9 @@ function makeWalkerIcon() {
   if (isMoving) cls.push("walker-icon--moving");
   return L.divIcon({
     className: "",
-    html: `<div class="${cls.join(" ")}">${renderWalkerSvg()}</div>`,
-    iconSize: [44, 44],
-    iconAnchor: [22, 38],
+    html: `<div class="${cls.join(" ")}">${renderWalkerSvg(hasMasterCrown())}</div>`,
+    iconSize: [44, 48],
+    iconAnchor: [22, 42],
   });
 }
 
@@ -68,9 +85,9 @@ function makeGpsWalkerIcon() {
   if (gpsFacingLeft) cls.push("walker-icon--left");
   return L.divIcon({
     className: "",
-    html: `<div class="${cls.join(" ")}">${renderWalkerSvg()}</div>`,
-    iconSize: [44, 44],
-    iconAnchor: [22, 38],
+    html: `<div class="${cls.join(" ")}">${renderWalkerSvg(hasMasterCrown())}</div>`,
+    iconSize: [44, 48],
+    iconAnchor: [22, 42],
   });
 }
 
@@ -83,6 +100,127 @@ function updateWalkerVisual() {
     inner.classList.toggle("walker-icon--left", facingLeft);
     inner.classList.toggle("walker-icon--moving", isMoving);
   }
+  updateCompanionPositions();
+}
+
+function recordTrailPoint(trail, pos) {
+  if (!pos) return;
+  if (trail.length === 0) {
+    trail.unshift([pos[0], pos[1]]);
+    return;
+  }
+  const d = haversineMeters(trail[0][0], trail[0][1], pos[0], pos[1]);
+  if (d >= 2.5) {
+    trail.unshift([pos[0], pos[1]]);
+    if (trail.length > 220) trail.pop();
+  }
+}
+
+function getTrailPointAtDistance(trail, headPos, targetM, index) {
+  if (trail.length >= 2) {
+    let acc = 0;
+    let prev = headPos;
+    for (let i = 0; i < trail.length; i++) {
+      const cur = trail[i];
+      const seg = haversineMeters(prev[0], prev[1], cur[0], cur[1]);
+      if (acc + seg >= targetM && seg > 0.01) {
+        const ratio = (targetM - acc) / seg;
+        return [
+          prev[0] + (cur[0] - prev[0]) * ratio,
+          prev[1] + (cur[1] - prev[1]) * ratio,
+        ];
+      }
+      acc += seg;
+      prev = cur;
+    }
+  }
+  const dirSign = facingLeft ? 1 : -1;
+  return [
+    headPos[0] - 0.00004 * (index + 1),
+    headPos[1] + dirSign * 0.00012 * (index + 1),
+  ];
+}
+
+function makeCompanionIcon(monsterId, moving, flipLeft) {
+  const cls = ["companion-icon"];
+  if (moving) cls.push("companion-icon--moving");
+  if (flipLeft) cls.push("companion-icon--left");
+  return L.divIcon({
+    className: "",
+    html: `<div class="${cls.join(" ")}">${renderMonsterSvg(monsterId, "happy")}</div>`,
+    iconSize: [34, 34],
+    iconAnchor: [17, 28],
+  });
+}
+
+function clearCompanionMarkers() {
+  for (const entry of companionMarkers) {
+    entry.marker.remove();
+  }
+  companionMarkers = [];
+}
+
+function syncCompanions() {
+  if (!leafletMap || !getAppState) {
+    clearCompanionMarkers();
+    return;
+  }
+  const state = getAppState();
+  const isTrial = Boolean(state.trialMode);
+  const headPos = isTrial ? walkerPos : lastGpsPos;
+  if (!headPos) {
+    clearCompanionMarkers();
+    return;
+  }
+  const sampleCount = allSlopes.filter((s) => s.is_sample).length || 77;
+  const activeIds = getActiveCompanionIds(state, slopeById, sampleCount);
+  if (activeIds.length === 0) {
+    clearCompanionMarkers();
+    return;
+  }
+
+  const sameList =
+    companionMarkers.length === activeIds.length &&
+    companionMarkers.every((c, idx) => c.id === activeIds[idx]);
+
+  if (!sameList) {
+    clearCompanionMarkers();
+    const trail = isTrial ? walkerTrail : gpsTrail;
+    const flip = isTrial ? facingLeft : gpsFacingLeft;
+    companionMarkers = activeIds.map((id, idx) => {
+      const pos = getTrailPointAtDistance(trail, headPos, 15 * (idx + 1), idx);
+      const marker = L.marker(pos, {
+        icon: makeCompanionIcon(id, isTrial && isMoving, flip),
+        zIndexOffset: 290 - idx,
+        interactive: false,
+      }).addTo(leafletMap);
+      return { id, marker };
+    });
+  } else {
+    updateCompanionPositions();
+  }
+}
+
+function updateCompanionPositions() {
+  if (!leafletMap || !getAppState || companionMarkers.length === 0) return;
+  const state = getAppState();
+  const isTrial = Boolean(state.trialMode);
+  const headPos = isTrial ? walkerPos : lastGpsPos;
+  if (!headPos) return;
+  const trail = isTrial ? walkerTrail : gpsTrail;
+  const flip = isTrial ? facingLeft : gpsFacingLeft;
+  const moving = isTrial && isMoving;
+
+  companionMarkers.forEach((entry, idx) => {
+    const pos = getTrailPointAtDistance(trail, headPos, 15 * (idx + 1), idx);
+    entry.marker.setLatLng(pos);
+    const el = entry.marker.getElement();
+    const inner = el ? el.querySelector(".companion-icon") : null;
+    if (inner) {
+      inner.classList.toggle("companion-icon--moving", moving);
+      inner.classList.toggle("companion-icon--left", flip);
+    }
+  });
 }
 
 export function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -124,6 +262,7 @@ function minDistanceToSlope(slope, lat, lng) {
 
 export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
   allSlopes = slopes;
+  slopeById = new Map(slopes.map((s) => [s.id, s]));
   getAppState = getState;
   onSelectSlope = onSlopeClick;
   onNearbySample = onGpsMatch;
@@ -299,12 +438,29 @@ export function refreshMapStates() {
     }
   }
 
+  const sampleSlopes = allSlopes.filter((s) => s.is_sample);
+  const sampleCleared = sampleSlopes.filter((s) => clearedSet.has(s.id)).length;
+  const totalSamples = sampleSlopes.length || 77;
+
   const countEl = document.getElementById("clear-count");
   if (countEl) {
-    const sampleSlopes = allSlopes.filter((s) => s.is_sample);
-    const sampleCleared = sampleSlopes.filter((s) => clearedSet.has(s.id)).length;
-    countEl.textContent = `${sampleCleared}/${sampleSlopes.length}`;
+    countEl.textContent = `${sampleCleared}/${totalSamples}`;
   }
+
+  const rankBadgeEl = document.getElementById("map-rank-badge");
+  if (rankBadgeEl) {
+    const rankInfo = getRankInfo(sampleCleared, totalSamples);
+    rankBadgeEl.innerHTML = `<span class="map-rank-icon">${rankInfo.current.icon}</span><span class="map-rank-text">${rankInfo.current.labelHtml}</span>`;
+    rankBadgeEl.classList.toggle("map-rank-badge--master", rankInfo.current.isMaster);
+  }
+
+  const crownNow = isComplete(state.clearedIds, totalSamples);
+  if (crownNow !== lastCrownState) {
+    lastCrownState = crownNow;
+    if (walkerMarker) walkerMarker.setIcon(makeWalkerIcon());
+    if (playerMarker) playerMarker.setIcon(makeGpsWalkerIcon());
+  }
+  syncCompanions();
 }
 
 export function focusSlopeOnMap(slopeId) {
@@ -345,7 +501,9 @@ export function locateUserOnce(onFeedback) {
   if (getAppState && getAppState().trialMode) {
     stopWalking();
     walkerPos = [...INITIAL_WALKER_POS];
+    walkerTrail = [[...walkerPos]];
     updateWalkerVisual();
+    syncCompanions();
     if (leafletMap) {
       leafletMap.setView(walkerPos, 17, { animate: true });
     }
@@ -401,6 +559,7 @@ function handlePosition(lat, lng) {
     else if (dLng > 1e-6) gpsFacingLeft = false;
   }
   lastGpsPos = [lat, lng];
+  recordTrailPoint(gpsTrail, lastGpsPos);
 
   if (!playerMarker) {
     playerMarker = L.marker([lat, lng], {
@@ -422,6 +581,7 @@ function handlePosition(lat, lng) {
     if (!leafletMap.hasLayer(playerMarker)) {
       playerMarker.addTo(leafletMap);
     }
+    syncCompanions();
     checkProximity(lat, lng);
   }
 }
@@ -448,6 +608,7 @@ export function setTrialWalkerActive(isTrial) {
     if (!wasTrial || leafletMap.getZoom() < 17) {
       leafletMap.setView(walkerPos, 17, { animate: true });
     }
+    syncCompanions();
     checkProximity(walkerPos[0], walkerPos[1]);
   } else {
     stopWalking();
@@ -473,6 +634,7 @@ export function setTrialWalkerActive(isTrial) {
       const banner = document.getElementById("gps-banner");
       if (banner) banner.classList.add("hidden");
     }
+    syncCompanions();
   }
 }
 
@@ -572,6 +734,9 @@ function walkStep(now) {
     }
   }
 
+  if (moved) {
+    recordTrailPoint(walkerTrail, walkerPos);
+  }
   isMoving = moved && (heldDirs.size > 0 || walkTarget !== null);
   updateWalkerVisual();
 

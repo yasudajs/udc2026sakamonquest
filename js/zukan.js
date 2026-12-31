@@ -1,4 +1,10 @@
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
+import {
+  getRankInfo,
+  isComplete,
+  getMilestoneCompanions,
+  getActiveCompanionIds,
+} from "./rewards.js";
 
 let activeTab = "cards"; // "cards" | "monsters" | "all"
 let sortMode = "number"; // "number" | "name" | "place" | "cleared"
@@ -13,9 +19,16 @@ export function setZukanSort(mode) {
 
 export function renderZukanHtml(slopes, state) {
   const clearedSet = new Set(state.clearedIds);
+  const slopeById = new Map(slopes.map((s) => [s.id, s]));
   const samples = slopes
     .filter((s) => s.is_sample)
     .sort((a, b) => (a.map_number || 999) - (b.map_number || 999));
+
+  const totalSamples = samples.length || 77;
+  const clearedCount = samples.filter((s) => clearedSet.has(s.id)).length;
+  const rankInfo = getRankInfo(clearedCount, totalSamples);
+  const complete = isComplete(state.clearedIds, totalSamples);
+  const pct = Math.min(100, Math.round((clearedCount / totalSamples) * 100));
 
   const tabBtn = (id, labelHtml) => `
     <button type="button" class="tab-btn ${activeTab === id ? "tab-btn--active" : ""}"
@@ -26,13 +39,12 @@ export function renderZukanHtml(slopes, state) {
   if (activeTab === "cards") {
     bodyHtml = `
       <p style="font-size:0.9rem;color:#4b5563;margin:4px 0 12px;">
-        クリアした 坂の <ruby>物語<rt>ものがたり</rt></ruby>カードが よめるよ（${samples.filter((s) => clearedSet.has(s.id)).length}/${samples.length}）。
+        クリアした 坂の <ruby>物語<rt>ものがたり</rt></ruby>カードが よめるよ（${clearedCount}/${samples.length}）。
       </p>
       <div class="zukan-grid">
         ${samples
           .map((s) => {
             const unlocked = clearedSet.has(s.id);
-            const m = MONSTERS[s.monster_id];
             return `
               <button type="button" class="zukan-card ${unlocked ? "zukan-card--unlocked" : ""}"
                 data-act="${unlocked ? "open-card" : "zukan-locked"}" data-arg="${s.id}">
@@ -46,17 +58,64 @@ export function renderZukanHtml(slopes, state) {
           .join("")}
       </div>`;
   } else if (activeTab === "monsters") {
+    const milestoneComps = getMilestoneCompanions(state.clearedIds, slopeById);
+    const milestoneMonsterSet = new Set(milestoneComps.map((c) => c.monsterId));
+    const activeIds = getActiveCompanionIds(state, slopeById, totalSamples);
+    const activeSet = new Set(activeIds);
+
+    const companionBarHtml = complete
+      ? `<div class="zukan-companion-bar">
+           <div class="zukan-companion-head">
+             <strong>🐾 ちずを 一緒に あるく あいぼう（${activeIds.length}/4たい）</strong>
+             <button type="button" class="chip-btn" data-act="reset-companions">🔄 記念の4たいに もどす</button>
+           </div>
+           <div class="zukan-companion-slots">
+             ${activeIds
+               .map((id) => {
+                 const mon = MONSTERS[id];
+                 return mon
+                   ? `<span class="zukan-companion-chip">${renderMonsterSvg(mon.id, "happy")}<span>${mon.name}</span></span>`
+                   : "";
+               })
+               .join("")}
+           </div>
+           <p style="font-size:0.8rem;color:#166534;margin:6px 0 0;">
+             下の さかもんを タップして、すきな あいぼう（1〜4たい）に 入れかえられるよ！
+           </p>
+         </div>`
+      : `<p style="font-size:0.86rem;color:#4b5563;margin:4px 0 12px;">
+           なかまに なった さかもんたち だよ！（77たい ぜんぶ あつめると、すきな さかもんを あいぼうに えらべるようになるよ）
+         </p>`;
+
     bodyHtml = `
-      <p style="font-size:0.9rem;color:#4b5563;margin:4px 0 12px;">
-        なかまに なった さかもんたち だよ！
-      </p>
+      ${companionBarHtml}
       <div class="zukan-grid">
         ${samples
           .map((s) => {
             const unlocked = clearedSet.has(s.id);
             const m = MONSTERS[s.monster_id];
+            const isCompanion = complete
+              ? activeSet.has(s.monster_id)
+              : milestoneMonsterSet.has(s.monster_id);
+
+            const badgeHtml = isCompanion
+              ? `<div class="companion-tag">${complete ? "🐾 あいぼう中" : "🐾 記念あいぼう"}</div>`
+              : "";
+
+            if (complete && unlocked) {
+              return `
+                <button type="button" class="zukan-card zukan-card--unlocked ${isCompanion ? "zukan-card--companion" : ""}"
+                  data-act="toggle-companion" data-arg="${s.monster_id}">
+                  ${badgeHtml}
+                  ${renderMonsterSvg(s.monster_id, "happy")}
+                  <div style="font-weight:800;margin-top:4px;">${m.fullNameHtml}</div>
+                  <div style="font-size:0.78rem;color:#4b5563;margin-top:4px;">${m.desc}</div>
+                </button>`;
+            }
+
             return `
-              <div class="zukan-card ${unlocked ? "zukan-card--unlocked" : ""}">
+              <div class="zukan-card ${unlocked ? "zukan-card--unlocked" : ""} ${isCompanion ? "zukan-card--companion" : ""}">
+                ${badgeHtml}
                 ${renderMonsterSvg(s.monster_id, unlocked ? "happy" : "silhouette")}
                 <div style="font-weight:800;margin-top:4px;">
                   ${unlocked ? m.fullNameHtml : "？？？"}
@@ -126,10 +185,27 @@ export function renderZukanHtml(slopes, state) {
       </div>`;
   }
 
+  const masterBannerHtml = complete
+    ? `<div class="zukan-master-actions">
+         <button type="button" class="chip-btn chip-btn--active" data-act="open-ending">🎉 おいわい</button>
+         <button type="button" class="chip-btn chip-btn--zukan" data-act="open-certificate">📜 認定しょう</button>
+       </div>`
+    : "";
+
   return `
     <div class="modal-header">
       <h2 class="modal-title">📖 さかもん<ruby>図鑑<rt>ずかん</rt></ruby></h2>
       <button type="button" class="close-x" data-act="close-modal" aria-label="とじる">✕</button>
+    </div>
+    <div class="zukan-rank-header ${complete ? "zukan-rank-header--master" : ""}">
+      <div class="zukan-rank-top">
+        <span class="zukan-rank-name">${rankInfo.current.icon} ${rankInfo.current.labelHtml}</span>
+        <span class="zukan-rank-num">${clearedCount}/${totalSamples}</span>
+      </div>
+      <div class="progress-track" style="height:10px;">
+        <div class="progress-fill" style="width:${pct}%;background:${complete ? "#eab308" : "var(--primary)"};"></div>
+      </div>
+      ${masterBannerHtml}
     </div>
     <div class="card-tabs">
       ${tabBtn("cards", '<ruby>物語<rt>ものがたり</rt></ruby>カード')}

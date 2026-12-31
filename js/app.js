@@ -1,6 +1,20 @@
 import { loadState, saveState, resetCleared } from "./storage.js";
-import { setMuted, playTap } from "./sound.js";
+import { setMuted, playTap, playMilestone, playGrandFanfare } from "./sound.js";
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
+import {
+  MILESTONES,
+  getRankInfo,
+  isComplete,
+  getActiveCompanionIds,
+  getTotalLengthKmText,
+  getCertificateMonsterIds,
+  renderRankModalHtml,
+  renderMilestoneModalHtml,
+  renderEndingModalHtml,
+  renderCertificateModalHtml,
+  drawCertificateCanvas,
+  downloadCertificatePng,
+} from "./rewards.js";
 import {
   initMap,
   refreshMapStates,
@@ -31,6 +45,7 @@ let slopes = [];
 let slopeById = new Map();
 let deferredInstallPrompt = null;
 let shareFeedbackTimer = null;
+let certDrawTimer = null;
 const monsterIdBySlopeId = new Map(
   Object.values(MONSTERS).map((m) => [m.slopeId, m.id])
 );
@@ -69,6 +84,62 @@ function renderTitleMonstersPreview() {
   preview.innerHTML = displayIds
     .map((id) => renderMonsterSvg(id, "happy"))
     .join("");
+}
+
+function renderTitleRewards() {
+  const hero = document.querySelector(".title-hero");
+  const rankBadge = document.getElementById("title-rank-badge");
+  const completeActions = document.getElementById("title-complete-actions");
+  if (!rankBadge || !completeActions) return;
+
+  const sampleSlopes = slopes.filter((s) => s.is_sample);
+  const totalSamples = sampleSlopes.length || 77;
+  const clearedCount = sampleSlopes.filter((s) =>
+    appState.clearedIds.includes(s.id)
+  ).length;
+  const complete = isComplete(appState.clearedIds, totalSamples);
+  const rankInfo = getRankInfo(clearedCount, totalSamples);
+
+  if (hero) {
+    hero.classList.toggle("title-hero--master", complete);
+  }
+
+  if (clearedCount === 0) {
+    rankBadge.classList.add("hidden");
+    rankBadge.innerHTML = "";
+  } else {
+    rankBadge.classList.remove("hidden");
+    rankBadge.classList.toggle("title-rank-badge--master", complete);
+    rankBadge.innerHTML = `${rankInfo.current.icon} ${rankInfo.current.labelHtml}（${clearedCount}/${totalSamples}）`;
+  }
+
+  completeActions.classList.toggle("hidden", !complete);
+}
+
+function toggleMonsterSelection(currentIds, monsterId, maxCount = 4) {
+  if (!MONSTERS[monsterId]) return currentIds;
+  const idx = currentIds.indexOf(monsterId);
+  if (idx >= 0) {
+    if (currentIds.length <= 1) return currentIds;
+    return currentIds.filter((id) => id !== monsterId);
+  }
+  const next = currentIds.length >= maxCount ? currentIds.slice(1) : [...currentIds];
+  next.push(monsterId);
+  return next;
+}
+
+function renderCertificatePreview() {
+  const canvas = document.getElementById("cert-canvas");
+  if (!canvas) return;
+  const totalSlopes = slopes.filter((s) => s.is_sample).length || 77;
+  const monsterIds = getCertificateMonsterIds(appState, slopeById);
+  drawCertificateCanvas(canvas, {
+    playerName: appState.playerName,
+    completedAt: appState.completedAt,
+    monsterIds,
+    totalSlopes,
+    totalLengthKmText: getTotalLengthKmText(slopes),
+  });
 }
 
 const screenTitle = document.getElementById("screen-title");
@@ -119,6 +190,7 @@ function showScreen(name, options = {}) {
   screenMap.classList.toggle("screen--active", name === "map");
   if (name === "title") {
     renderTitleMonstersPreview();
+    renderTitleRewards();
   } else if (name === "map") {
     initMap({
       slopes,
@@ -368,10 +440,51 @@ function handleStartGame(slopeId) {
       container: modalContent,
       slope,
       onComplete: (completedSlope, extra) => {
-        if (!appState.clearedIds.includes(completedSlope.id)) {
+        const isFirstClear = !appState.clearedIds.includes(completedSlope.id);
+        if (isFirstClear) {
           appState.clearedIds.push(completedSlope.id);
+          const sampleSlopes = slopes.filter((s) => s.is_sample);
+          const totalSamples = sampleSlopes.length || 77;
+          const clearedCount = sampleSlopes.filter((s) =>
+            appState.clearedIds.includes(s.id)
+          ).length;
+
+          if (isComplete(appState.clearedIds, totalSamples) && !appState.completedAt) {
+            appState.completedAt = new Date().toISOString();
+          }
           saveState(appState);
           refreshMapStates();
+          renderTitleRewards();
+
+          if (clearedCount === totalSamples) {
+            playGrandFanfare();
+            openModal(
+              renderEndingModalHtml(appState, slopes, slopeById, {
+                newlyCompleted: true,
+                lastSlopeId: completedSlope.id,
+              })
+            );
+            return;
+          }
+          if (MILESTONES.includes(clearedCount)) {
+            const rankInfo = getRankInfo(clearedCount, totalSamples);
+            const activeIds = getActiveCompanionIds(
+              appState,
+              slopeById,
+              totalSamples
+            );
+            playMilestone();
+            openModal(
+              renderMilestoneModalHtml({
+                milestone: clearedCount,
+                rank: rankInfo.current,
+                slope: completedSlope,
+                monster: MONSTERS[completedSlope.monster_id],
+                companionCount: activeIds.length,
+              })
+            );
+            return;
+          }
         }
         openModal(renderResultHtml(completedSlope, extra));
       },
@@ -466,6 +579,8 @@ function handleAction(act, arg) {
     case "confirm-reset":
       resetCleared(appState);
       refreshMapStates();
+      renderTitleMonstersPreview();
+      renderTitleRewards();
       closeSlopeSheet();
       closeModal();
       break;
@@ -534,6 +649,57 @@ function handleAction(act, arg) {
       openModal(renderZukanHtml(slopes, appState));
       break;
 
+    case "open-rank":
+      openModal(renderRankModalHtml(appState, slopes, slopeById));
+      break;
+
+    case "open-ending":
+      playGrandFanfare();
+      openModal(
+        renderEndingModalHtml(appState, slopes, slopeById, {
+          newlyCompleted: false,
+        })
+      );
+      break;
+
+    case "open-certificate":
+      openModal(renderCertificateModalHtml(appState, slopes, slopeById));
+      renderCertificatePreview();
+      break;
+
+    case "cert-toggle-monster": {
+      const current = getCertificateMonsterIds(appState, slopeById);
+      appState.certificateMonsters = toggleMonsterSelection(current, arg, 4);
+      saveState(appState);
+      openModal(renderCertificateModalHtml(appState, slopes, slopeById));
+      renderCertificatePreview();
+      break;
+    }
+
+    case "download-certificate": {
+      const canvas = document.getElementById("cert-canvas");
+      downloadCertificatePng(canvas);
+      break;
+    }
+
+    case "toggle-companion": {
+      const totalSamples = slopes.filter((s) => s.is_sample).length || 77;
+      if (!isComplete(appState.clearedIds, totalSamples)) break;
+      const current = getActiveCompanionIds(appState, slopeById, totalSamples);
+      appState.customCompanions = toggleMonsterSelection(current, arg, 4);
+      saveState(appState);
+      refreshMapStates();
+      openModal(renderZukanHtml(slopes, appState));
+      break;
+    }
+
+    case "reset-companions":
+      appState.customCompanions = null;
+      saveState(appState);
+      refreshMapStates();
+      openModal(renderZukanHtml(slopes, appState));
+      break;
+
     case "zukan-tab":
       setZukanTab(arg);
       openModal(renderZukanHtml(slopes, appState));
@@ -598,11 +764,24 @@ async function bootstrap() {
     handleAction(act, arg);
   });
 
+  modalContent.addEventListener("input", (e) => {
+    const target = e.target;
+    if (!target || target.id !== "cert-name-input") return;
+    appState.playerName = target.value;
+    saveState(appState);
+    if (certDrawTimer) clearTimeout(certDrawTimer);
+    certDrawTimer = setTimeout(() => {
+      certDrawTimer = null;
+      renderCertificatePreview();
+    }, 150);
+  });
+
   try {
     const res = await fetch("./data/slopes.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     slopes = await res.json();
     slopeById = new Map(slopes.map((s) => [s.id, s]));
+    renderTitleRewards();
   } catch (err) {
     openModal(
       renderErrorHtml(

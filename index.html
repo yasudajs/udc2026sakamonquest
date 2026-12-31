@@ -42,7 +42,16 @@
           <span class="title-sub">〜<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>の<ruby>大冒険<rt>だいぼうけん</rt></ruby>〜</span>
         </h1>
         <p class="title-catch">「<ruby>歩<rt>ある</rt></ruby>いて、<ruby>遊<rt>あそ</rt></ruby>んで、<ruby>知<rt>し</rt></ruby>る。<ruby>長崎<rt>ながさき</rt></ruby>の<ruby>坂<rt>さか</rt></ruby>。」</p>
+        <div id="title-rank-badge" class="title-rank-badge hidden"></div>
         <div id="title-monsters-preview" class="title-monsters-preview" aria-hidden="true"></div>
+        <div id="title-complete-actions" class="title-complete-actions hidden">
+          <button type="button" class="btn btn--green btn--lg" data-act="open-certificate">
+            📜 <ruby>認定<rt>にんてい</rt></ruby>しょうを つくる
+          </button>
+          <button type="button" class="btn btn--ghost btn--lg" data-act="open-ending">
+            🎉 エンディングを みる
+          </button>
+        </div>
         <div class="title-actions">
           <button type="button" class="btn btn--primary btn--xl" data-act="start-adventure">
             <span class="btn-label"><ruby>冒険<rt>ぼうけん</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<br><small class="btn-sub">GPSを<ruby>使<rt>つか</rt></ruby>う</small></span>
@@ -121,6 +130,9 @@
           <button type="button" class="dpad-btn" data-dir="down" aria-label="したへ 歩く">▼</button>
           <div class="dpad-spacer"></div>
         </div>
+
+        <!-- 称号バッジ（地図切り替えスイッチの上） -->
+        <button type="button" id="map-rank-badge" class="map-rank-badge" data-act="open-rank" aria-label="しょうごうと あいぼう"></button>
 
         <!-- 地図 / 航空写真 切り替えスイッチ -->
         <div id="map-type-switch" class="map-type-switch" role="group" aria-label="ちずの表示きりかえ">
