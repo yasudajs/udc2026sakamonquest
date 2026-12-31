@@ -1886,6 +1886,36 @@ rt {
   position: relative;
 }
 
+.zukan-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+  min-height: 20px;
+}
+
+.zukan-card-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #6b7280;
+}
+
+.zukan-card-order {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.zukan-card-order--milestone {
+  background: #fef08a;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
 .zukan-card--companion {
   border-color: #f59e0b;
   background: #fffbeb;

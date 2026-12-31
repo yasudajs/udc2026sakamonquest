@@ -1,10 +1,21 @@
 import { MONSTERS, renderMonsterSvg } from "./monsters.js";
 import {
+  MILESTONES,
   getRankInfo,
   isComplete,
   getMilestoneCompanions,
   getActiveCompanionIds,
 } from "./rewards.js";
+
+const MILESTONE_SET = new Set(MILESTONES);
+
+function renderCardMetaHtml(slope, clearedOrder) {
+  const numHtml = `<span class="zukan-card-num">#${slope.map_number}</span>`;
+  const orderHtml = clearedOrder
+    ? `<span class="zukan-card-order ${MILESTONE_SET.has(clearedOrder) ? "zukan-card-order--milestone" : ""}">${clearedOrder}ばんめ</span>`
+    : "";
+  return `<div class="zukan-card-meta">${numHtml}${orderHtml}</div>`;
+}
 
 let activeTab = "cards"; // "cards" | "monsters" | "all"
 let sortMode = "number"; // "number" | "name" | "place" | "cleared"
@@ -19,6 +30,9 @@ export function setZukanSort(mode) {
 
 export function renderZukanHtml(slopes, state) {
   const clearedSet = new Set(state.clearedIds);
+  const clearedOrderById = new Map(
+    state.clearedIds.map((id, idx) => [id, idx + 1])
+  );
   const slopeById = new Map(slopes.map((s) => [s.id, s]));
   const samples = slopes
     .filter((s) => s.is_sample)
@@ -45,9 +59,11 @@ export function renderZukanHtml(slopes, state) {
         ${samples
           .map((s) => {
             const unlocked = clearedSet.has(s.id);
+            const order = clearedOrderById.get(s.id);
             return `
               <button type="button" class="zukan-card ${unlocked ? "zukan-card--unlocked" : ""}"
                 data-act="${unlocked ? "open-card" : "zukan-locked"}" data-arg="${s.id}">
+                ${renderCardMetaHtml(s, order)}
                 ${renderMonsterSvg(s.monster_id, unlocked ? "happy" : "silhouette")}
                 <div style="font-weight:800;margin-top:4px;">
                   ${unlocked ? `<ruby>${s.name}<rt>${s.furigana}</rt></ruby>` : `？？？の坂`}
@@ -93,6 +109,7 @@ export function renderZukanHtml(slopes, state) {
         ${samples
           .map((s) => {
             const unlocked = clearedSet.has(s.id);
+            const order = clearedOrderById.get(s.id);
             const m = MONSTERS[s.monster_id];
             const isCompanion = complete
               ? activeSet.has(s.monster_id)
@@ -106,6 +123,7 @@ export function renderZukanHtml(slopes, state) {
               return `
                 <button type="button" class="zukan-card zukan-card--unlocked ${isCompanion ? "zukan-card--companion" : ""}"
                   data-act="toggle-companion" data-arg="${s.monster_id}">
+                  ${renderCardMetaHtml(s, order)}
                   ${badgeHtml}
                   ${renderMonsterSvg(s.monster_id, "happy")}
                   <div style="font-weight:800;margin-top:4px;">${m.fullNameHtml}</div>
@@ -115,6 +133,7 @@ export function renderZukanHtml(slopes, state) {
 
             return `
               <div class="zukan-card ${unlocked ? "zukan-card--unlocked" : ""} ${isCompanion ? "zukan-card--companion" : ""}">
+                ${renderCardMetaHtml(s, order)}
                 ${badgeHtml}
                 ${renderMonsterSvg(s.monster_id, unlocked ? "happy" : "silhouette")}
                 <div style="font-weight:800;margin-top:4px;">
