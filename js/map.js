@@ -141,9 +141,9 @@ function computeCompanionPositions(trail, headPos, count, flipLeft) {
   let cursor = { x: pts[0].x, y: pts[0].y };
 
   for (let i = 0; i < count; i++) {
-    const rx = i === 0 ? 42 : 34;
-    const ryUp = i === 0 ? 50 : 36;
-    const ryDown = i === 0 ? 40 : 36;
+    const rx = i === 0 ? 30 : 25;
+    const ryUp = i === 0 ? 38 : 28;
+    const ryDown = i === 0 ? 30 : 26;
 
     // 現在の進行方向から必要クリアランスを計算
     let dir = lastDir;
