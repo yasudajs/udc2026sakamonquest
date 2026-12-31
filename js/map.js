@@ -116,29 +116,82 @@ function recordTrailPoint(trail, pos) {
   }
 }
 
-function getTrailPointAtDistance(trail, headPos, targetM, index) {
-  if (trail.length >= 2) {
-    let acc = 0;
-    let prev = headPos;
-    for (let i = 0; i < trail.length; i++) {
-      const cur = trail[i];
-      const seg = haversineMeters(prev[0], prev[1], cur[0], cur[1]);
-      if (acc + seg >= targetM && seg > 0.01) {
-        const ratio = (targetM - acc) / seg;
-        return [
-          prev[0] + (cur[0] - prev[0]) * ratio,
-          prev[1] + (cur[1] - prev[1]) * ratio,
-        ];
-      }
-      acc += seg;
-      prev = cur;
+function computeCompanionPositions(trail, headPos, count, flipLeft) {
+  if (!leafletMap || count <= 0) return [];
+  const headPt = leafletMap.latLngToLayerPoint(headPos);
+  const pts = [headPt];
+  for (const p of trail) {
+    const lp = leafletMap.latLngToLayerPoint(p);
+    const prev = pts[pts.length - 1];
+    if (Math.hypot(lp.x - prev.x, lp.y - prev.y) >= 0.5) {
+      pts.push(lp);
     }
   }
-  const dirSign = facingLeft ? 1 : -1;
-  return [
-    headPos[0] - 0.00004 * (index + 1),
-    headPos[1] + dirSign * 0.00012 * (index + 1),
-  ];
+
+  let lastDir = { x: flipLeft ? 1 : -1, y: 0 };
+  if (pts.length >= 2) {
+    const dx = pts[1].x - pts[0].x;
+    const dy = pts[1].y - pts[0].y;
+    const len = Math.hypot(dx, dy);
+    if (len > 0.01) lastDir = { x: dx / len, y: dy / len };
+  }
+
+  const results = [];
+  let segIdx = 0;
+  let cursor = { x: pts[0].x, y: pts[0].y };
+
+  for (let i = 0; i < count; i++) {
+    const rx = i === 0 ? 42 : 34;
+    const ryUp = i === 0 ? 50 : 36;
+    const ryDown = i === 0 ? 40 : 36;
+
+    // 現在の進行方向から必要クリアランスを計算
+    let dir = lastDir;
+    if (segIdx < pts.length - 1) {
+      const dx = pts[segIdx + 1].x - cursor.x;
+      const dy = pts[segIdx + 1].y - cursor.y;
+      const len = Math.hypot(dx, dy);
+      if (len > 0.01) {
+        dir = { x: dx / len, y: dy / len };
+        lastDir = dir;
+      }
+    }
+    const ry = dir.y < 0 ? ryUp : ryDown;
+    let remaining = 1 / Math.hypot(dir.x / rx, dir.y / ry);
+
+    while (segIdx < pts.length - 1) {
+      const nextPt = pts[segIdx + 1];
+      const dx = nextPt.x - cursor.x;
+      const dy = nextPt.y - cursor.y;
+      const segLen = Math.hypot(dx, dy);
+      if (segLen >= remaining && segLen > 0.01) {
+        const ux = dx / segLen;
+        const uy = dy / segLen;
+        lastDir = { x: ux, y: uy };
+        cursor = { x: cursor.x + ux * remaining, y: cursor.y + uy * remaining };
+        remaining = 0;
+        break;
+      }
+      if (segLen > 0.01) {
+        lastDir = { x: dx / segLen, y: dy / segLen };
+      }
+      remaining -= segLen;
+      segIdx++;
+      cursor = { x: nextPt.x, y: nextPt.y };
+    }
+
+    if (remaining > 0) {
+      cursor = {
+        x: cursor.x + lastDir.x * remaining,
+        y: cursor.y + lastDir.y * remaining,
+      };
+    }
+
+    const ll = leafletMap.layerPointToLatLng(L.point(cursor.x, cursor.y));
+    results.push([ll.lat, ll.lng]);
+  }
+
+  return results;
 }
 
 function makeCompanionIcon(monsterId, moving, flipLeft) {
@@ -187,11 +240,13 @@ function syncCompanions() {
     clearCompanionMarkers();
     const trail = isTrial ? walkerTrail : gpsTrail;
     const flip = isTrial ? facingLeft : gpsFacingLeft;
+    const positions = computeCompanionPositions(trail, headPos, activeIds.length, flip);
     companionMarkers = activeIds.map((id, idx) => {
-      const pos = getTrailPointAtDistance(trail, headPos, 15 * (idx + 1), idx);
+      const pos = positions[idx] || headPos;
+      const zOffset = pos[0] < headPos[0] ? 305 + idx : 290 - idx;
       const marker = L.marker(pos, {
         icon: makeCompanionIcon(id, isTrial && isMoving, flip),
-        zIndexOffset: 290 - idx,
+        zIndexOffset: zOffset,
         interactive: false,
       }).addTo(leafletMap);
       return { id, marker };
@@ -210,10 +265,12 @@ function updateCompanionPositions() {
   const trail = isTrial ? walkerTrail : gpsTrail;
   const flip = isTrial ? facingLeft : gpsFacingLeft;
   const moving = isTrial && isMoving;
+  const positions = computeCompanionPositions(trail, headPos, companionMarkers.length, flip);
 
   companionMarkers.forEach((entry, idx) => {
-    const pos = getTrailPointAtDistance(trail, headPos, 15 * (idx + 1), idx);
+    const pos = positions[idx] || headPos;
     entry.marker.setLatLng(pos);
+    entry.marker.setZIndexOffset(pos[0] < headPos[0] ? 305 + idx : 290 - idx);
     const el = entry.marker.getElement();
     const inner = el ? el.querySelector(".companion-icon") : null;
     if (inner) {
@@ -313,6 +370,10 @@ export function initMap({ slopes, getState, onSlopeClick, onGpsMatch }) {
   leafletMap.on("click", (e) => {
     if (!getAppState || !getAppState().trialMode) return;
     startWalkTo(e.latlng.lat, e.latlng.lng);
+  });
+
+  leafletMap.on("zoomend", () => {
+    updateCompanionPositions();
   });
 
   bindWalkerControls();
