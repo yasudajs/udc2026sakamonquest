@@ -57,6 +57,8 @@ export function startMirusunGame({ stage, finish }) {
     const fb = stage.querySelector("#mr-fb");
 
     if (chosen === r.lower) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= ROUNDS.length) {
@@ -78,6 +80,8 @@ export function startMirusunGame({ stage, finish }) {
         }, 550);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = `おしい！「${r.upper}」と ペアの 小文字を さがしてね！`;
     }

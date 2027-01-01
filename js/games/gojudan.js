@@ -67,6 +67,8 @@ export function startGojudanGame({ stage, finish }) {
     const fb = stage.querySelector("#gj-fb");
 
     if (chosen === s.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= STAGES.length) {
@@ -88,6 +90,8 @@ export function startGojudanGame({ stage, finish }) {
         }, 550);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "おしい！ゆっくり たしざん してみてね！";
     }

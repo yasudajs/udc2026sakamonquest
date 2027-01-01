@@ -1,4 +1,4 @@
-import { playGood, playTryAgain } from "../sound.js";
+import { playGood, playTap, playTryAgain } from "../sound.js";
 
 const QUIZZES = [
   {
@@ -37,11 +37,11 @@ export function startIdoidoGame({ stage, finish }) {
           <strong>Q${idx + 1}.</strong> ${item.q}
         </div>
         <div class="game-feedback" id="id-fb">これだ！と おもう ものを タップしてね。</div>
-        <div class="choice-list">
+        <div class="stack-actions">
           ${item.choices
             .map(
               (c, i) => `
-              <button type="button" class="choice-btn" data-qchoice="${i}">
+              <button type="button" class="btn btn--primary btn--lg" data-qchoice="${i}" style="min-height:56px;">
                 ${c}
               </button>`
             )
@@ -54,11 +54,14 @@ export function startIdoidoGame({ stage, finish }) {
   function onStageClick(e) {
     const btn = e.target.closest("[data-qchoice]");
     if (!btn || locked) return;
+    playTap();
     const chosen = parseInt(btn.dataset.qchoice, 10);
     const item = QUIZZES[idx];
     const fb = stage.querySelector("#id-fb");
 
     if (chosen === item.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       locked = true;
       playGood();
       if (fb) fb.textContent = "せいかい！！よく しっているね！";
@@ -72,6 +75,8 @@ export function startIdoidoGame({ stage, finish }) {
         }
       }, 800);
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = item.hint;
     }

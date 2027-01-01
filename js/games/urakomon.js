@@ -121,6 +121,9 @@ export function startUrakomonGame({ stage, finish }) {
     const fb = stage.querySelector("#uk-fb");
 
     if (ans === targetCount) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
+      isShowing = true;
       playGood();
       roundIdx += 1;
       if (roundIdx >= ROUNDS.length) {
@@ -142,6 +145,8 @@ export function startUrakomonGame({ stage, finish }) {
         }, 650);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "おしい！「👀 もういちど 見る」で たしかめてみてね！";
     }

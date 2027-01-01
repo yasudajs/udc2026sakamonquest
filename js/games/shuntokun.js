@@ -67,6 +67,8 @@ export function startShuntokunGame({ stage, finish }) {
     const fb = stage.querySelector("#st-fb");
 
     if (chosen === item.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= QUIZZES.length) {
@@ -88,6 +90,8 @@ export function startShuntokunGame({ stage, finish }) {
         }, 600);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "おしい！もういちど かんがえてみてね！";
     }

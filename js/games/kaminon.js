@@ -59,6 +59,8 @@ export function startKaminonGame({ stage, finish }) {
     const fb = stage.querySelector("#km-fb");
 
     if (dir === "up") {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= STOPS.length) {

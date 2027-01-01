@@ -72,6 +72,8 @@ export function startShokuninGame({ stage, finish }) {
     const fb = stage.querySelector("#sk-fb");
 
     if (chosen === r.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= ROUNDS.length) {
@@ -93,6 +95,8 @@ export function startShokuninGame({ stage, finish }) {
         }, 550);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = `おしい！「${r.job}」が お仕事で つかう 道具を えらんでね！`;
     }

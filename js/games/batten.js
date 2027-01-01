@@ -68,6 +68,8 @@ export function startBattenGame({ stage, finish }) {
     const fb = stage.querySelector("#bt-fb");
 
     if (chosen === item.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= QUIZZES.length) {
@@ -89,6 +91,8 @@ export function startBattenGame({ stage, finish }) {
         }, 600);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "おしいばい！もういちど かんがえてみてね！";
     }

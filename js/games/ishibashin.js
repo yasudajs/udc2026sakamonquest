@@ -72,6 +72,8 @@ export function startIshibashinGame({ stage, finish }) {
     const fb = stage.querySelector("#ib-fb");
 
     if (chosen === q.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= QUIZZES.length) {
@@ -93,6 +95,8 @@ export function startIshibashinGame({ stage, finish }) {
         }, 600);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "おしい！ヒントを よく 読んで もういちど えらんでね！";
     }

@@ -52,6 +52,8 @@ export function startIchibanGame({ stage, finish }) {
     const fb = stage.querySelector("#ib-fb");
 
     if (chosen === need) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= TOTAL_CUSTOMERS) {
@@ -73,6 +75,8 @@ export function startIchibanGame({ stage, finish }) {
         }, 500);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = `おっと！おきゃくさんは「${need}」が ほしいみたいだよ！`;
     }

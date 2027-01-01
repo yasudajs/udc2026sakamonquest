@@ -118,6 +118,9 @@ export function startSasayanGame({ stage, finish }) {
     const fb = stage.querySelector("#ss-fb");
 
     if (chosen === QUESTIONS[qIndex].word) {
+      choiceBtn.classList.remove("btn--primary", "btn--ghost");
+      choiceBtn.classList.add("btn--green");
+      isPlaying = true;
       playGood();
       qIndex += 1;
       if (qIndex >= QUESTIONS.length) {
@@ -135,6 +138,8 @@ export function startSasayanGame({ stage, finish }) {
         }, 650);
       }
     } else {
+      choiceBtn.classList.remove("btn--primary");
+      choiceBtn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "あれれ？もういちど よく 聞いて えらんでみてね！";
     }

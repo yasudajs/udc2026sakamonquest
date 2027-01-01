@@ -77,6 +77,8 @@ export function startUchizakanGame({ stage, finish }) {
     const fb = stage.querySelector("#uz-fb");
 
     if (chosen === r.answer) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= ROUNDS.length) {
@@ -98,6 +100,8 @@ export function startUchizakanGame({ stage, finish }) {
         }, 500);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = "安全第一！おきゃくさんを まもる 行動を えらんでね！";
     }
