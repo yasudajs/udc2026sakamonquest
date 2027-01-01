@@ -3,13 +3,24 @@ import { playGood, playTap, playTryAgain } from "../sound.js";
 const TOTAL_STEPS = 6;
 const STEP_M = 12;
 const TOTAL_DIST = TOTAL_STEPS * STEP_M;
-const TIME_LIMIT = 15;
+const TIME_LIMIT = 10;
+
+function buildLanes(safe) {
+  const obs =
+    Math.random() < 0.5
+      ? [{ icon: "🪨", text: "いし" }, { icon: "💧", text: "みずたまり" }]
+      : [{ icon: "💧", text: "みずたまり" }, { icon: "🪨", text: "いし" }];
+  let oi = 0;
+  return [0, 1, 2].map((col) =>
+    col === safe ? { safe: true } : { safe: false, ...obs[oi++] }
+  );
+}
 
 export function startChikokunGame({ stage, finish }) {
   let step = 0;
   let timeLeft = TIME_LIMIT;
-  let obstacleCol = Math.floor(Math.random() * 3);
-  let obstacleKind = "🪨 いし";
+  let safeCol = Math.floor(Math.random() * 3);
+  let laneItems = buildLanes(safeCol);
   let paused = false;
   let done = false;
   let timerId = null;
@@ -26,14 +37,14 @@ export function startChikokunGame({ stage, finish }) {
       return;
     }
     const labels = ["左", "中", "右"];
-    lanes.innerHTML = [0, 1, 2]
-      .map((col) => {
-        const isObs = col === obstacleCol;
+    lanes.innerHTML = laneItems
+      .map((item, col) => {
+        const isSafe = item.safe;
         return `
-          <button type="button" class="btn ${isObs ? "btn--ghost" : "btn--green"} btn--lg"
+          <button type="button" class="btn ${isSafe ? "btn--green" : "btn--ghost"} btn--lg"
             data-lane="${col}" style="min-height:86px;flex-direction:column;gap:4px;">
-            <span style="font-size:1.5rem;">${isObs ? obstacleKind.split(" ")[0] : "🏃"}</span>
-            <span style="font-size:0.9rem;">${isObs ? obstacleKind.split(" ")[1] : `${labels[col]}をはしる`}</span>
+            <span style="font-size:1.5rem;">${isSafe ? "🏃" : item.icon}</span>
+            <span style="font-size:0.9rem;">${isSafe ? `${labels[col]}をはしる` : item.text}</span>
           </button>`;
       })
       .join("");
@@ -94,7 +105,7 @@ export function startChikokunGame({ stage, finish }) {
     const col = Number(btn.dataset.lane);
     const fb = stage.querySelector("#ck-fb");
 
-    if (col !== obstacleCol) {
+    if (col === safeCol) {
       playGood();
       step += 1;
       const dist = step * STEP_M;
@@ -112,8 +123,9 @@ export function startChikokunGame({ stage, finish }) {
           700
         );
       } else {
-        obstacleCol = Math.floor(Math.random() * 3);
-        obstacleKind = Math.random() < 0.5 ? "🪨 いし" : "💧 みずたまり";
+        const nextCols = [0, 1, 2].filter((c) => c !== safeCol);
+        safeCol = nextCols[Math.floor(Math.random() * nextCols.length)];
+        laneItems = buildLanes(safeCol);
         renderLanes();
         if (fb) fb.textContent = `ナイスダッシュ！あと ${TOTAL_DIST - dist}m！`;
       }
