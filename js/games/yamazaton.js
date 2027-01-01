@@ -12,6 +12,7 @@ export function startYamazatonGame({ stage, finish }) {
   function renderGrid() {
     const grid = stage.querySelector("#ym-grid");
     if (!grid) return;
+    const colStarts = [2, 4, 1, 3, 5];
     grid.innerHTML = levels
       .map((lv, i) => {
         const icon = lv === 0 ? "🌳" : lv === 1 ? "💧" : "🌸";
@@ -19,7 +20,7 @@ export function startYamazatonGame({ stage, finish }) {
         const cls = lv === 2 ? "btn--green" : lv === 1 ? "btn--primary" : "btn--ghost";
         return `
           <button type="button" class="btn ${cls} btn--lg" data-grp="${i}" ${lv === 2 ? "disabled" : ""}
-            style="min-height:78px;flex-direction:column;gap:4px;">
+            style="grid-column:${colStarts[i]} / span 2;min-height:78px;flex-direction:column;gap:4px;">
             <span style="font-size:1.5rem;">${icon}</span>
             <span style="font-size:0.82rem;">${text}</span>
           </button>`;
@@ -37,7 +38,7 @@ export function startYamazatonGame({ stage, finish }) {
         <div id="ym-bar" class="progress-fill" style="width:0%;background:#db2777;"></div>
       </div>
       <div class="game-feedback" id="ym-fb">「🌳 10本」を 2かいずつ タップして 50本の 桜を 咲かせよう！</div>
-      <div id="ym-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+      <div id="ym-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;"></div>
     </div>
   `;
 
