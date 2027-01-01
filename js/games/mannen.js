@@ -26,10 +26,10 @@ export function startMannenGame({ stage, finish }) {
 
   function renderPrompt() {
     renderProgress();
-    const reqEl = stage.querySelector("#mn-req");
-    if (reqEl) {
-      reqEl.textContent = current.text;
-      reqEl.style.opacity = "1";
+    const reqTextEl = stage.querySelector("#mn-req-text");
+    if (reqTextEl) {
+      reqTextEl.textContent = current.text;
+      reqTextEl.style.opacity = "1";
     }
   }
 
@@ -42,7 +42,7 @@ export function startMannenGame({ stage, finish }) {
       <div class="progress-track">
         <div id="mn-bar" class="progress-fill" style="width:0%;background:#d97706;"></div>
       </div>
-      <div class="speech-box" id="mn-req" style="text-align:center;font-size:1.3rem;font-weight:800;"></div>
+      <div class="speech-box" id="mn-req" style="text-align:center;font-size:1.3rem;font-weight:800;"><span id="mn-req-text"></span></div>
       <div class="game-feedback" id="mn-fb">「つるは千年、かめは万年」！ただしい ほうを タップしよう！</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <button type="button" class="btn btn--primary btn--xl" data-yr="1000" style="min-height:80px;font-size:1.1rem;">
@@ -77,8 +77,8 @@ export function startMannenGame({ stage, finish }) {
         );
       } else {
         renderProgress();
-        const reqEl = stage.querySelector("#mn-req");
-        if (reqEl) reqEl.style.opacity = "0";
+        const reqTextEl = stage.querySelector("#mn-req-text");
+        if (reqTextEl) reqTextEl.style.opacity = "0";
         if (fb) fb.textContent = `めでたい！（${count}/${TOTAL_ROUNDS}）つぎも いこう！`;
         nextTimer = setTimeout(() => {
           nextTimer = null;
