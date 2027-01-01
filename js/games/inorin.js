@@ -16,6 +16,7 @@ export function startInorinGame({ stage, finish }) {
   let isPlaying = true;
   let done = false;
   const timers = new Set();
+  const flashTimers = new Map();
 
   function addTimer(fn, ms) {
     const id = setTimeout(() => {
@@ -29,6 +30,7 @@ export function startInorinGame({ stage, finish }) {
   function clearAllTimers() {
     for (const id of timers) clearTimeout(id);
     timers.clear();
+    flashTimers.clear();
   }
 
   function flashButton(id) {
@@ -36,10 +38,17 @@ export function startInorinGame({ stage, finish }) {
     const inst = INSTRUMENTS.find((x) => x.id === id);
     if (inst) playTone(inst.freq, 0.24, "triangle", 0.16);
     if (!btn) return;
+    const prevTimer = flashTimers.get(id);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+      timers.delete(prevTimer);
+    }
     btn.className = "btn btn--green btn--lg";
-    addTimer(() => {
+    const timerId = addTimer(() => {
+      flashTimers.delete(id);
       if (!done) btn.className = "btn btn--primary btn--lg";
     }, 340);
+    flashTimers.set(id, timerId);
   }
 
   function playSequence() {
@@ -50,6 +59,7 @@ export function startInorinGame({ stage, finish }) {
     if (fb) fb.textContent = "おてほんの じゅんばんを よく 聞いてね…";
     stage.querySelectorAll("[data-inst]").forEach((b) => {
       b.disabled = true;
+      b.className = "btn btn--primary btn--lg";
     });
 
     seq.forEach((id, i) => {
@@ -118,8 +128,7 @@ export function startInorinGame({ stage, finish }) {
     if (!btn || isPlaying) return;
 
     const chosen = btn.dataset.inst;
-    const inst = INSTRUMENTS.find((x) => x.id === chosen);
-    if (inst) playTone(inst.freq, 0.2, "triangle", 0.15);
+    flashButton(chosen);
 
     const fb = stage.querySelector("#in-fb");
     if (chosen === seq[inputPos]) {
