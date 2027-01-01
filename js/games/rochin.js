@@ -121,6 +121,11 @@ export function startRochinGame({ stage, finish }) {
         )
         .join("");
     }
+    stage.querySelectorAll("[data-idx]").forEach((b) => {
+      b.classList.remove("btn--primary");
+      b.classList.add("btn--green");
+      b.disabled = true;
+    });
   }
 
   stage.addEventListener("click", onStageClick);
