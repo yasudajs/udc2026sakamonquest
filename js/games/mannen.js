@@ -2,6 +2,7 @@ import { playGood, playTap, playTryAgain } from "../sound.js";
 
 const TOTAL_ROUNDS = 6;
 const TOTAL_DIST = 184;
+const NEXT_DELAY_MS = 400;
 const PROMPTS = [
   { text: "🦢 つるは…？", answer: "1000" },
   { text: "🐢 かめは…？", answer: "10000" },
@@ -13,16 +14,23 @@ export function startMannenGame({ stage, finish }) {
   let done = false;
   let nextTimer = null;
 
-  function renderPrompt() {
+  function renderProgress() {
     const dist = count === 0 ? 0 : count >= TOTAL_ROUNDS ? TOTAL_DIST : Math.round((count / TOTAL_ROUNDS) * TOTAL_DIST);
     const distEl = stage.querySelector("#mn-dist");
     const countEl = stage.querySelector("#mn-count");
     const bar = stage.querySelector("#mn-bar");
-    const reqEl = stage.querySelector("#mn-req");
     if (distEl) distEl.textContent = `${dist} / ${TOTAL_DIST}m`;
     if (countEl) countEl.textContent = `${count} / ${TOTAL_ROUNDS}`;
     if (bar) bar.style.width = `${(count / TOTAL_ROUNDS) * 100}%`;
-    if (reqEl) reqEl.textContent = current.text;
+  }
+
+  function renderPrompt() {
+    renderProgress();
+    const reqEl = stage.querySelector("#mn-req");
+    if (reqEl) {
+      reqEl.textContent = current.text;
+      reqEl.style.opacity = "1";
+    }
   }
 
   stage.innerHTML = `
@@ -68,13 +76,16 @@ export function startMannenGame({ stage, finish }) {
           700
         );
       } else {
+        renderProgress();
+        const reqEl = stage.querySelector("#mn-req");
+        if (reqEl) reqEl.style.opacity = "0";
         if (fb) fb.textContent = `めでたい！（${count}/${TOTAL_ROUNDS}）つぎも いこう！`;
         nextTimer = setTimeout(() => {
           nextTimer = null;
           if (done) return;
           current = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
           renderPrompt();
-        }, 320);
+        }, NEXT_DELAY_MS);
       }
     } else {
       playTryAgain();
