@@ -777,6 +777,14 @@ rt {
   box-shadow: var(--shadow);
 }
 
+.modal[data-close-on-backdrop="true"] {
+  cursor: pointer;
+}
+
+.modal[data-close-on-backdrop="true"] .modal-content {
+  cursor: default;
+}
+
 .modal-header {
   display: flex;
   align-items: center;

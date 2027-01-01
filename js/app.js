@@ -216,8 +216,10 @@ function showScreen(name, options = {}) {
   }
 }
 
-function openModal(html) {
+function openModal(html, options = {}) {
+  const { closeOnBackdrop = false } = options;
   stopEndingBgm();
+  modalOverlay.dataset.closeOnBackdrop = closeOnBackdrop ? "true" : "false";
   modalContent.innerHTML = html;
   modalOverlay.classList.remove("hidden");
 }
@@ -225,8 +227,13 @@ function openModal(html) {
 function closeModal() {
   stopEndingBgm();
   cleanupActiveGame();
+  delete modalOverlay.dataset.closeOnBackdrop;
   modalOverlay.classList.add("hidden");
   modalContent.innerHTML = "";
+}
+
+function openZukanModal() {
+  openModal(renderZukanHtml(slopes, appState), { closeOnBackdrop: true });
 }
 
 function openSlopeSheet(slopeId) {
@@ -437,6 +444,7 @@ function handleStartGame(slopeId) {
   try {
     const slope = slopeById.get(slopeId);
     if (!slope) throw new Error("坂が 見つかりませんでした。");
+    delete modalOverlay.dataset.closeOnBackdrop;
     modalOverlay.classList.remove("hidden");
     mountMinigame({
       container: modalContent,
@@ -648,7 +656,7 @@ function handleAction(act, arg) {
     }
 
     case "open-zukan":
-      openModal(renderZukanHtml(slopes, appState));
+      openZukanModal();
       break;
 
     case "open-rank":
@@ -691,7 +699,7 @@ function handleAction(act, arg) {
       appState.customCompanions = toggleMonsterSelection(current, arg, 4);
       saveState(appState);
       refreshMapStates();
-      openModal(renderZukanHtml(slopes, appState));
+      openZukanModal();
       break;
     }
 
@@ -699,17 +707,17 @@ function handleAction(act, arg) {
       appState.customCompanions = null;
       saveState(appState);
       refreshMapStates();
-      openModal(renderZukanHtml(slopes, appState));
+      openZukanModal();
       break;
 
     case "zukan-tab":
       setZukanTab(arg);
-      openModal(renderZukanHtml(slopes, appState));
+      openZukanModal();
       break;
 
     case "zukan-sort":
       setZukanSort(arg);
-      openModal(renderZukanHtml(slopes, appState));
+      openZukanModal();
       break;
 
     case "zukan-locked":
@@ -764,6 +772,33 @@ async function bootstrap() {
     const act = target.dataset.act;
     const arg = target.dataset.arg || "";
     handleAction(act, arg);
+  });
+
+  // 図鑑モーダルなど light-dismiss 対象では背景タップ／クリックや Esc キーで閉じる
+  let pointerDownInsideContent = false;
+  modalOverlay.addEventListener("pointerdown", (e) => {
+    pointerDownInsideContent = e.target !== modalOverlay;
+  });
+  modalOverlay.addEventListener("click", (e) => {
+    const startedInside = pointerDownInsideContent;
+    pointerDownInsideContent = false;
+    if (
+      startedInside ||
+      e.target !== modalOverlay ||
+      modalOverlay.dataset.closeOnBackdrop !== "true"
+    ) {
+      return;
+    }
+    handleAction("close-modal", "");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      !modalOverlay.classList.contains("hidden") &&
+      modalOverlay.dataset.closeOnBackdrop === "true"
+    ) {
+      handleAction("close-modal", "");
+    }
   });
 
   modalContent.addEventListener("input", (e) => {
