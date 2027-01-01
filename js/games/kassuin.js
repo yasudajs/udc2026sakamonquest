@@ -3,6 +3,13 @@ import { playGood, playTap, playTryAgain } from "../sound.js";
 const TARGET_PHOTOS = 3;
 const TOTAL_DIST = 235;
 const SPEEDS = [65, 80, 95];
+const ZONE_WIDTHS = [40, 34, 28];
+
+function getZone(idx) {
+  const width = ZONE_WIDTHS[Math.min(idx, ZONE_WIDTHS.length - 1)];
+  const left = (100 - width) / 2;
+  return { left, width, right: left + width };
+}
 
 export function startKassuinGame({ stage, finish }) {
   let photos = 0;
@@ -23,7 +30,7 @@ export function startKassuinGame({ stage, finish }) {
         <div id="ks-bar" class="progress-fill" style="width:0%;background:#db2777;"></div>
       </div>
       <div style="position:relative;height:56px;border-radius:14px;background:#fdf2f8;border:2px solid #f9a8d4;overflow:hidden;">
-        <div style="position:absolute;left:30%;width:40%;top:0;bottom:0;background:rgba(34,197,94,0.22);border-left:2px dashed #16a34a;border-right:2px dashed #16a34a;"></div>
+        <div id="ks-zone" style="position:absolute;left:30%;width:40%;top:0;bottom:0;background:rgba(34,197,94,0.22);border-left:2px dashed #16a34a;border-right:2px dashed #16a34a;transition:left 0.25s ease,width 0.25s ease;"></div>
         <div id="ks-target" style="position:absolute;top:50%;transform:translate(-50%,-50%);font-size:2rem;left:12%;">🏫</div>
       </div>
       <div class="game-feedback" id="ks-fb">🏫が みどりの わくに きたら「📷 パシャッ！」をタップ！</div>
@@ -34,6 +41,7 @@ export function startKassuinGame({ stage, finish }) {
   `;
 
   const targetEl = stage.querySelector("#ks-target");
+  const zoneEl = stage.querySelector("#ks-zone");
 
   function tick(ts) {
     if (done) return;
@@ -61,7 +69,9 @@ export function startKassuinGame({ stage, finish }) {
     playTap();
     const fb = stage.querySelector("#ks-fb");
 
-    if (pos >= 30 && pos <= 70) {
+    const zone = getZone(photos);
+
+    if (pos >= zone.left && pos <= zone.right) {
       playGood();
       photos += 1;
       const dist = photos >= TARGET_PHOTOS ? TOTAL_DIST : Math.round((photos / TARGET_PHOTOS) * TOTAL_DIST);
@@ -81,7 +91,12 @@ export function startKassuinGame({ stage, finish }) {
           700
         );
       } else {
-        if (fb) fb.textContent = `ナイスショット！（${photos}/${TARGET_PHOTOS}）つぎも わくの 中で パシャッ！`;
+        const nextZone = getZone(photos);
+        if (zoneEl) {
+          zoneEl.style.left = `${nextZone.left}%`;
+          zoneEl.style.width = `${nextZone.width}%`;
+        }
+        if (fb) fb.textContent = `ナイスショット！（${photos}/${TARGET_PHOTOS}）つぎは わくが すこし せまく なるよ！`;
       }
     } else {
       playTryAgain();
