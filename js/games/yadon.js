@@ -52,6 +52,8 @@ export function startYadonGame({ stage, finish }) {
     const fb = stage.querySelector("#yd-fb");
 
     if (chosen === need) {
+      btn.classList.remove("btn--primary", "btn--ghost");
+      btn.classList.add("btn--green");
       playGood();
       idx += 1;
       if (idx >= TOTAL_GUESTS) {
@@ -73,6 +75,8 @@ export function startYadonGame({ stage, finish }) {
         }, 500);
       }
     } else {
+      btn.classList.remove("btn--primary");
+      btn.classList.add("btn--ghost");
       playTryAgain();
       if (fb) fb.textContent = `たびびとは「${need}」を まってるみたいだよ！`;
     }
