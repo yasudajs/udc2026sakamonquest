@@ -1,9 +1,33 @@
 import { playGood, playTap } from "../sound.js";
 
 const DRILLS = [
-  { name: "ダッシュ！", btn: "🏃 ダッシュ！", msg: "全力で 坂を かけあがろう！" },
-  { name: "ジャンプ！", btn: "🤸 ジャンプ！", msg: "元気に ジャンプトレーニング！" },
-  { name: "ガッツポーズ！", btn: "💪 ガッツポーズ！", msg: "さいごは 気合いの ガッツポーズ！" },
+  {
+    name: "ダッシュ！",
+    btn: "🏃 ダッシュ！",
+    msg: "全力で 坂を かけあがろう！",
+    barColor: "#ea580c",
+    btnClass: "btn--primary",
+    btnBg: "",
+    btnShadow: "",
+  },
+  {
+    name: "ジャンプ！",
+    btn: "🤸 ジャンプ！",
+    msg: "元気に ジャンプトレーニング！",
+    barColor: "#16a34a",
+    btnClass: "btn--green",
+    btnBg: "",
+    btnShadow: "",
+  },
+  {
+    name: "ガッツポーズ！",
+    btn: "💪 ガッツポーズ！",
+    msg: "さいごは 気合いの ガッツポーズ！",
+    barColor: "#0ea5e9",
+    btnClass: "btn--primary",
+    btnBg: "#0ea5e9",
+    btnShadow: "0 4px 0 #0284c7",
+  },
 ];
 const TAPS_PER_DRILL = 4;
 const TOTAL_TAPS = DRILLS.length * TAPS_PER_DRILL;
@@ -28,8 +52,16 @@ export function startBukatsunGame({ stage, finish }) {
 
     if (distEl) distEl.textContent = `${dist} / ${TOTAL_DIST}m`;
     if (drillEl) drillEl.textContent = `${drillIdx + 1} / ${DRILLS.length} (${inDrill}/${TAPS_PER_DRILL})`;
-    if (bar) bar.style.width = `${(total / TOTAL_TAPS) * 100}%`;
-    if (btn) btn.textContent = drill.btn;
+    if (bar) {
+      bar.style.width = `${(total / TOTAL_TAPS) * 100}%`;
+      bar.style.background = drill.barColor;
+    }
+    if (btn) {
+      btn.textContent = drill.btn;
+      btn.className = `btn ${drill.btnClass} btn--xl`;
+      btn.style.background = drill.btnBg;
+      btn.style.boxShadow = drill.btnShadow;
+    }
     if (fb && total > 0 && inDrill === 0) {
       fb.textContent = `つぎの しゅもく！${drill.msg}`;
     }
