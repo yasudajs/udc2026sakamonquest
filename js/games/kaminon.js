@@ -81,7 +81,20 @@ export function startKaminonGame({ stage, finish }) {
       }
     } else {
       playTryAgain();
-      if (fb) fb.textContent = "ちがう むきだよ！「⬆️ 上へ のぼる！」を タップしてね！";
+      if (idx > 0) {
+        idx -= 1;
+        const distEl = stage.querySelector("#km-dist");
+        const bar = stage.querySelector("#km-bar");
+        if (distEl) distEl.textContent = `${idx * 152} / ${TOTAL_DIST}m`;
+        if (bar) bar.style.width = `${(idx / STOPS.length) * 100}%`;
+        if (fb) fb.textContent = "あわわ！1つ まえの バス停へ もどっちゃった！";
+        nextTimer = setTimeout(() => {
+          nextTimer = null;
+          if (!done) renderStop();
+        }, 600);
+      } else {
+        if (fb) fb.textContent = "ちがう むきだよ！「⬆️ 上へ のぼる！」を タップしてね！";
+      }
     }
   }
 
