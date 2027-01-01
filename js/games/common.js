@@ -426,7 +426,7 @@ const GAME_RUNNERS = {
   },
   heiwan: {
     title: "二股クスと 平和の 折り鶴づくり！",
-    rule: "5まいの おりがみを 2かいずつ タップして、平和の 折り鶴を 完成させよう！",
+    rule: "6まいの おりがみを 2かいずつ タップして、平和の 折り鶴を 完成させよう！",
     start: startHeiwanGame,
   },
   kamabokon: {

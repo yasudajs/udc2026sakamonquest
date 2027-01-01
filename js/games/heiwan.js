@@ -1,6 +1,6 @@
 import { playGood, playTap } from "../sound.js";
 
-const COLORS = ["🔴 あか", "🟡 きいろ", "🔵 あお", "🟢 みどり", "🩷 もも"];
+const COLORS = ["🔴 あか", "🟡 きいろ", "🔵 あお", "🟢 みどり", "🩷 もも", "🟠 おれんじ"];
 const TOTAL_CRANES = COLORS.length;
 const TOTAL_DIST = 71;
 
@@ -37,7 +37,7 @@ export function startHeiwanGame({ stage, finish }) {
       <div class="progress-track">
         <div id="hw-bar" class="progress-fill" style="width:0%;background:#059669;"></div>
       </div>
-      <div class="game-feedback" id="hw-fb">おりがみを 2かいずつ タップして 5わの 折り鶴を おろう！</div>
+      <div class="game-feedback" id="hw-fb">おりがみを 2かいずつ タップして 6わの 折り鶴を おろう！</div>
       <div id="hw-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
     </div>
   `;
@@ -67,9 +67,9 @@ export function startHeiwanGame({ stage, finish }) {
       if (folded >= TOTAL_CRANES) {
         done = true;
         renderGrid();
-        if (fb) fb.textContent = "5わの 折り鶴が 完成したね！いつまでも 平和でありますように。";
+        if (fb) fb.textContent = "6わの 折り鶴が 完成したね！いつまでも 平和でありますように。";
         finishTimer = setTimeout(
-          () => finish({ summary: "平和への ねがいを こめて 5わの 折り鶴を おりあげ、平和坂 71mを クリアしたよ！" }),
+          () => finish({ summary: "平和への ねがいを こめて 6わの 折り鶴を おりあげ、平和坂 71mを クリアしたよ！" }),
           700
         );
         return;
