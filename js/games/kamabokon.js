@@ -21,8 +21,9 @@ export function startKamabokonGame({ stage, finish }) {
         <span>すすんだ きょり: <strong id="kb2-dist">0 / ${TOTAL_DIST}m</strong></span>
         <span>あと <strong id="kb2-rem">${STEPS.length}</strong> か所</span>
       </div>
-      <div class="progress-track">
-        <div id="kb2-bar" class="progress-fill" style="width:0%;background:#e11d48;"></div>
+      <div class="progress-track" style="display:flex;">
+        <div id="kb2-bar-up" class="progress-fill" style="width:0%;background:var(--primary);flex-shrink:0;"></div>
+        <div id="kb2-bar-down" class="progress-fill" style="width:0%;background:var(--green);flex-shrink:0;"></div>
       </div>
       <div class="speech-box" id="kb2-prompt" style="text-align:center;font-size:1.1rem;font-weight:700;">
         ${STEPS[0].text}
@@ -54,10 +55,14 @@ export function startKamabokonGame({ stage, finish }) {
       const dist = idx * 23;
       const distEl = stage.querySelector("#kb2-dist");
       const remEl = stage.querySelector("#kb2-rem");
-      const bar = stage.querySelector("#kb2-bar");
+      const upBar = stage.querySelector("#kb2-bar-up");
+      const downBar = stage.querySelector("#kb2-bar-down");
       if (distEl) distEl.textContent = `${dist} / ${TOTAL_DIST}m`;
       if (remEl) remEl.textContent = String(Math.max(0, STEPS.length - idx));
-      if (bar) bar.style.width = `${(idx / STEPS.length) * 100}%`;
+      const upCount = Math.min(idx, 3);
+      const downCount = Math.max(0, idx - 3);
+      if (upBar) upBar.style.width = `${(upCount / STEPS.length) * 100}%`;
+      if (downBar) downBar.style.width = `${(downCount / STEPS.length) * 100}%`;
 
       if (idx >= STEPS.length) {
         done = true;
